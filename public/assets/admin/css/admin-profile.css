@@ -1,0 +1,62 @@
+/* ==========================================================================
+   ANTARAYA Admin — Profile & Password (admin-profile.css)
+   Field/button dasar sudah disediakan admin-components.css (PROMPT 14) —
+   file ini hanya berisi tata letak khusus halaman profil.
+   Prefix wajib: ca-admin-
+   ========================================================================== */
+
+.ca-admin-profile__subtitle {
+    font-family: var(--ca-font-body);
+    font-size: var(--ca-text-base);
+    color: var(--ca-text-secondary);
+    margin: 0 0 var(--ca-space-8);
+}
+
+.ca-admin-profile__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--ca-space-6);
+}
+
+.ca-admin-profile__card {
+    background-color: var(--ca-color-white);
+    border: 1px solid var(--ca-border-color);
+    border-radius: var(--ca-radius-lg);
+    box-shadow: var(--ca-shadow-sm);
+    padding: var(--ca-space-8);
+}
+
+.ca-admin-profile__card-title {
+    font-family: var(--ca-font-heading);
+    font-weight: 600;
+    font-size: var(--ca-text-xl);
+    color: var(--ca-color-navy);
+    margin: 0 0 var(--ca-space-6);
+}
+
+.ca-admin-profile__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.ca-admin-field--readonly {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background-color: var(--ca-color-extra-light-gray);
+    border-radius: var(--ca-radius-md);
+}
+
+.ca-admin-field__readonly-value {
+    font-family: var(--ca-font-body);
+    font-size: var(--ca-text-sm);
+    color: var(--ca-text-secondary);
+    text-transform: capitalize;
+}
+
+@media (max-width: 1180px) {
+    .ca-admin-profile__grid {
+        grid-template-columns: 1fr;
+    }
+}
