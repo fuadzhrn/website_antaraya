@@ -579,9 +579,14 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
 - Semua slug, route, section key, field, dan nama file **wajib mengikuti bagian 5A**.
   Jika butuh sesuatu di luar 5A, berhenti dan tanyakan dulu.
 - Untuk aturan bisnis yang ambigu (lihat bagian 7), **tanyakan dulu**, jangan menebak.
-- **Setelah setiap tahap, verifikasi:** `php artisan route:list`, `php artisan view:cache`,
-  `php artisan config:cache`, `php artisan test`, lalu `php artisan optimize:clear`.
-  Jalankan `npm run assets:copy` hanya jika daftar ikon/font berubah.
+- **Setelah setiap tahap, verifikasi dengan urutan ini:** `php artisan optimize:clear`,
+  `php artisan test`, `php artisan route:list`, `php artisan view:cache`,
+  `php artisan config:cache`, lalu `php artisan optimize:clear` lagi.
+  **Jangan pernah menjalankan test saat config ter-cache:** pengaturan database `:memory:` di
+  `phpunit.xml` diabaikan, sehingga test mengosongkan database lokal yang asli.
+- `php artisan migrate` dan `db:seed` boleh dijalankan di database lokal. `migrate:fresh` atau
+  apa pun yang menghapus data (admin, konten, media) harus minta izin dulu.
+- Jalankan `npm run assets:copy` hanya jika daftar ikon/font berubah.
   Pastikan admin bisa login dan halaman terdampak terbuka tanpa error.
 - **Akhiri setiap tugas dengan laporan singkat:** file yang dihapus atau diubah, hasil
   verifikasi, hal yang butuh keputusan saya, dan daftar commit.
