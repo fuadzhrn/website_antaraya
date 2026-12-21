@@ -1,0 +1,52 @@
+/* ==========================================================================
+   ANTARAYA — Section berulang (sections.css)
+   x-sections.page-header, x-sections.closing-cta, x-sections.disclaimer.
+   ========================================================================== */
+
+.ca-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-8);
+}
+
+.ca-page-header__image {
+    width: auto;
+    max-height: 260px;
+}
+
+@media (min-width: 768px) {
+    .ca-page-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.ca-closing-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ca-space-8);
+}
+
+.ca-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ca-space-4);
+    padding: var(--ca-space-5);
+    background-color: var(--ca-bg-alt);
+    border-left: 4px solid var(--ca-color-info);
+    border-radius: var(--ca-radius-control);
+    color: var(--ca-color-info);
+}
+
+.ca-disclaimer__title {
+    margin: 0 0 var(--ca-space-2);
+    font-size: var(--ca-text-base);
+}
+
+.ca-disclaimer__text {
+    margin: 0;
+    font-size: var(--ca-text-sm);
+    white-space: pre-line;
+}

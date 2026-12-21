@@ -5,10 +5,11 @@ namespace App\Http\Controllers\Website;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Services\PageSeoService;
+use App\Support\CmsPages;
 use Illuminate\Http\Response;
 
 /**
- * Generates sitemap.xml from the 5 locked pages in config('cms.pages') —
+ * Generates sitemap.xml from the public pages in config('cms.pages') —
  * never from an open-ended database query, never a per-admin-editable
  * list. A page is only left out when its Published robots setting is
  * explicitly "noindex,nofollow" (see PageSeoService); nothing else about
@@ -22,7 +23,13 @@ class SitemapController extends Controller
 
         $urls = [];
 
-        foreach (config('cms.pages') as $slug => $pageData) {
+        foreach (array_keys(config('cms.pages')) as $slug) {
+            $url = CmsPages::publicUrl($slug);
+
+            if ($url === null) {
+                continue; // Halaman belum dibangun.
+            }
+
             $page = $pages->get($slug);
             $robots = $page ? $seoService->resolveRobots($page->meta_robots) : 'index,follow';
 
@@ -31,7 +38,7 @@ class SitemapController extends Controller
             }
 
             $urls[] = [
-                'loc' => route($pageData['route_name']),
+                'loc' => $url,
                 'lastmod' => ($page?->updated_at ?? now())->toAtomString(),
                 'changefreq' => $slug === 'home' ? 'daily' : 'weekly',
                 'priority' => $slug === 'home' ? '1.0' : '0.8',

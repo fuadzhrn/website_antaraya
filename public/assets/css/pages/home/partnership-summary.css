@@ -1,0 +1,53 @@
+/* ANTARAYA — Beranda: kartu terbelah biaya & DP (navy) / masa & kuota (oranye).
+   Teks di atas orange-500 selalu navy-900 (aturan kontras CLAUDE.md bagian 4). */
+
+.ca-summary {
+    display: grid;
+    margin-top: var(--ca-space-10);
+    border-radius: var(--ca-radius-card);
+    overflow: hidden;
+}
+
+.ca-summary__side {
+    display: grid;
+    gap: var(--ca-space-6);
+    margin: 0;
+    padding: var(--ca-space-8) var(--ca-space-6);
+}
+
+.ca-summary__side dt {
+    margin-bottom: var(--ca-space-1);
+    font-weight: 500;
+}
+
+.ca-summary__side dd {
+    margin: 0;
+    font-family: var(--ca-font-heading);
+    font-weight: 800;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.15;
+}
+
+.ca-summary__side--navy {
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
+}
+
+.ca-summary__side--navy dt {
+    color: var(--ca-navy-200);
+}
+
+.ca-summary__side--orange {
+    background-color: var(--ca-orange-500);
+    color: var(--ca-navy-900);
+}
+
+@media (min-width: 768px) {
+    .ca-summary {
+        grid-template-columns: 1.15fr 1fr;
+    }
+
+    .ca-summary__side {
+        padding: var(--ca-space-12);
+    }
+}

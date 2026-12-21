@@ -1,0 +1,99 @@
+/* ANTARAYA — Beranda: perbandingan motor bensin vs motor listrik.
+   HP: tiap baris menjadi kartu. Desktop: tabel, kolom listrik disorot. */
+
+.ca-comparison {
+    width: 100%;
+    margin-top: var(--ca-space-10);
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    color: var(--ca-color-text);
+}
+
+.ca-comparison th[scope="row"] {
+    font-weight: 600;
+    color: var(--ca-navy-900);
+}
+
+@media (max-width: 767px) {
+    .ca-comparison,
+    .ca-comparison tbody,
+    .ca-comparison tr,
+    .ca-comparison th,
+    .ca-comparison td {
+        display: block;
+    }
+
+    .ca-comparison thead {
+        display: none;
+    }
+
+    .ca-comparison tr {
+        margin-bottom: var(--ca-space-4);
+        background-color: var(--ca-white);
+        border: 1px solid var(--ca-color-border);
+        border-radius: var(--ca-radius-card);
+        overflow: hidden;
+    }
+
+    .ca-comparison th,
+    .ca-comparison td {
+        padding: var(--ca-space-3) var(--ca-space-4);
+    }
+
+    .ca-comparison td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        font-size: var(--ca-text-sm);
+        font-weight: 600;
+        color: var(--ca-navy-900);
+    }
+
+    .ca-comparison td.ca-comparison__electric {
+        background-color: var(--ca-orange-50);
+    }
+
+    .ca-comparison td.ca-comparison__electric::before {
+        color: var(--ca-orange-700);
+    }
+}
+
+@media (min-width: 768px) {
+    .ca-comparison {
+        background-color: var(--ca-white);
+        border: 1px solid var(--ca-color-border);
+        border-radius: var(--ca-radius-card);
+        overflow: hidden;
+    }
+
+    .ca-comparison th,
+    .ca-comparison td {
+        width: 38%;
+        padding: var(--ca-space-5) var(--ca-space-6);
+        vertical-align: top;
+        border-bottom: 1px solid var(--ca-color-border);
+    }
+
+    .ca-comparison th:first-child {
+        width: 24%;
+    }
+
+    .ca-comparison thead th {
+        font-family: var(--ca-font-heading);
+        font-size: var(--ca-text-lg);
+        color: var(--ca-navy-900);
+    }
+
+    .ca-comparison .ca-comparison__electric {
+        background-color: var(--ca-orange-50);
+    }
+
+    .ca-comparison thead .ca-comparison__electric {
+        color: var(--ca-orange-700);
+    }
+
+    .ca-comparison tbody tr:last-child > * {
+        border-bottom: none;
+    }
+}

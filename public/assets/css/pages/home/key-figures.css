@@ -1,0 +1,53 @@
+/* ANTARAYA — Beranda: pita angka penting (navy-900) */
+
+.ca-key-figures {
+    padding-block: var(--ca-space-8);
+}
+
+.ca-key-figures__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ca-space-6) var(--ca-space-4);
+    margin: 0;
+}
+
+.ca-key-figures__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--ca-space-1);
+    text-align: center;
+}
+
+.ca-key-figures__value {
+    margin: 0;
+    font-family: var(--ca-font-heading);
+    font-weight: 800;
+    font-size: clamp(20px, 5.6vw, 26px);
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--ca-orange-500);
+}
+
+.ca-key-figures__label {
+    font-size: var(--ca-text-sm);
+    color: var(--ca-navy-200);
+}
+
+@media (min-width: 768px) {
+    .ca-key-figures {
+        padding-block: var(--ca-space-10);
+    }
+
+    .ca-key-figures__list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ca-key-figures__item + .ca-key-figures__item {
+        border-left: 1px solid var(--ca-navy-800);
+    }
+
+    .ca-key-figures__value {
+        font-size: clamp(22px, 2.5vw, 34px);
+    }
+}

@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="{{ asset_v('assets/css/components/icon-box.css') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/components/form-field.css') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/components/whatsapp-button.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/components/sections.css') }}">
 
     {{-- Responsive enhancement — loaded last among shared styles so its
          media-query overrides win over the desktop rules above; each
@@ -52,7 +53,9 @@
                 </p>
                 <div class="ca-preview-banner__actions">
                     <a href="{{ $previewEditorUrl }}" class="ca-preview-banner__link">Kembali ke Editor</a>
-                    <a href="{{ $previewPublishedUrl }}" class="ca-preview-banner__link" target="_blank" rel="noopener noreferrer">Buka Versi Published</a>
+                    @if ($previewPublishedUrl)
+                        <a href="{{ $previewPublishedUrl }}" class="ca-preview-banner__link" target="_blank" rel="noopener noreferrer">Buka Versi Published</a>
+                    @endif
                 </div>
 
                 @if ($previewSeoTarget ?? null)

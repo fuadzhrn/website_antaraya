@@ -4,7 +4,7 @@ use App\Http\Controllers\Website\PageController;
 use App\Http\Controllers\Website\SitemapController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/', [PageController::class, 'show'])->defaults('slug', 'home')->name('home');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 

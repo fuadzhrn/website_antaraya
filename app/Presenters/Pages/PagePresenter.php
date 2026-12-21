@@ -1,0 +1,174 @@
+<?php
+
+namespace App\Presenters\Pages;
+
+use App\Models\Media;
+use App\Services\CmsLinkService;
+use App\Services\ContentService;
+use App\Services\PartnershipSettingsService;
+use App\Services\PartnershipTextService;
+use Illuminate\Support\HtmlString;
+
+/**
+ * Menyiapkan data semua section satu halaman untuk view publik:
+ * konten published (atau draft saat preview) di atas konten bawaan
+ * config/content/{slug}.php, lalu setiap field diubah siap tampil:
+ *
+ * - teks   : HtmlString hasil partnership_text() — sudah di-escape dan
+ *            placeholder sudah diganti; tampilkan dengan {{ }} biasa.
+ *            Teks kosong menjadi null.
+ * - CTA    : hasil CmsLinkService::resolve(), atau null (tombol disembunyikan)
+ * - gambar : {src, alt, width, height}, atau null
+ *
+ * Halaman tertentu menambah data dari settings lewat extend().
+ */
+abstract class PagePresenter
+{
+    /** Field teks yang merupakan kode, bukan teks tampil. */
+    private const RAW_KEYS = ['icon'];
+
+    public function __construct(
+        protected readonly ContentService $content,
+        protected readonly PartnershipTextService $text,
+        protected readonly PartnershipSettingsService $partnership,
+        protected readonly CmsLinkService $links,
+    ) {
+    }
+
+    abstract public function slug(): string;
+
+    /**
+     * @param 'published'|'preview' $version ditentukan server, tidak pernah dari query string
+     * @return array<string, array<string, mixed>> section_key => data (selalu punya is_active)
+     */
+    public function sections(string $version = 'published'): array
+    {
+        $sections = [];
+        $raw = $this->rawSections($version);
+
+        foreach ($raw as $key => $section) {
+            $sections[$key] = $this->extend($key, [
+                ...$this->transform($section['content']),
+                'is_active' => $section['is_active'],
+            ]);
+        }
+
+        return $this->finish($sections, $raw);
+    }
+
+    /**
+     * Konten mentah satu section untuk form admin: draft bila ada, di atas
+     * konten bawaan. Placeholder dan data CTA/gambar tidak diubah.
+     *
+     * @return array<string, mixed>
+     */
+    public function editorContent(string $sectionKey): array
+    {
+        return $this->rawSections('preview')[$sectionKey]['content'] ?? [];
+    }
+
+    /**
+     * Tambahkan nilai terhitung (settings, angka) ke data satu section.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    protected function extend(string $sectionKey, array $data): array
+    {
+        return $data;
+    }
+
+    /**
+     * Penyesuaian yang membutuhkan lebih dari satu section sekaligus.
+     *
+     * @param array<string, array<string, mixed>> $sections
+     * @param array<string, array{content: array<string, mixed>, is_active: bool}> $raw konten sebelum diubah
+     * @return array<string, array<string, mixed>>
+     */
+    protected function finish(array $sections, array $raw): array
+    {
+        return $sections;
+    }
+
+    protected function text(string $text): HtmlString
+    {
+        return new HtmlString($this->text->html($text));
+    }
+
+    /** @return array<string, array{content: array<string, mixed>, is_active: bool, section_name: ?string}> */
+    private function rawSections(string $version): array
+    {
+        $fallbacks = config("content.{$this->slug()}", []);
+        $keys = array_keys(config("cms.pages.{$this->slug()}.sections", []));
+
+        return $this->content->getPageSectionsContent(
+            $this->slug(),
+            array_combine($keys, array_map(fn (string $key) => $fallbacks['sections'][$key] ?? [], $keys)),
+            $version,
+        );
+    }
+
+    /**
+     * @param array<array-key, mixed> $values
+     * @return array<array-key, mixed>
+     */
+    private function transform(array $values): array
+    {
+        $result = [];
+
+        foreach ($values as $key => $value) {
+            $result[$key] = match (true) {
+                is_array($value) && array_key_exists('media_id', $value) => $this->image($value),
+                is_array($value) && array_key_exists('type', $value) && array_key_exists('label', $value) => $this->cta($value),
+                is_array($value) => $this->transform($value),
+                is_string($value) && in_array($key, self::RAW_KEYS, true) => $value,
+                is_string($value) => trim($value) === '' ? null : $this->text($value),
+                default => $value,
+            };
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param array<string, mixed> $cta
+     * @return array<string, mixed>|null
+     */
+    protected function cta(array $cta): ?array
+    {
+        $resolved = $this->links->resolve($cta);
+
+        return $resolved === null ? null : [...$resolved, 'label' => $this->text($resolved['label'])];
+    }
+
+    /**
+     * Gambar pilihan admin (Media Library) menang atas path statis bawaan.
+     *
+     * @param array{media_id: ?int, alt?: ?string, path?: ?string} $image
+     * @return array{src: string, alt: string, width: ?int, height: ?int}|null
+     */
+    private function image(array $image): ?array
+    {
+        $alt = trim((string) ($image['alt'] ?? ''));
+        $media = $image['media_id'] ? Media::find($image['media_id']) : null;
+
+        if ($media?->url()) {
+            return [
+                'src' => $media->url(),
+                'alt' => $alt !== '' ? $alt : (string) $media->alt_text,
+                'width' => $media->width,
+                'height' => $media->height,
+            ];
+        }
+
+        $path = $image['path'] ?? null;
+
+        if (! $path || ! is_file(public_path($path))) {
+            return null;
+        }
+
+        [$width, $height] = getimagesize(public_path($path)) ?: [null, null];
+
+        return ['src' => asset_v($path), 'alt' => $alt, 'width' => $width, 'height' => $height];
+    }
+}

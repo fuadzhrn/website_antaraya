@@ -1,0 +1,180 @@
+/* ==========================================================================
+   ANTARAYA — Beranda: hero (mockup "ANTARAYA — Hero Beranda")
+   Mobile-first; desktop mulai 768px. Tinggi memakai min-height (bukan
+   height) agar pada layar yang sangat pendek isi tidak menimpa pita angka.
+   ========================================================================== */
+
+.ca-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: max(560px, min(100svh - var(--ca-header-height), 820px));
+    background-color: var(--ca-white);
+    overflow: hidden;
+}
+
+.ca-hero__copy {
+    margin-block: auto;
+    padding-top: 22px;
+    text-align: center;
+}
+
+.ca-hero__eyebrow {
+    max-width: none;
+    margin: 0 0 var(--ca-space-2);
+    font-family: var(--ca-font-heading);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ca-orange-700);
+}
+
+.ca-hero__title {
+    max-width: 880px;
+    margin: 0 auto 14px;
+    font-size: 27px;
+    line-height: 1.18;
+}
+
+.ca-hero__title span {
+    color: var(--ca-orange-600);
+}
+
+.ca-hero__subtitle {
+    max-width: 660px;
+    margin: 0 auto 22px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.ca-hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ca-hero__desktop-only {
+    display: none;
+}
+
+/* --- Area visual --------------------------------------------------------- */
+.ca-hero__visual {
+    position: relative;
+    flex-shrink: 0;
+    height: 205px;
+    margin-top: 10px;
+}
+
+.ca-hero__road {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ca-hero__arc {
+    fill: var(--ca-orange-500);
+}
+
+.ca-hero__asphalt {
+    fill: var(--ca-navy-900);
+}
+
+.ca-hero__line {
+    stroke: var(--ca-white);
+}
+
+.ca-hero__fleet {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+}
+
+.ca-hero__image {
+    width: auto;
+    height: 158px;
+}
+
+.ca-hero__image--center {
+    height: 172px;
+}
+
+.ca-hero__image--right {
+    display: none;
+}
+
+.ca-hero__note {
+    position: absolute;
+    right: var(--ca-container-padding);
+    left: var(--ca-container-padding);
+    bottom: 3px;
+    max-width: none;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ca-navy-200);
+}
+
+@media (min-width: 768px) {
+    .ca-hero__copy {
+        padding-top: 30px;
+    }
+
+    .ca-hero__eyebrow {
+        font-size: 13px;
+    }
+
+    .ca-hero__title {
+        font-size: 46px;
+        line-height: 1.12;
+    }
+
+    .ca-hero__subtitle {
+        font-size: 17px;
+    }
+
+    .ca-hero__actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .ca-hero__desktop-only {
+        display: block;
+    }
+
+    .ca-hero__mobile-only {
+        display: none;
+    }
+
+    .ca-hero__visual {
+        height: 290px;
+    }
+
+    .ca-hero__fleet {
+        gap: 56px;
+    }
+
+    .ca-hero__image {
+        height: 226px;
+    }
+
+    .ca-hero__image--center {
+        height: 256px;
+    }
+
+    .ca-hero__image--right {
+        display: block;
+    }
+
+    .ca-hero__note {
+        bottom: 6px;
+        font-size: 12px;
+        text-align: right;
+    }
+}

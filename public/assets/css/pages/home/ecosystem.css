@@ -1,0 +1,38 @@
+/* ANTARAYA — Beranda: logo aplikator & merek motor (grayscale -> berwarna) */
+
+.ca-ecosystem__label {
+    margin: var(--ca-space-10) 0 var(--ca-space-4);
+    font-size: var(--ca-text-base);
+}
+
+.ca-ecosystem__logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ca-space-4);
+}
+
+.ca-ecosystem__logos li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    height: 76px;
+    padding: var(--ca-space-4) var(--ca-space-5);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+    font-weight: 600;
+    color: var(--ca-navy-900);
+}
+
+.ca-ecosystem__logos img {
+    width: auto;
+    max-width: 120px;
+    max-height: 40px;
+    filter: grayscale(1);
+    transition: filter var(--ca-transition-base);
+}
+
+.ca-ecosystem__logos li:hover img {
+    filter: none;
+}
