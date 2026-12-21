@@ -62,7 +62,7 @@ return [
                 'page-header' => $pageHeader,
                 'partnership-structure' => ['name' => 'Struktur Kemitraan & Kuota'],
                 'calculator' => ['name' => 'Kalkulator Simulasi'],
-                'driver-earnings' => ['name' => 'Gambaran Penghasilan Driver'],
+                'driver-earnings' => ['name' => 'Gambaran Penghasilan Driver', 'repeaters' => ['rows' => ['min' => 1, 'max' => 6]]],
                 'disclaimer' => ['name' => 'Disclaimer Simulasi'],
                 'battery-bi-checking' => ['name' => 'Skema Baterai & BI Checking'],
                 'closing-cta' => $closingCta,

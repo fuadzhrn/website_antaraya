@@ -25,7 +25,7 @@ use Illuminate\Support\HtmlString;
 abstract class PagePresenter
 {
     /** Field teks yang merupakan kode, bukan teks tampil. */
-    private const RAW_KEYS = ['icon'];
+    private const RAW_KEYS = ['icon', 'class'];
 
     public function __construct(
         protected readonly ContentService $content,
