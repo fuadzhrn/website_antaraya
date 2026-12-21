@@ -40,7 +40,7 @@ class FleetAndHowItWorksPageTest extends TestCase
     /** @return iterable<string, array{string, string, array<int, string>}> */
     public static function pages(): iterable
     {
-        yield 'fleet' => ['/pilihan-armada', 'Pilihan Armada', ['page-header', 'classes', 'visual-disclaimer', 'why-electric-fleet', 'closing-cta']];
+        yield 'fleet' => ['/pilihan-armada', 'Pilihan Armada', ['page-header', 'classes', 'why-electric-fleet', 'closing-cta']];
         yield 'how-it-works' => ['/cara-kerja', 'Cara Kerja', ['page-header', 'partnership-steps', 'service-coverage', 'closing-cta']];
     }
 

@@ -332,7 +332,7 @@ return [
                 'disclaimer' => [
                     'label' => 'Disclaimer Footer',
                     'type' => 'textarea',
-                    'default' => 'Visual merupakan ilustrasi, sebagian dibuat dengan bantuan AI. Tipe dan merek motor listrik bersifat umum dan opsional, menyesuaikan ketersediaan. Angka simulasi kemitraan adalah estimasi, bukan jaminan.',
+                    'default' => null,
                     'maxlength' => 600,
                     'rules' => ['nullable', 'string', 'max:600'],
                 ],

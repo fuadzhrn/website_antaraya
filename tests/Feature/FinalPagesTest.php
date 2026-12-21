@@ -56,7 +56,7 @@ class FinalPagesTest extends TestCase
     public static function pages(): iterable
     {
         yield 'about' => ['/tentang-kami', 'Tentang Kami', ['page-header', 'program-profile', 'ecosystem-roles', 'vision-pillars', 'closing-cta']];
-        yield 'faq-legal' => ['/faq-legalitas', 'FAQ &amp; Legalitas', ['page-header', 'faq', 'general-disclaimer']];
+        yield 'faq-legal' => ['/faq-legalitas', 'FAQ &amp; Legalitas', ['page-header', 'faq']];
         yield 'disclaimer' => ['/syarat-disclaimer', 'Syarat &amp; Disclaimer', ['content']];
         yield 'privacy' => ['/kebijakan-privasi', 'Kebijakan Privasi', ['content']];
     }

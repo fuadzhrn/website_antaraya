@@ -76,7 +76,7 @@ return [
             'sections' => [
                 'page-header' => $pageHeader,
                 'classes' => ['name' => 'Kelas Motor', 'repeaters' => ['items' => ['min' => 1, 'max' => 6]]],
-                'visual-disclaimer' => ['name' => 'Keterangan Visual'],
+                'visual-disclaimer' => ['name' => 'Keterangan Visual', 'is_active' => false],
                 'why-electric-fleet' => ['name' => 'Keunggulan Armada Motor Listrik', 'repeaters' => ['items' => ['min' => 1, 'max' => 8]]],
                 'closing-cta' => $closingCta,
             ],
@@ -100,7 +100,7 @@ return [
                 'faq' => ['name' => 'Pertanyaan & Jawaban', 'repeaters' => ['items' => ['min' => 1, 'max' => 30]]],
                 // Nonaktif sampai klien mengirim dokumen (CLAUDE.md bagian 7 no. 11).
                 'legal-documents' => ['name' => 'Dokumen Legalitas', 'is_active' => false, 'repeaters' => ['items' => ['min' => 0, 'max' => 12]]],
-                'general-disclaimer' => ['name' => 'Disclaimer Umum'],
+                'general-disclaimer' => ['name' => 'Disclaimer Umum', 'is_active' => false],
             ],
         ],
         'disclaimer' => [

@@ -90,17 +90,18 @@ class LayoutVariationTest extends TestCase
             ->assertSee('noindex', false);
     }
 
-    /** Setiap gambar ilustrasi wajib berketerangan. */
+    /** Keputusan pemilik: keterangan gambar hanya ada di halaman Syarat & Disclaimer. */
     #[DataProvider('publicPages')]
-    public function test_every_ai_image_carries_an_illustration_label(string $url): void
+    public function test_pages_show_no_illustration_notes_and_images_are_complete(string $url): void
     {
         $html = $this->get($url)->getContent();
 
-        preg_match_all('#<img[^>]+assets/images/(?:about|home|errors)/[^>]+>#', $html, $images);
-        preg_match_all('#<figure\b.*?</figure>#s', $html, $figures);
-        $labelled = array_filter($figures[0], fn (string $figure) => preg_match('#assets/images/(?:about|home|errors)/#', $figure) && str_contains($figure, '>Ilustrasi</figcaption>'));
+        if ($url !== '/syarat-disclaimer') {
+            $this->assertStringNotContainsStringIgnoringCase('ilustrasi', strip_tags($html));
+            $this->assertStringNotContainsString('Disclaimer umum', $html);
+        }
 
-        $this->assertCount(count($images[0]), $labelled);
+        preg_match_all('#<img[^>]+assets/images/(?:about|home|errors)/[^>]+>#', $html, $images);
 
         foreach ($images[0] as $image) {
             $this->assertMatchesRegularExpression('/alt="[^"]+"/', $image);

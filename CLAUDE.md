@@ -248,10 +248,11 @@ Fallback stack: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
 - Gambar di `fleet/` dari PDF klien (WebP transparan); `about/`, `home/`, `og/`, dan `errors/`
   adalah **ilustrasi AI**. **Lebar tampil maksimal ±setengah lebar file** agar tetap tajam di
   layar retina.
-- Setiap pemakaian gambar ilustrasi wajib berketerangan "Ilustrasi": pakai `<x-illustration>`
-  (foto) atau `<x-fitted-image>` (gambar kartu). Berkas `{nama}-{lebar}.webp` di folder yang sama
-  otomatis menjadi `srcset`.
-- Wajib keterangan "Visual merupakan ilustrasi; tipe & merek motor menyesuaikan ketersediaan".
+- Pakai `<x-illustration>` (foto) atau `<x-fitted-image>` (gambar kartu). Berkas
+  `{nama}-{lebar}.webp` di folder yang sama otomatis menjadi `srcset`.
+- **Keputusan pemilik (21 Desember 2026):** gambar tidak diberi keterangan "Ilustrasi", dan
+  keterangan visual/disclaimer umum tidak tampil di halaman mana pun selain Syarat & Disclaimer.
+  Disclaimer estimasi di dekat angka simulasi tetap wajib (bagian 1).
 - Gambar ini statis sementara; setelah CMS halaman jadi, diunggah lewat Media Library.
 
 ### Arah desain
@@ -301,9 +302,8 @@ disclaimer umum.
 
 **Footer (semua halaman):** logo ANTARAYA & PT Jalur Arah Nusantara, tagline "Solusi Mitra
 Punya Bisnis Armada & Driver Punya Motor Usaha Tanpa DP", alamat kantor, alamat pool/hub
-baterai (menyusul), WhatsApp/telepon, email, website, media sosial (menyusul), disclaimer
-singkat (ilustrasi AI, tipe/merek motor opsional, estimasi simulasi), tautan Syarat &
-Disclaimer dan Kebijakan Privasi.
+baterai (menyusul), WhatsApp/telepon, email, website, media sosial (menyusul), tautan
+Syarat & Disclaimer dan Kebijakan Privasi. Disclaimer footer kosong secara bawaan.
 
 **Elemen global:** tombol WhatsApp melayang di semua halaman.
 
@@ -358,7 +358,7 @@ Kolom **Sumber data**:
 | schemes | `closing-cta` | CTA penutup | CMS |
 | fleet | `page-header` | "showroom": judul di tengah, chip kelas (anchor `#kelas-{kelas}`), motor di atas jalan | CMS + KODE (chip) |
 | fleet | `classes` | 3 kelas motor: nama kelas, contoh merek, setoran, deskripsi, galeri | REPEATER (Media) + SETTINGS (setoran) |
-| fleet | `visual-disclaimer` | keterangan tipe & merek general/opsional | CMS |
+| fleet | `visual-disclaimer` | keterangan tipe & merek general/opsional (nonaktif) | CMS |
 | fleet | `why-electric-fleet` | 4 keunggulan armada motor listrik | REPEATER |
 | fleet | `closing-cta` | CTA penutup | CMS |
 | how-it-works | `page-header` | minimalis: angka besar jumlah langkah, judul, sub-judul, gambar opsional | CMS + KODE (angka) |
@@ -368,7 +368,7 @@ Kolom **Sumber data**:
 | faq-legal | `page-header` | "pusat bantuan": judul di kiri, sub-judul di kanan | CMS |
 | faq-legal | `faq` | pertanyaan & jawaban | REPEATER |
 | faq-legal | `legal-documents` | dokumen legalitas (gambar/PDF) | REPEATER (Media) |
-| faq-legal | `general-disclaimer` | disclaimer umum | CMS |
+| faq-legal | `general-disclaimer` | disclaimer umum (nonaktif) | CMS |
 | disclaimer | `content` | isi syarat & disclaimer | CMS (teks panjang) |
 | privacy | `content` | isi kebijakan privasi | CMS (teks panjang) |
 

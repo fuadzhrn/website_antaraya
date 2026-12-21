@@ -55,9 +55,3 @@
     margin-bottom: var(--ca-space-5);
     object-fit: contain;
 }
-
-/* Di atas jalan navy: label putih agar tidak menyatu dengan aspal */
-.ca-fleet-header__scene .ca-illustration-tag {
-    background-color: var(--ca-white);
-    color: var(--ca-navy-900);
-}

@@ -25,7 +25,7 @@ class UpdateHomeSectionRequest extends PageSectionRequest
                 ...$this->imageRules('image_left'),
                 ...$this->imageRules('image_center'),
                 ...$this->imageRules('image_right'),
-                'note' => ['required', 'string', 'max:160'],
+                'note' => ['nullable', 'string', 'max:160'],
             ],
             'key-figures' => [
                 'title' => ['required', 'string', 'max:160'],

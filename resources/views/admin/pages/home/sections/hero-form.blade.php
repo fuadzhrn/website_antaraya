@@ -10,4 +10,4 @@
 <x-admin::cms.image-fields name="image_center" label="Gambar tengah (paling besar)" :image="$content['image_center'] ?? []" :media-items="$mediaItems" />
 <x-admin::cms.image-fields name="image_right" label="Gambar kanan (tidak tampil di HP)" :image="$content['image_right'] ?? []" :media-items="$mediaItems" />
 
-<x-admin::cms.text-field name="note" label="Keterangan gambar" :value="$content['note'] ?? null" required helper="Wajib ada: menjelaskan bahwa gambar adalah ilustrasi." />
+<x-admin::cms.text-field name="note" label="Keterangan gambar" :value="$content['note'] ?? null" helper="Kosongkan bila tidak diperlukan." />

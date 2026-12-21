@@ -41,7 +41,9 @@
                 @endforeach
             </div>
 
-            <p class="ca-hero__note">{{ $data['note'] }}</p>
+            @if ($data['note'])
+                <p class="ca-hero__note">{{ $data['note'] }}</p>
+            @endif
         </div>
     </section>
 @endif

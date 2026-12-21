@@ -31,7 +31,7 @@ return [
             'image_left' => $image('driver-penumpang', 'Driver motor listrik mengantar penumpang'),
             'image_center' => $image('motor-maxi-polytron', 'Motor listrik kelas MAXI'),
             'image_right' => $image('driver-pesan-antar-makanan', 'Driver motor listrik mengantar pesanan makanan'),
-            'note' => 'Visual merupakan ilustrasi; tipe & merek motor menyesuaikan ketersediaan',
+            'note' => null,
         ],
 
         // Nilainya dari settings; di sini hanya label (HomePresenter::figures()).

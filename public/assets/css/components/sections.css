@@ -127,23 +127,8 @@
     white-space: pre-line;
 }
 
-/* Keterangan wajib di atas gambar AI/ilustrasi (x-illustration, x-fitted-image) */
-.ca-illustration-tag {
-    position: absolute;
-    right: var(--ca-space-3);
-    bottom: var(--ca-space-3);
-    padding: 2px var(--ca-space-2);
-    background-color: var(--ca-navy-900);
-    border-radius: var(--ca-radius-pill);
-    font-weight: 500;
-    font-size: var(--ca-text-xs);
-    line-height: var(--ca-leading-normal);
-    color: var(--ca-white);
-}
-
 /* x-illustration: foto; batas lebar (setengah lebar file) dari Blade */
 .ca-illustration {
-    position: relative;
     width: 100%;
     margin: 0;
     border-radius: var(--ca-radius-card);

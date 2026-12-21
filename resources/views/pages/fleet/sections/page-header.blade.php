@@ -17,7 +17,6 @@
             <x-road class="ca-fleet-header__road" />
             @if ($data['image'])
                 <img class="ca-fleet-header__motor" src="{{ $data['image']['src'] }}" alt="{{ $data['image']['alt'] }}" width="{{ $data['image']['width'] }}" height="{{ $data['image']['height'] }}" fetchpriority="high">
-                <figcaption class="ca-illustration-tag">Ilustrasi</figcaption>
             @endif
         </figure>
     </section>
