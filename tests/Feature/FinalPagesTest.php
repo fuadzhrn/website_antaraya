@@ -123,7 +123,9 @@ class FinalPagesTest extends TestCase
 
         $this->get('/faq-legalitas')
             ->assertSee('id="legal-documents"', false)
-            ->assertSeeInOrder(['NIB', 'Nomor: 123', $media->url(), '(PDF, ', 'Akta', 'Keterangan akta'], false);
+            ->assertSeeInOrder(['Terverifikasi', 'NIB', 'Nomor: 123', $media->url(), '(PDF, ', 'Akta', 'Keterangan akta'], false);
+        // Akta tanpa berkas tidak boleh mengaku terverifikasi.
+        $this->assertSame(1, substr_count($this->get('/faq-legalitas')->getContent(), 'Terverifikasi'));
         $this->assertTrue(app(MediaUsageService::class)->isUsed($media));
     }
 

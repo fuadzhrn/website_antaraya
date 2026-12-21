@@ -232,16 +232,25 @@ Fallback stack: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
 | `logo-on-dark.png` | `public/assets/images/brand/` | Footer & latar navy (sementara, menunggu file resmi) | 1300×683 |
 | `favicon.png`, `apple-touch-icon.png` | `public/assets/images/brand/` | Favicon PNG & ikon layar HP | 512 / 180 |
 | `favicon.ico` | `public/` | Favicon tab browser | 16–48 |
-| `motor-maxi-polytron.webp` | `public/assets/images/fleet/` | Hero, katalog kelas MAXI | 618×1039 |
+| `motor-maxi-polytron.webp` | `public/assets/images/fleet/` | Hero, header Pilihan Armada, katalog kelas MAXI | 618×1039 |
 | `motor-swap-zuzu-tukar-baterai.webp` | `public/assets/images/fleet/` | Katalog kelas SWAP | 596×463 |
-| `stasiun-tukar-baterai.webp` | `public/assets/images/fleet/` | Katalog kelas BaaS (sementara, belum ada foto VinFast) | 416×575 |
+| `stasiun-tukar-baterai.webp` | `public/assets/images/fleet/` | Tidak dipakai lagi (diganti `home/tukar-baterai.webp`) | 416×575 |
 | `driver-penumpang.webp` | `public/assets/images/fleet/` | Hero, layanan antar penumpang | 338×564 |
 | `driver-pesan-antar-makanan.webp` | `public/assets/images/fleet/` | Hero, layanan pesan-antar makanan | 362×564 |
 | `driver-paket-instan.webp` | `public/assets/images/fleet/` | Layanan paket instan | 341×564 |
-| `mitra-diskusi.webp` | `public/assets/images/fleet/` | Tentang Kami / peran mitra | 371×580 |
+| `mitra-diskusi.webp` | `public/assets/images/fleet/` | Tidak dipakai lagi (diganti `about/mitra-driver-hub.webp`) | 371×580 |
+| `mitra-driver-hub.webp`, `mitra-driver-hub-800.webp` | `public/assets/images/about/` | Header Tentang Kami (ilustrasi AI) | 1600×1200 / 800×600 |
+| `hub-armada.webp`, `hub-armada-600.webp` | `public/assets/images/home/` | Beranda `partnership-summary` (ilustrasi AI) | 1200×900 / 600×450 |
+| `tukar-baterai.webp`, `tukar-baterai-600.webp` | `public/assets/images/home/` | Beranda `why-electric`, katalog kelas BaaS; tampil maks. 600px (ilustrasi AI) | 1200×900 / 600×450 |
+| `og-default.jpg` | `public/assets/images/og/` | Gambar saat link dibagikan; bisa diganti lewat settings `seo.og_image`. Label "Ilustrasi AI" di gambar wajib dipertahankan | 1200×630 |
+| `404-salah-belok.webp` | `public/assets/images/errors/` | Halaman 404 (ilustrasi AI) | 800×800 |
 
-- Semua gambar dari PDF klien, WebP transparan. **Lebar tampil maksimal ±setengah lebar file**
-  agar tetap tajam di layar retina.
+- Gambar di `fleet/` dari PDF klien (WebP transparan); `about/`, `home/`, `og/`, dan `errors/`
+  adalah **ilustrasi AI**. **Lebar tampil maksimal ±setengah lebar file** agar tetap tajam di
+  layar retina.
+- Setiap pemakaian gambar ilustrasi wajib berketerangan "Ilustrasi": pakai `<x-illustration>`
+  (foto) atau `<x-fitted-image>` (gambar kartu). Berkas `{nama}-{lebar}.webp` di folder yang sama
+  otomatis menjadi `srcset`.
 - Wajib keterangan "Visual merupakan ilustrasi; tipe & merek motor menyesuaikan ketersediaan".
 - Gambar ini statis sementara; setelah CMS halaman jadi, diunggah lewat Media Library.
 
@@ -331,32 +340,32 @@ Kolom **Sumber data**:
 | home | `hero` | eyebrow, headline, sub-headline, 2 CTA (Hitung Simulasi → `/skema-simulasi#calculator`, WhatsApp), visual | CMS |
 | home | `key-figures` | 4 angka: kuota unit, DP kemitraan, bagi hasil 50:50, motor tanpa DP | SETTINGS + CMS (label) |
 | home | `advantages` | 4 kartu keunggulan | REPEATER (teks boleh menyisipkan variabel, lihat "Teks dengan variabel") |
-| home | `why-electric` | tabel perbandingan bensin vs listrik: biaya energi, perawatan, prioritas order, pendapatan driver | REPEATER (baris aspek) |
-| home | `partnership-summary` | biaya kemitraan, DP, masa kemitraan, kuota unit | SETTINGS + CMS (label) |
+| home | `why-electric` | tabel perbandingan bensin vs listrik: biaya energi, perawatan, prioritas order, pendapatan driver; gambar di samping tabel | REPEATER (baris aspek) + CMS (gambar) |
+| home | `partnership-summary` | biaya kemitraan, DP, masa kemitraan, kuota unit; gambar di samping kartu | SETTINGS + CMS (label, gambar) |
 | home | `ecosystem` | logo aplikator (Grab, Gojek, Maxim, Lalamove) & merek motor (Polytron, VinFast, Smoot) | REPEATER (Media), bisa dinonaktifkan |
 | home | `closing-cta` | kalimat penutup + tombol WhatsApp "Konsultasi Gratis" | CMS + SETTINGS |
-| about | `page-header` | judul, sub-judul, gambar opsional | CMS |
+| about | `page-header` | "split foto": judul, sub-judul di kiri, foto di kanan | CMS |
 | about | `program-profile` | profil program & proposisi nilai | CMS |
 | about | `ecosystem-roles` | peran ANTARAYA → Mitra → Driver (diagram alur) | REPEATER |
 | about | `vision-pillars` | visi ekosistem + 4 pilar utama | CMS + REPEATER |
 | about | `closing-cta` | CTA penutup | CMS |
-| schemes | `page-header` | judul, sub-judul, gambar opsional (diagram 35/32,5/32,5) | CMS |
-| schemes | `partnership-structure` | biaya, DP, kuota, skema baterai & tenor | SETTINGS + CMS |
-| schemes | `calculator` | kalkulator interaktif (lihat bagian 6) | SETTINGS + KODE |
+| schemes | `page-header` | "angka di depan" (navy): judul, sub-judul, 4 angka (biaya, DP, kuota, masa), gambar opsional | CMS + SETTINGS; label angka dari `partnership-structure` |
+| schemes | `calculator` | kalkulator interaktif (lihat bagian 6); kartunya menindih tepi bawah header | SETTINGS + KODE |
+| schemes | `partnership-structure` | skema baterai & tenor, diagram pembagian setoran, label 4 angka header | SETTINGS + CMS |
 | schemes | `driver-earnings` | tabel gambaran penghasilan bersih driver per kelas | REPEATER (baris kelas) + SETTINGS (setoran) |
 | schemes | `disclaimer` | disclaimer simulasi | CMS |
 | schemes | `battery-bi-checking` | skema baterai terpisah + solusi BI Checking | CMS + SETTINGS (biaya tambahan) |
 | schemes | `closing-cta` | CTA penutup | CMS |
-| fleet | `page-header` | judul, sub-judul, gambar opsional | CMS |
+| fleet | `page-header` | "showroom": judul di tengah, chip kelas (anchor `#kelas-{kelas}`), motor di atas jalan | CMS + KODE (chip) |
 | fleet | `classes` | 3 kelas motor: nama kelas, contoh merek, setoran, deskripsi, galeri | REPEATER (Media) + SETTINGS (setoran) |
 | fleet | `visual-disclaimer` | keterangan tipe & merek general/opsional | CMS |
 | fleet | `why-electric-fleet` | 4 keunggulan armada motor listrik | REPEATER |
 | fleet | `closing-cta` | CTA penutup | CMS |
-| how-it-works | `page-header` | judul, sub-judul, gambar opsional | CMS |
+| how-it-works | `page-header` | minimalis: angka besar jumlah langkah, judul, sub-judul, gambar opsional | CMS + KODE (angka) |
 | how-it-works | `partnership-steps` | alur 5 langkah | REPEATER |
 | how-it-works | `service-coverage` | 3 layanan + transparansi akumulasi setoran | REPEATER |
 | how-it-works | `closing-cta` | CTA penutup | CMS |
-| faq-legal | `page-header` | judul, sub-judul | CMS |
+| faq-legal | `page-header` | "pusat bantuan": judul di kiri, sub-judul di kanan | CMS |
 | faq-legal | `faq` | pertanyaan & jawaban | REPEATER |
 | faq-legal | `legal-documents` | dokumen legalitas (gambar/PDF) | REPEATER (Media) |
 | faq-legal | `general-disclaimer` | disclaimer umum | CMS |
@@ -395,6 +404,11 @@ sama dengan angka di kalkulator.
 halaman**: satu komponen Blade (`resources/views/components/sections/`) dan satu partial form
 admin yang dipakai ulang. Kontennya tetap tersimpan per halaman.
 
+Pengecualian `page-header`: field dan form adminnya sama, tetapi Tentang Kami, Skema & Simulasi,
+Pilihan Armada, Cara Kerja, dan FAQ & Legalitas punya markup sendiri di
+`pages/{slug}/sections/page-header.blade.php`. `x-sections.page-header` hanya untuk
+Syarat & Disclaimer dan Kebijakan Privasi.
+
 ### Field standar setiap section
 
 - `is_active`: tampil atau tidak (semua section)
@@ -432,11 +446,12 @@ admin yang dipakai ulang. Kontennya tetap tersimpan per halaman.
 resources/views/pages/schemes/
 ├── index.blade.php              ← hanya @extends, @push CSS/JS, dan @include section berurutan
 └── sections/
-    ├── partnership-structure.blade.php
+    ├── page-header.blade.php
     ├── calculator.blade.php
+    ├── partnership-structure.blade.php
     ├── driver-earnings.blade.php
     ├── battery-bi-checking.blade.php
-    └── …                        ← page-header, disclaimer, closing-cta memakai komponen berulang
+    └── …                        ← disclaimer, closing-cta memakai komponen berulang
 
 public/assets/css/pages/schemes/
 ├── partnership-structure.css

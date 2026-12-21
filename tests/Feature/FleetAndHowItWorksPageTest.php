@@ -77,8 +77,8 @@ class FleetAndHowItWorksPageTest extends TestCase
         }
 
         $this->assertSame(3, substr_count($response->getContent(), 'data-wa-source="fleet.classes"'));
-        // Setengah lebar file: 596, 416, dan 618 piksel.
-        $response->assertSeeInOrder(['max-width: 298px', 'max-width: 208px', 'max-width: 309px'], false);
+        // Setengah lebar file: 596, 1200, dan 618 piksel.
+        $response->assertSeeInOrder(['max-width: 298px', 'max-width: 600px', 'max-width: 309px'], false);
     }
 
     public function test_steps_follow_published_settings(): void
