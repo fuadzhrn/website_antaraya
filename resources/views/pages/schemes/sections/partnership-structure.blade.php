@@ -1,15 +1,9 @@
 @if ($data['is_active'])
-    <section id="partnership-structure" class="ca-section">
+    <section id="partnership-structure" class="ca-section ca-bg-alt">
         <div class="ca-container">
             <x-section-heading :eyebrow="$data['eyebrow']" :title="$data['title']" :description="$data['subtitle']" />
 
-            <div class="ca-structure__figures">
-                @foreach ($data['figures'] as $figure)
-                    <x-stat-item :value="$figure['value']" :label="$figure['label']" />
-                @endforeach
-            </div>
-
-            <div class="ca-structure__details">
+            <div class="ca-structure">
                 <div class="ca-structure__battery">
                     <span class="ca-icon-chip ca-icon-chip--info"><x-icon name="battery-charging" size="24" /></span>
                     <h3 class="ca-card-title">{{ $data['battery_title'] }}</h3>

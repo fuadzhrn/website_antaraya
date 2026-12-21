@@ -14,7 +14,7 @@
 |
 */
 
-$image = fn (string $file, string $alt) => ['media_id' => null, 'alt' => $alt, 'path' => "assets/images/fleet/{$file}.webp"];
+$image = fn (string $file, string $alt, string $folder = 'fleet') => ['media_id' => null, 'alt' => $alt, 'path' => "assets/images/{$folder}/{$file}.webp"];
 
 return [
     'sections' => [
@@ -22,7 +22,7 @@ return [
             'eyebrow' => 'Pilihan Armada',
             'title' => 'Klasifikasi pilihan tipe & merek motor listrik baru',
             'subtitle' => 'Tersedia kategori kelas motor listrik SWAP, BAAS, dan MAXI dengan unit 100% baru yang hemat biaya energi, minim perawatan, dan mendapat prioritas order di aplikasi.',
-            'image' => ['media_id' => null, 'alt' => null, 'path' => null],
+            'image' => $image('motor-maxi-polytron', 'Ilustrasi motor listrik kelas MAXI di atas jalan'),
         ],
 
         'classes' => [
@@ -45,7 +45,7 @@ return [
                     'example' => 'VinFast Feliz II',
                     'text' => 'Sistem sewa baterai terpisah (Battery as a Service) sehingga harga cicilan unit motor lebih terjangkau.',
                     // Sementara: belum ada foto VinFast Feliz II (CLAUDE.md bagian 7 no. 10).
-                    'image' => $image('stasiun-tukar-baterai', 'Ilustrasi stasiun penukaran baterai motor listrik'),
+                    'image' => $image('tukar-baterai', 'Ilustrasi driver menukar baterai motor listrik di stasiun penukaran', 'home'),
                 ],
                 [
                     'class' => 'maxi',

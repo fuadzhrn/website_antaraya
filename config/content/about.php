@@ -17,7 +17,7 @@ return [
             'eyebrow' => 'Tentang Kami',
             'title' => 'Profil program & ekosistem armada motor listrik baru',
             'subtitle' => 'PT Jalur Arah Nusantara memberikan solusi melalui kemitraan ANTARAYA di segmen kendaraan roda dua listrik untuk menjawab tingginya kebutuhan mobilitas dan pengiriman perkotaan.',
-            'image' => ['media_id' => null, 'alt' => 'Ilustrasi calon mitra berdiskusi mengenai kemitraan armada motor listrik', 'path' => 'assets/images/fleet/mitra-diskusi.webp'],
+            'image' => ['media_id' => null, 'alt' => 'Ilustrasi mitra dan driver di hub armada motor listrik', 'path' => 'assets/images/about/mitra-driver-hub.webp'],
         ],
 
         'program-profile' => [

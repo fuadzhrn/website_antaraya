@@ -1,0 +1,14 @@
+/* ANTARAYA — Tentang Kami: header teks kiri + foto kanan */
+
+.ca-about-header {
+    display: grid;
+    gap: var(--ca-space-8);
+}
+
+@media (min-width: 960px) {
+    .ca-about-header {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--ca-space-16);
+    }
+}

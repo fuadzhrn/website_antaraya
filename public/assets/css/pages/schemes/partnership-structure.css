@@ -1,36 +1,15 @@
 /* ANTARAYA — Skema & Simulasi: struktur kemitraan & pembagian setoran */
 
-.ca-structure__figures {
+.ca-structure {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: var(--ca-space-5);
     margin-top: var(--ca-space-10);
-}
-
-.ca-structure__figures .ca-stat-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ca-space-2);
-    padding: var(--ca-space-6);
-    border: 1px solid var(--ca-color-border);
-    border-radius: var(--ca-radius-card);
-}
-
-.ca-structure__figures .ca-stat-item__value {
-    font-weight: 800;
-    font-size: 28px;
-    white-space: nowrap;
-}
-
-.ca-structure__details {
-    display: grid;
-    gap: var(--ca-space-5);
-    margin-top: var(--ca-space-5);
 }
 
 .ca-structure__battery,
 .ca-distribution {
     padding: var(--ca-space-6);
+    background-color: var(--ca-white);
     border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-card);
 }
@@ -99,7 +78,7 @@
 }
 
 @media (min-width: 900px) {
-    .ca-structure__details {
+    .ca-structure {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

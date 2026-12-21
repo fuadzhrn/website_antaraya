@@ -1,0 +1,69 @@
+/* ANTARAYA — Skema & Simulasi: header navy dengan empat angka kemitraan */
+
+.ca-schemes-header {
+    --ca-calculator-overlap: 32px;
+}
+
+.ca-schemes-header--overlap {
+    padding-bottom: calc(var(--ca-section-space-small) + var(--ca-calculator-overlap));
+}
+
+.ca-schemes-header__top {
+    display: grid;
+    gap: var(--ca-space-8);
+}
+
+.ca-schemes-header__figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ca-space-6) var(--ca-space-4);
+    margin: var(--ca-space-10) 0 0;
+    padding-top: var(--ca-space-8);
+    border-top: 1px solid var(--ca-navy-800);
+}
+
+.ca-schemes-header__figures .ca-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-1);
+}
+
+.ca-schemes-header__figures .ca-stat-item__label {
+    font-size: var(--ca-text-sm);
+    color: var(--ca-navy-200);
+}
+
+.ca-schemes-header__figures .ca-stat-item__value {
+    font-weight: 800;
+    font-size: clamp(19px, 5.4vw, 36px);
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--ca-orange-500);
+}
+
+@media (min-width: 960px) {
+    .ca-schemes-header {
+        --ca-calculator-overlap: 64px;
+    }
+
+    .ca-schemes-header__top:has(.ca-illustration) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+        align-items: center;
+    }
+
+    .ca-schemes-header__figures {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ca-schemes-header__figures .ca-stat-item__value {
+        font-size: clamp(24px, 2.7vw, 38px);
+    }
+}
+
+.ca-schemes-header .ca-section-heading {
+    max-width: 860px;
+}
+
+.ca-schemes-header h1 {
+    text-wrap: balance;
+}

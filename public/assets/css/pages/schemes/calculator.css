@@ -1,15 +1,37 @@
 /* ANTARAYA — Skema & Simulasi: kalkulator (input ±40%, hasil ±60%) */
 
+/* Kartu putih; pada varian overlap menindih tepi bawah header navy */
+.ca-calculator-section {
+    --ca-calculator-overlap: 32px;
+}
+
+.ca-calculator-section--overlap {
+    padding-top: 0;
+    scroll-margin-top: calc(var(--ca-header-height) + var(--ca-calculator-overlap) + var(--ca-space-4));
+}
+
+.ca-calculator-card {
+    position: relative;
+    padding: var(--ca-space-6) var(--ca-space-4);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+    box-shadow: var(--ca-shadow-md);
+}
+
+.ca-calculator-section--overlap .ca-calculator-card {
+    margin-top: calc(-1 * var(--ca-calculator-overlap));
+}
+
 .ca-calculator {
     display: grid;
     gap: var(--ca-space-6);
-    margin-top: var(--ca-space-10);
+    margin-top: var(--ca-space-8);
 }
 
 .ca-calculator__inputs,
 .ca-calculator__breakdown {
     padding: var(--ca-space-5);
-    background-color: var(--ca-white);
     border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-card);
 }
@@ -17,6 +39,7 @@
 .ca-calculator__inputs {
     align-self: start;
     min-width: 0;
+    background-color: var(--ca-navy-50);
 }
 
 /* --- Kelas motor (segmented) --------------------------------------------- */
@@ -46,6 +69,7 @@
     gap: var(--ca-space-3);
     min-height: 52px;
     padding: var(--ca-space-2) var(--ca-space-4);
+    background-color: var(--ca-white);
     border: 1.5px solid var(--ca-navy-600);
     border-radius: var(--ca-radius-control);
     color: var(--ca-navy-900);
@@ -254,6 +278,14 @@
 }
 
 @media (min-width: 960px) {
+    .ca-calculator-section {
+        --ca-calculator-overlap: 64px;
+    }
+
+    .ca-calculator-card {
+        padding: var(--ca-space-10);
+    }
+
     .ca-calculator {
         grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
@@ -261,6 +293,6 @@
     .ca-calculator__inputs,
     .ca-calculator__breakdown,
     .ca-calculator__projection {
-        padding: var(--ca-space-8);
+        padding: var(--ca-space-6);
     }
 }

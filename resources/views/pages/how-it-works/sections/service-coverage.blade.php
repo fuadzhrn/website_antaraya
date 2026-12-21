@@ -1,5 +1,5 @@
 @if ($data['is_active'])
-    <section id="service-coverage" class="ca-section ca-bg-alt">
+    <section id="service-coverage" class="ca-section">
         <div class="ca-container">
             <x-section-heading :eyebrow="$data['eyebrow']" :title="$data['title']" :description="$data['subtitle']" />
 

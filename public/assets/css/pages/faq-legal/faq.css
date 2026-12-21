@@ -53,3 +53,44 @@
         transition: none;
     }
 }
+
+/* --- Kartu bantuan: di bawah accordion (HP), menempel di kiri (desktop) ---- */
+.ca-help {
+    display: grid;
+    gap: var(--ca-space-10);
+}
+
+.ca-help__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--ca-space-8) var(--ca-space-6);
+    background-color: var(--ca-navy-900);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-help__card .ca-card-title {
+    margin: 0 0 var(--ca-space-2);
+    font-size: var(--ca-text-2xl);
+    color: var(--ca-white);
+}
+
+.ca-help__card p {
+    margin: 0 0 var(--ca-space-6);
+    color: var(--ca-navy-200);
+}
+
+@media (min-width: 1024px) {
+    .ca-help:has(.ca-help__card) {
+        grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+        align-items: start;
+        gap: var(--ca-space-12);
+    }
+
+    .ca-help__card {
+        position: sticky;
+        top: calc(var(--ca-header-height) + var(--ca-space-6));
+        order: -1;
+        padding: var(--ca-space-8);
+    }
+}

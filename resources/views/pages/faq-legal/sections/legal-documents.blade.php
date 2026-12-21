@@ -8,6 +8,10 @@
                     <li class="ca-documents__item">
                         <span class="ca-icon-chip ca-icon-chip--info"><x-icon name="file-text" size="24" /></span>
                         <div>
+                            {{-- Hanya bila berkasnya terlampir dan bisa diperiksa pengunjung. --}}
+                            @if ($item['file'])
+                                <span class="ca-documents__badge"><x-icon name="badge-check" size="16" />Terverifikasi</span>
+                            @endif
                             <h3 class="ca-card-title">{{ $item['name'] }}</h3>
                             @if ($item['number'])<p>Nomor: {{ $item['number'] }}</p>@endif
                             @if ($item['note'])<p>{{ $item['note'] }}</p>@endif

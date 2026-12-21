@@ -16,6 +16,7 @@
     flex: 0 0 min(85vw, 360px);
     flex-direction: column;
     scroll-snap-align: start;
+    scroll-margin-top: calc(var(--ca-header-height) + var(--ca-space-6));
     background-color: var(--ca-white);
     border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-card);
@@ -79,10 +80,54 @@
 @media (min-width: 1024px) {
     .ca-classes {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--ca-space-5);
+        gap: var(--ca-space-10);
         margin-inline: 0;
         padding: 0;
         overflow: visible;
+    }
+
+    /* Baris showroom: gambar kiri, lalu kanan, bergantian */
+    .ca-class-card {
+        display: grid;
+    }
+
+    .ca-class-card:has(.ca-fitted-image) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ca-class-card:nth-child(even) .ca-fitted-image {
+        order: 1;
+    }
+
+    .ca-class-card .ca-fitted-image {
+        height: auto;
+        min-height: 440px;
+    }
+
+    /* Absolut agar tinggi baris mengikuti area gambar, bukan tinggi file */
+    .ca-class-card .ca-fitted-image img {
+        position: absolute;
+        inset: var(--ca-space-4);
+        width: calc(100% - 2 * var(--ca-space-4));
+        height: calc(100% - 2 * var(--ca-space-4));
+        margin-inline: auto;
+    }
+
+    .ca-class-card__body {
+        justify-content: center;
+        padding: var(--ca-space-12);
+    }
+
+    .ca-class-card__body .ca-card-title {
+        font-size: var(--ca-text-3xl);
+    }
+
+    .ca-class-card__deposit strong {
+        font-size: var(--ca-text-2xl);
+    }
+
+    .ca-class-card .ca-btn,
+    .ca-class-card .ca-whatsapp-missing {
+        margin-top: 0;
     }
 }

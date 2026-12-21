@@ -3,10 +3,10 @@
         <div class="ca-container">
             <x-section-heading :eyebrow="$data['eyebrow']" :title="$data['title']" :description="$data['subtitle']" />
 
-            {{-- HP & tablet: bergeser horizontal (scroll-snap); desktop: 3 kolom. --}}
+            {{-- HP & tablet: bergeser horizontal (scroll-snap); desktop: baris besar berselang-seling. --}}
             <ul class="ca-classes ca-list-reset">
                 @foreach ($data['items'] as $item)
-                    <li class="ca-class-card">
+                    <li id="{{ $item['id'] }}" class="ca-class-card">
                         @if ($item['image'])
                             <x-fitted-image :image="$item['image']" />
                         @endif

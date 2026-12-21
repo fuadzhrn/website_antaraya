@@ -27,12 +27,6 @@ class SchemesPresenter extends PagePresenter
         return match ($sectionKey) {
             'partnership-structure' => [
                 ...$data,
-                'figures' => [
-                    ['value' => $this->text('{biaya_kemitraan}'), 'label' => $data['fee_label']],
-                    ['value' => $this->text('{dp_kemitraan}'), 'label' => $data['down_payment_label']],
-                    ['value' => $this->text('{kuota_unit}'), 'label' => $data['quota_label']],
-                    ['value' => $this->text('{masa_kemitraan}'), 'label' => $data['term_label']],
-                ],
                 'distribution' => $this->distribution($data),
             ],
             'driver-earnings' => [
@@ -55,9 +49,26 @@ class SchemesPresenter extends PagePresenter
 
     protected function finish(array $sections, array $raw): array
     {
+        // Kartu kalkulator menindih tepi bawah header hanya bila keduanya tampil.
+        $overlap = $sections['page-header']['is_active'] && $sections['calculator']['is_active'];
+        $labels = $sections['partnership-structure'];
+
         $sections['calculator'] = [
             ...$sections['calculator'],
             ...$this->calculator((string) ($raw['calculator']['content']['whatsapp_message'] ?? '')),
+            'overlap' => $overlap,
+        ];
+
+        // Angka tampil di header; labelnya tetap diisi admin di partnership-structure.
+        $sections['page-header'] = [
+            ...$sections['page-header'],
+            'overlap' => $overlap,
+            'figures' => [
+                ['value' => $this->text('{biaya_kemitraan}'), 'label' => $labels['fee_label']],
+                ['value' => $this->text('{dp_kemitraan}'), 'label' => $labels['down_payment_label']],
+                ['value' => $this->text('{kuota_unit}'), 'label' => $labels['quota_label']],
+                ['value' => $this->text('{masa_kemitraan}'), 'label' => $labels['term_label']],
+            ],
         ];
 
         return $sections;

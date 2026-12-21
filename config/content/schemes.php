@@ -23,7 +23,7 @@ return [
 
         'partnership-structure' => [
             'eyebrow' => 'Skema tunggal',
-            'title' => 'Struktur & Kuota Kemitraan',
+            'title' => 'Skema baterai, tenor & pembagian setoran',
             'subtitle' => null,
             'fee_label' => 'Biaya kemitraan',
             'down_payment_label' => 'DP biaya kemitraan, sekali di awal',

@@ -1,46 +1,81 @@
-/* ANTARAYA — Tentang Kami: alur pihak dalam ekosistem (3-4 kartu + panah) */
+/* ANTARAYA — Tentang Kami: 3-4 pihak dihubungkan jalur oranye (motif jalan) */
 
 .ca-roles {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ca-space-3);
+    --ca-roles-node: 56px;
+    --ca-roles-road: 16px;
+    --ca-roles-gap: var(--ca-space-6);
+    display: grid;
+    gap: var(--ca-roles-gap);
     margin-top: var(--ca-space-10);
 }
 
 .ca-roles__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--ca-roles-node) minmax(0, 1fr);
+    gap: var(--ca-space-5);
+}
+
+/* Ruas jalan dari titik ini ke titik berikutnya */
+.ca-roles__item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--ca-roles-node) / 2);
+    bottom: calc(-1 * (var(--ca-roles-gap) + var(--ca-roles-node) / 2));
+    left: calc((var(--ca-roles-node) - var(--ca-roles-road)) / 2);
+    width: var(--ca-roles-road);
+    background: repeating-linear-gradient(180deg, var(--ca-white) 0 12px, transparent 12px 22px) center / 2px 100% no-repeat, var(--ca-orange-500);
+}
+
+.ca-roles__node {
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: var(--ca-space-3);
+    justify-content: center;
+    width: var(--ca-roles-node);
+    height: var(--ca-roles-node);
+    background-color: var(--ca-navy-900);
+    border-radius: 50%;
+    color: var(--ca-white);
 }
 
-.ca-roles__item .ca-icon-box {
-    width: 100%;
+.ca-roles__card {
+    padding: var(--ca-space-6);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
 }
 
-.ca-roles__arrow {
-    color: var(--ca-orange-700);
-    transform: rotate(90deg);
+.ca-roles__card .ca-card-title {
+    margin: 0 0 var(--ca-space-2);
+}
+
+.ca-roles__card p {
+    margin: 0;
 }
 
 @media (min-width: 1024px) {
-    .ca-roles,
-    .ca-roles__item {
-        flex-direction: row;
+    .ca-roles {
+        grid-template-columns: repeat(var(--ca-roles-count), minmax(0, 1fr));
     }
 
     .ca-roles__item {
-        flex: 1;
-        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        justify-items: center;
     }
 
-    .ca-roles__item .ca-icon-box {
-        flex: 1;
-        min-width: 0;
-        height: 100%;
+    .ca-roles__item:not(:last-child)::before {
+        top: calc((var(--ca-roles-node) - var(--ca-roles-road)) / 2);
+        right: calc(-50% - var(--ca-roles-gap));
+        bottom: auto;
+        left: 50%;
+        width: auto;
+        height: var(--ca-roles-road);
+        background: repeating-linear-gradient(90deg, var(--ca-white) 0 12px, transparent 12px 22px) center / 100% 2px no-repeat, var(--ca-orange-500);
     }
 
-    .ca-roles__arrow {
-        transform: none;
+    .ca-roles__card {
+        width: 100%;
     }
 }

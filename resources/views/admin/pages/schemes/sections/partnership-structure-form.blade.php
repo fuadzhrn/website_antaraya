@@ -1,5 +1,5 @@
 <x-admin::cms.heading-fields :content="$content" />
-<p class="ca-admin-field__helper">Angka dan persentase diambil otomatis dari Pengaturan Website. Di sini hanya label dan teksnya.</p>
+<p class="ca-admin-field__helper">Angka dan persentase diambil otomatis dari Pengaturan Website. Di sini hanya label dan teksnya. Empat label pertama (biaya, DP, kuota, masa) tampil di Header Halaman.</p>
 @foreach (['fee_label' => 'Label biaya kemitraan', 'down_payment_label' => 'Label DP', 'quota_label' => 'Label kuota', 'term_label' => 'Label masa kemitraan', 'battery_title' => 'Judul blok baterai & tenor'] as $field => $label)
     <x-admin::cms.text-field :name="$field" :label="$label" :value="$content[$field] ?? null" :max="80" required />
 @endforeach

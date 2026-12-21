@@ -1,0 +1,35 @@
+/* ANTARAYA — Cara Kerja: header putih dengan angka besar di samping judul */
+
+.ca-steps-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--ca-space-5);
+}
+
+.ca-steps-header__number {
+    font-family: var(--ca-font-heading);
+    font-weight: 800;
+    font-size: clamp(96px, 20vw, 260px);
+    line-height: 0.8;
+    color: var(--ca-orange-500);
+}
+
+.ca-steps-header__image {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 960px) {
+    .ca-steps-header {
+        align-items: center;
+        gap: var(--ca-space-12);
+    }
+
+    .ca-steps-header:has(.ca-steps-header__image) {
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 400px);
+    }
+
+    .ca-steps-header__image {
+        grid-column: auto;
+    }
+}

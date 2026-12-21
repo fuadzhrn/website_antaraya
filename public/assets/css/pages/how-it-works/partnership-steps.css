@@ -1,32 +1,38 @@
-/* ANTARAYA — Cara Kerja: alur langkah. HP: garis di kiri; desktop: mendatar. */
+/* ANTARAYA — Cara Kerja: 5 langkah di sepanjang satu jalan navy.
+   HP & tablet: jalan lurus di kiri; desktop: jalan berliku di tengah. */
 
 .ca-steps {
-    --ca-step-size: 56px;
-    display: grid;
+    --ca-step-size: 52px;
+    position: relative;
     margin-top: var(--ca-space-10);
+}
+
+.ca-steps__road {
+    display: none;
+}
+
+/* Jalan lurus dengan garis putih putus-putus */
+.ca-steps__list::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--ca-step-size) / 2 - 14px);
+    width: 28px;
+    background: repeating-linear-gradient(180deg, var(--ca-white) 0 12px, transparent 12px 22px) center / 2px 100% no-repeat, var(--ca-navy-900);
+    border-radius: var(--ca-radius-pill);
+}
+
+.ca-steps__list {
+    display: grid;
+    gap: var(--ca-space-8);
+    padding-block: var(--ca-space-5);
 }
 
 .ca-step {
     position: relative;
     display: grid;
-    grid-template-columns: var(--ca-step-size) 1fr;
+    grid-template-columns: var(--ca-step-size) minmax(0, 1fr);
     gap: var(--ca-space-5);
-    padding-bottom: var(--ca-space-8);
-}
-
-.ca-step:last-child {
-    padding-bottom: 0;
-}
-
-/* Garis dari titik ini ke titik berikutnya */
-.ca-step:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    top: var(--ca-step-size);
-    bottom: 0;
-    left: calc(var(--ca-step-size) / 2 - 1px);
-    width: 2px;
-    background-color: var(--ca-navy-200);
 }
 
 .ca-step__number {
@@ -35,12 +41,13 @@
     justify-content: center;
     width: var(--ca-step-size);
     height: var(--ca-step-size);
-    background-color: var(--ca-navy-900);
+    background-color: var(--ca-orange-500);
+    border: 3px solid var(--ca-white);
     border-radius: 50%;
     font-family: var(--ca-font-heading);
     font-weight: 800;
-    font-size: var(--ca-text-2xl);
-    color: var(--ca-orange-500);
+    font-size: var(--ca-text-xl);
+    color: var(--ca-navy-900);
 }
 
 .ca-step .ca-card-title {
@@ -53,28 +60,68 @@
 
 @media (min-width: 1024px) {
     .ca-steps {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        --ca-step-size: 64px;
+    }
+
+    .ca-steps__road {
+        position: absolute;
+        top: 0;
+        left: calc(50% - 160px);
+        display: block;
+        width: 320px;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .ca-steps__asphalt {
+        stroke: var(--ca-navy-900);
+        stroke-width: 44px;
+    }
+
+    .ca-steps__line {
+        stroke: var(--ca-white);
+        stroke-width: 3px;
+        stroke-dasharray: 16 14;
+    }
+
+    .ca-steps__list::before {
+        content: none;
+    }
+
+    /* Tinggi baris sama rata agar titik selalu tepat di lekukan jalan */
+    .ca-steps__list {
+        grid-auto-rows: minmax(180px, 1fr);
+        gap: 0;
+        padding-block: 0;
     }
 
     .ca-step {
-        display: block;
-        padding: 0 var(--ca-space-5) 0 0;
-    }
-
-    .ca-step:last-child {
-        padding-right: 0;
-    }
-
-    .ca-step:not(:last-child)::before {
-        top: calc(var(--ca-step-size) / 2 - 1px);
-        right: 0;
-        bottom: auto;
-        left: var(--ca-step-size);
-        width: auto;
-        height: 2px;
+        display: flex;
+        align-items: center;
     }
 
     .ca-step__number {
-        margin-bottom: var(--ca-space-5);
+        position: absolute;
+        top: 50%;
+        left: calc(50% - 80px);
+        transform: translate(-50%, -50%);
+        font-size: var(--ca-text-2xl);
+    }
+
+    .ca-step:nth-child(even) .ca-step__number {
+        left: calc(50% + 80px);
+    }
+
+    .ca-step__text {
+        width: calc(50% - 132px);
+        max-width: 400px;
+        margin-right: calc(50% + 132px);
+        margin-left: auto;
+        padding-block: var(--ca-space-3);
+    }
+
+    .ca-step:nth-child(even) .ca-step__text {
+        margin-right: auto;
+        margin-left: calc(50% + 132px);
     }
 }

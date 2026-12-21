@@ -61,8 +61,9 @@ return [
             'route_name' => 'schemes',
             'sections' => [
                 'page-header' => $pageHeader,
-                'partnership-structure' => ['name' => 'Struktur Kemitraan & Kuota'],
+                // Tepat setelah header: kartunya menindih tepi bawah header.
                 'calculator' => ['name' => 'Kalkulator Simulasi'],
+                'partnership-structure' => ['name' => 'Struktur Kemitraan & Kuota'],
                 'driver-earnings' => ['name' => 'Gambaran Penghasilan Driver', 'repeaters' => ['rows' => ['min' => 1, 'max' => 6]]],
                 'disclaimer' => ['name' => 'Disclaimer Simulasi'],
                 'battery-bi-checking' => ['name' => 'Skema Baterai & BI Checking'],

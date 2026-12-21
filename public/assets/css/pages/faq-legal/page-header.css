@@ -1,0 +1,24 @@
+/* ANTARAYA — FAQ & Legalitas: header dua kolom teks */
+
+.ca-help-header {
+    display: grid;
+    gap: var(--ca-space-5);
+}
+
+.ca-help-header__subtitle {
+    max-width: 60ch;
+    margin: 0;
+}
+
+@media (min-width: 960px) {
+    .ca-help-header {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: end;
+        gap: var(--ca-space-8) var(--ca-space-16);
+    }
+
+    .ca-help-header__subtitle {
+        padding-left: var(--ca-space-6);
+        border-left: 3px solid var(--ca-orange-500);
+    }
+}
