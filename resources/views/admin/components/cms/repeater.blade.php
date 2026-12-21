@@ -14,7 +14,7 @@
 
 <fieldset class="ca-admin-repeater" data-repeater="{{ $name }}" data-min="{{ $min }}" data-max="{{ $max }}">
     <legend class="ca-admin-cms-group__legend">{{ $label }}</legend>
-    <p class="ca-admin-field__helper">{{ $min > 0 ? "{$min} sampai {$max}" : "Maksimal {$max}" }} item. Urutan di sini = urutan di website.</p>
+    <p class="ca-admin-field__helper">{{ $min === $max ? "Tepat {$max}" : ($min > 0 ? "{$min} sampai {$max}" : "Maksimal {$max}") }} item. Urutan di sini = urutan di website.</p>
     @error('content.'.$name) <p class="ca-admin-field__error" role="alert">{{ $message }}</p> @enderror
 
     <div data-repeater-list>

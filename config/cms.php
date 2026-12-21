@@ -73,9 +73,9 @@ return [
             'route_name' => 'fleet',
             'sections' => [
                 'page-header' => $pageHeader,
-                'classes' => ['name' => 'Kelas Motor'],
+                'classes' => ['name' => 'Kelas Motor', 'repeaters' => ['items' => ['min' => 1, 'max' => 6]]],
                 'visual-disclaimer' => ['name' => 'Keterangan Visual'],
-                'why-electric-fleet' => ['name' => 'Keunggulan Armada Motor Listrik'],
+                'why-electric-fleet' => ['name' => 'Keunggulan Armada Motor Listrik', 'repeaters' => ['items' => ['min' => 1, 'max' => 8]]],
                 'closing-cta' => $closingCta,
             ],
         ],
@@ -84,8 +84,9 @@ return [
             'route_name' => 'how-it-works',
             'sections' => [
                 'page-header' => $pageHeader,
-                'partnership-steps' => ['name' => 'Langkah Kemitraan'],
-                'service-coverage' => ['name' => 'Cakupan Layanan & Transparansi'],
+                // Tepat 5: judul dan tata letaknya memang "5 langkah".
+                'partnership-steps' => ['name' => 'Langkah Kemitraan', 'repeaters' => ['items' => ['min' => 5, 'max' => 5]]],
+                'service-coverage' => ['name' => 'Cakupan Layanan & Transparansi', 'repeaters' => ['items' => ['min' => 1, 'max' => 6]]],
                 'closing-cta' => $closingCta,
             ],
         ],

@@ -175,11 +175,6 @@ class SchemesPresenter extends PagePresenter
         ];
     }
 
-    private function depositRange(string $kelas): string
-    {
-        return $this->text->plain("{setoran_{$kelas}_min} - {setoran_{$kelas}_max}");
-    }
-
     private function formatter(): SimulationFormatterService
     {
         return app(SimulationFormatterService::class);

@@ -23,6 +23,7 @@ abstract class PageSectionRequest extends FormRequest
         'type' => 'Jenis tombol', 'target' => 'Tujuan tombol', 'audience' => 'Audiens WhatsApp', 'message' => 'Pesan WhatsApp',
         'media_id' => 'Gambar', 'alt' => 'Teks alternatif gambar', 'text' => 'Teks', 'icon' => 'Ikon', 'name' => 'Nama',
         'aspect' => 'Aspek', 'petrol' => 'Motor bensin', 'electric' => 'Motor listrik', 'note' => 'Catatan',
+        'class' => 'Kelas motor', 'example' => 'Contoh merek',
     ];
 
     abstract protected function slug(): string;

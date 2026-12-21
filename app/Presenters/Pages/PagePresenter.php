@@ -90,6 +90,12 @@ abstract class PagePresenter
         return $sections;
     }
 
+    /** Rentang setoran harian satu kelas motor, mis. "Rp50.000 - Rp55.000". */
+    protected function depositRange(string $kelas): string
+    {
+        return $this->text->plain("{setoran_{$kelas}_min} - {setoran_{$kelas}_max}");
+    }
+
     protected function text(string $text): HtmlString
     {
         return new HtmlString($this->text->html($text));
