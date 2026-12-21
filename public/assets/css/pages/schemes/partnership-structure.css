@@ -1,0 +1,105 @@
+/* ANTARAYA — Skema & Simulasi: struktur kemitraan & pembagian setoran */
+
+.ca-structure__figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--ca-space-5);
+    margin-top: var(--ca-space-10);
+}
+
+.ca-structure__figures .ca-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-2);
+    padding: var(--ca-space-6);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-structure__figures .ca-stat-item__value {
+    font-weight: 800;
+    font-size: 28px;
+    white-space: nowrap;
+}
+
+.ca-structure__details {
+    display: grid;
+    gap: var(--ca-space-5);
+    margin-top: var(--ca-space-5);
+}
+
+.ca-structure__battery,
+.ca-distribution {
+    padding: var(--ca-space-6);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-structure__battery .ca-card-title {
+    margin: var(--ca-space-4) 0 var(--ca-space-2);
+}
+
+.ca-distribution .ca-card-title {
+    margin: 0 0 var(--ca-space-5);
+}
+
+.ca-distribution__bar {
+    display: flex;
+    height: 56px;
+    border-radius: var(--ca-radius-control);
+    overflow: hidden;
+}
+
+.ca-distribution__bar .ca-distribution__part {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-basis: 0;
+    min-width: 0;
+    font-weight: 600;
+}
+
+/* Tiga tingkat terang yang jelas berbeda: terang, gelap, sedang */
+.ca-distribution__part--penyedia {
+    background-color: var(--ca-navy-200);
+    color: var(--ca-navy-900);
+}
+
+.ca-distribution__part--antaraya {
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
+}
+
+.ca-distribution__part--mitra {
+    background-color: var(--ca-orange-500);
+    color: var(--ca-navy-900);
+}
+
+.ca-distribution__legend {
+    display: grid;
+    gap: var(--ca-space-3);
+    margin-top: var(--ca-space-5);
+}
+
+.ca-distribution__legend li {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    align-items: center;
+    gap: var(--ca-space-3);
+}
+
+.ca-distribution__legend strong {
+    color: var(--ca-navy-900);
+}
+
+.ca-distribution__swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+@media (min-width: 900px) {
+    .ca-structure__details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

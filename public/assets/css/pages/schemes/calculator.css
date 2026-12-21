@@ -1,0 +1,266 @@
+/* ANTARAYA — Skema & Simulasi: kalkulator (input ±40%, hasil ±60%) */
+
+.ca-calculator {
+    display: grid;
+    gap: var(--ca-space-6);
+    margin-top: var(--ca-space-10);
+}
+
+.ca-calculator__inputs,
+.ca-calculator__breakdown {
+    padding: var(--ca-space-5);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-calculator__inputs {
+    align-self: start;
+    min-width: 0;
+}
+
+/* --- Kelas motor (segmented) --------------------------------------------- */
+.ca-calculator__classes {
+    display: grid;
+    gap: var(--ca-space-2);
+    min-width: 0;
+    margin: 0 0 var(--ca-space-8);
+    padding: 0;
+    border: none;
+}
+
+.ca-calculator__classes legend {
+    margin-bottom: var(--ca-space-3);
+    padding: 0;
+}
+
+.ca-calculator__class {
+    position: relative;
+    cursor: pointer;
+}
+
+.ca-calculator__class > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ca-space-3);
+    min-height: 52px;
+    padding: var(--ca-space-2) var(--ca-space-4);
+    border: 1.5px solid var(--ca-navy-600);
+    border-radius: var(--ca-radius-control);
+    color: var(--ca-navy-900);
+}
+
+.ca-calculator__class small {
+    font-size: var(--ca-text-xs);
+    text-align: right;
+    color: var(--ca-color-text);
+}
+
+.ca-calculator__class:hover > span {
+    border-color: var(--ca-navy-900);
+}
+
+.ca-calculator__class input:checked + span {
+    background-color: var(--ca-navy-900);
+    border-color: var(--ca-navy-900);
+    color: var(--ca-white);
+}
+
+.ca-calculator__class input:checked + span small {
+    color: var(--ca-navy-200);
+}
+
+.ca-calculator__class input:focus-visible + span {
+    outline: var(--ca-focus-ring);
+    outline-offset: var(--ca-focus-offset);
+}
+
+/* --- Slider & angka ------------------------------------------------------- */
+.ca-calculator__field {
+    margin-bottom: var(--ca-space-6);
+}
+
+.ca-calculator__field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ca-space-3);
+    min-height: var(--ca-control-height);
+}
+
+.ca-calculator__field-value {
+    font-family: var(--ca-font-heading);
+    font-weight: 700;
+    font-size: var(--ca-text-xl);
+    color: var(--ca-navy-900);
+}
+
+.ca-calculator__number {
+    width: 88px;
+    min-height: var(--ca-control-height);
+    padding: var(--ca-space-2) var(--ca-space-3);
+    border: 1px solid var(--ca-navy-600);
+    border-radius: var(--ca-radius-control);
+    font-weight: 600;
+    font-size: var(--ca-text-base);
+    text-align: right;
+    color: var(--ca-navy-900);
+}
+
+.ca-calculator input[type="range"] {
+    display: block;
+    width: 100%;
+    height: var(--ca-control-height);
+    margin: 0;
+    accent-color: var(--ca-orange-700);
+    cursor: pointer;
+}
+
+.ca-calculator__days {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ca-space-1) var(--ca-space-3);
+    margin: 0;
+    padding-top: var(--ca-space-4);
+    border-top: 1px solid var(--ca-color-border);
+}
+
+.ca-calculator__days strong {
+    color: var(--ca-navy-900);
+}
+
+.ca-calculator__days small {
+    flex-basis: 100%;
+}
+
+/* --- Hasil: rincian per driver -------------------------------------------- */
+.ca-calculator__results {
+    display: grid;
+    justify-items: start;
+    gap: var(--ca-space-5);
+    min-width: 0;
+}
+
+.ca-calculator__breakdown,
+.ca-calculator__projection {
+    width: 100%;
+}
+
+.ca-calculator__steps {
+    margin: 0;
+}
+
+.ca-calculator__steps > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ca-space-4);
+    padding: var(--ca-space-3) 0;
+    border-bottom: 1px solid var(--ca-color-border);
+}
+
+.ca-calculator__steps small {
+    display: block;
+    font-weight: 400;
+    font-size: var(--ca-text-xs);
+    color: var(--ca-color-text);
+}
+
+.ca-calculator__steps dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--ca-navy-900);
+}
+
+.ca-calculator__total {
+    font-weight: 600;
+    color: var(--ca-navy-900);
+}
+
+.ca-calculator__steps > .ca-calculator__share {
+    padding-left: var(--ca-space-5);
+}
+
+.ca-calculator__steps > .ca-calculator__share--mitra {
+    margin-top: var(--ca-space-2);
+    padding-right: var(--ca-space-4);
+    background-color: var(--ca-orange-50);
+    border-bottom: none;
+    border-radius: var(--ca-radius-control);
+}
+
+/* --- Hasil: proyeksi mitra ------------------------------------------------- */
+.ca-calculator__projection {
+    padding: var(--ca-space-6) var(--ca-space-5);
+    background-color: var(--ca-navy-900);
+    border-radius: var(--ca-radius-card);
+    color: var(--ca-white);
+}
+
+.ca-calculator__projection-title {
+    margin: 0 0 var(--ca-space-5);
+    font-size: var(--ca-text-lg);
+    color: var(--ca-white);
+}
+
+.ca-calculator__projection dl {
+    display: grid;
+    gap: var(--ca-space-5);
+    margin: 0;
+}
+
+.ca-calculator__projection dt {
+    font-size: var(--ca-text-sm);
+    color: var(--ca-navy-200);
+}
+
+.ca-calculator__projection dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ca-calculator__projection dd small {
+    display: block;
+    font-weight: 400;
+    color: var(--ca-navy-200);
+}
+
+.ca-calculator__projection dd small[hidden] {
+    display: none;
+}
+
+.ca-calculator__projection-main dd {
+    font-family: var(--ca-font-heading);
+    font-weight: 800;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+    color: var(--ca-orange-500);
+}
+
+@media (min-width: 600px) {
+    .ca-calculator__projection dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ca-calculator__projection-main {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 960px) {
+    .ca-calculator {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .ca-calculator__inputs,
+    .ca-calculator__breakdown,
+    .ca-calculator__projection {
+        padding: var(--ca-space-8);
+    }
+}

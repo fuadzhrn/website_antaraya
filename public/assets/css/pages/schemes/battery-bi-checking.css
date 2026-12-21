@@ -1,0 +1,40 @@
+/* ANTARAYA — Skema & Simulasi: kartu baterai & BI Checking */
+
+.ca-battery-bi {
+    display: grid;
+    gap: var(--ca-space-5);
+    margin-top: var(--ca-space-10);
+}
+
+.ca-battery-bi__card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-battery-bi__card .ca-icon-box {
+    border: none;
+}
+
+.ca-battery-bi__fee {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ca-space-1) var(--ca-space-4);
+    max-width: none;
+    margin: auto var(--ca-space-6) var(--ca-space-6);
+    padding-top: var(--ca-space-4);
+    border-top: 1px solid var(--ca-color-border);
+}
+
+.ca-battery-bi__fee strong {
+    color: var(--ca-navy-900);
+}
+
+@media (min-width: 768px) {
+    .ca-battery-bi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

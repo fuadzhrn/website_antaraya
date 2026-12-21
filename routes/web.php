@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'show'])->defaults('slug', 'home')->name('home');
 
+Route::get('/skema-simulasi', [PageController::class, 'show'])->defaults('slug', 'schemes')->name('schemes');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Styleguide identitas visual — HANYA terdaftar di lingkungan lokal

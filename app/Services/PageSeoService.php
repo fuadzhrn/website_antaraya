@@ -62,6 +62,13 @@ class PageSeoService
         $titleSource = 'page';
         $title = $seoData['meta_title'];
 
+        // Selain Beranda, judul bawaan memuat nama halaman agar tiap halaman
+        // punya <title> sendiri sebelum admin mengisinya.
+        if ($title === null && isset($fallback['page_title'])) {
+            $title = "{$fallback['page_title']} — {$brandName}";
+            $titleSource = 'static';
+        }
+
         if ($title === null) {
             $title = $this->settingsService->get('seo.default_title');
             $titleSource = 'global';
@@ -151,7 +158,7 @@ class PageSeoService
                 'title' => 'ANTARAYA — Jalur Mitra Dapat Armada',
                 'description' => null,
             ],
-            default => ['title' => null, 'description' => null],
+            default => ['title' => null, 'description' => null, 'page_title' => config("cms.pages.{$slug}.name")],
         };
     }
 
