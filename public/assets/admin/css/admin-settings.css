@@ -88,6 +88,137 @@
     color: var(--ca-color-warning);
 }
 
+/* -------------------------------------------------------------------------
+   KEMITRAAN — panel draft -> publish + contoh hasil
+   ------------------------------------------------------------------------- */
+.ca-admin-settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-6);
+    min-width: 0;
+}
+
+.ca-admin-partnership-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ca-space-3);
+    margin-bottom: var(--ca-space-5);
+    font-size: var(--ca-text-sm);
+    color: var(--ca-color-text-muted);
+}
+
+.ca-admin-partnership-status p {
+    margin: 0;
+}
+
+.ca-admin-partnership-errors {
+    margin-bottom: var(--ca-space-5);
+    padding: 12px 14px;
+    border: 1px solid var(--ca-color-border);
+    border-left: 4px solid var(--ca-color-error);
+    border-radius: var(--ca-radius-control);
+    font-size: var(--ca-text-sm);
+    color: var(--ca-color-error);
+}
+
+.ca-admin-partnership-fieldset {
+    margin: 0 0 var(--ca-space-5);
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+.ca-admin-partnership-fieldset__legend {
+    padding: 0;
+    margin: 0 0 var(--ca-space-4);
+    font-family: var(--ca-font-heading);
+    font-weight: 700;
+    font-size: var(--ca-text-base);
+    color: var(--ca-navy-900);
+}
+
+.ca-admin-partnership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--ca-space-6);
+}
+
+/* Satu baris per kelas: terendah, tertinggi, acuan */
+.ca-admin-partnership-grid--setoran {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ca-admin-partnership-grid .ca-admin-field__label {
+    min-height: 2.6em;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.ca-admin-partnership-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ca-space-3);
+    padding-top: var(--ca-space-4);
+    border-top: 1px solid var(--ca-color-border);
+}
+
+.ca-admin-partnership-examples {
+    margin-top: var(--ca-space-8);
+}
+
+.ca-admin-partnership-examples .ca-admin-field__helper {
+    margin-bottom: var(--ca-space-4);
+}
+
+.ca-admin-partnership-examples .ca-admin-table-wrapper {
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-control);
+}
+
+.ca-admin-partnership-examples .ca-admin-table th,
+.ca-admin-partnership-examples .ca-admin-table td {
+    padding: 10px var(--ca-space-4);
+}
+
+.ca-admin-partnership-examples small {
+    font-size: var(--ca-text-xs);
+    color: var(--ca-color-text-muted);
+}
+
+.ca-admin-partnership-history {
+    margin-top: var(--ca-space-6);
+    font-size: var(--ca-text-sm);
+}
+
+.ca-admin-partnership-history summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ca-admin-partnership-history__meta {
+    margin: var(--ca-space-4) 0 var(--ca-space-1);
+    font-weight: 600;
+}
+
+.ca-admin-partnership-history ul {
+    margin: 0;
+    padding-left: var(--ca-space-5);
+}
+
+@media (max-width: 900px) {
+    .ca-admin-partnership-grid,
+    .ca-admin-partnership-grid--setoran {
+        grid-template-columns: 1fr;
+    }
+
+    .ca-admin-partnership-grid .ca-admin-field__label {
+        min-height: 0;
+    }
+}
+
 @media (max-width: 1180px) {
     .ca-admin-settings-shell {
         grid-template-columns: 1fr;

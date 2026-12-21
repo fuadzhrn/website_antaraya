@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ContentWorkflowController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageWorkspaceController;
+use App\Http\Controllers\Admin\PartnershipSettingController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\SeoWorkflowController;
@@ -83,5 +84,10 @@ Route::prefix('admin')->middleware('admin.security-headers')->group(function () 
 
         Route::get('settings', [SiteSettingController::class, 'index'])->name('admin.settings.index');
         Route::patch('settings', [SiteSettingController::class, 'update'])->name('admin.settings.update');
+
+        // Variabel kemitraan: draft -> publish (grup settings lain langsung tersimpan).
+        Route::patch('settings/partnership/draft', [PartnershipSettingController::class, 'saveDraft'])->name('admin.settings.partnership.draft');
+        Route::delete('settings/partnership/draft', [PartnershipSettingController::class, 'discardDraft'])->name('admin.settings.partnership.discard');
+        Route::patch('settings/partnership/publish', [PartnershipSettingController::class, 'publish'])->name('admin.settings.partnership.publish');
     });
 });

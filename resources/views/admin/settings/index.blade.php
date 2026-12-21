@@ -16,7 +16,7 @@
 
 @section('content')
     <p class="ca-admin-section__description">
-        Kelola identitas brand, informasi kontak, footer, media sosial, dan SEO default ANTARAYA.
+        Kelola angka kemitraan, identitas brand, kontak, pesan WhatsApp, footer, media sosial, dan SEO default ANTARAYA.
     </p>
 
     <div class="ca-admin-settings-shell">
@@ -26,11 +26,16 @@
             @endforeach
         </nav>
 
+        <div class="ca-admin-settings-content">
+        @include('admin.settings.partials.partnership')
+
         <form method="POST" action="{{ route('admin.settings.update') }}" class="ca-admin-settings-form" data-settings-form novalidate>
             @csrf
             @method('PATCH')
 
             @foreach ($groups as $groupKey => $groupData)
+                @continue(($groupData['workflow'] ?? null) === 'draft')
+
                 <section id="{{ $groupKey }}" class="ca-admin-settings-group">
                     <h2 class="ca-admin-settings-group__title">{{ $groupData['label'] }}</h2>
 
@@ -55,8 +60,8 @@
                                 helper="Kosongkan untuk memakai tampilan bawaan (nama brand berupa teks)."
                             />
                         @elseif ($fieldData['type'] === 'textarea')
-                            <x-admin::form.field :name="$errorKey" :label="$fieldData['label']" :required="$isRequired">
-                                <x-admin::form.textarea :name="$inputName" :error-key="$errorKey" rows="4" :value="$currentValue" />
+                            <x-admin::form.field :name="$errorKey" :label="$fieldData['label']" :required="$isRequired" :helper="$fieldData['helper'] ?? null">
+                                <x-admin::form.textarea :name="$inputName" :error-key="$errorKey" rows="4" :value="$currentValue" :maxlength="$fieldData['maxlength'] ?? null" :helper="$fieldData['helper'] ?? null" />
                             </x-admin::form.field>
                         @elseif ($fieldData['type'] === 'select')
                             <x-admin::form.field :name="$errorKey" :label="$fieldData['label']" :required="$isRequired">
@@ -83,10 +88,14 @@
                 <x-admin::button type="submit" variant="primary" icon="save">Simpan Pengaturan</x-admin::button>
             </div>
         </form>
+        </div>
     </div>
 @endsection
 
 @push('scripts')
     <script src="{{ asset_v('assets/admin/js/media-picker.js') }}" defer></script>
     <script src="{{ asset_v('assets/admin/js/site-settings.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-numeric-preview.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/partnership-settings.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-content-workflow.js') }}" defer></script>
 @endpush

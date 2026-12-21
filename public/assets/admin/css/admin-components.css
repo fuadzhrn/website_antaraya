@@ -628,3 +628,39 @@
         transition: none;
     }
 }
+
+/* -------------------------------------------------------------------------
+   NUMERIC FIELD — input angka + pratinjau format di kanannya
+   ------------------------------------------------------------------------- */
+.ca-admin-numeric-field__title {
+    margin: 0 0 var(--ca-space-3);
+    font-weight: 600;
+    color: var(--ca-navy-900);
+}
+
+.ca-admin-numeric-field__row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ca-admin-numeric-field__preview {
+    font-family: var(--ca-font-ui);
+    font-size: var(--ca-text-xs);
+    font-weight: 600;
+    color: var(--ca-color-info);
+}
+
+/* -------------------------------------------------------------------------
+   CONFIRM DIALOG — tombol di dalam <x-admin::confirm-dialog>
+   ------------------------------------------------------------------------- */
+.ca-admin-confirm-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--ca-space-3);
+    margin-top: var(--ca-space-4);
+}
+
+.ca-admin-confirm-dialog__actions form {
+    margin: 0;
+}

@@ -3,10 +3,12 @@
     'label' => null,
     'required' => false,
     'helper' => null,
+    // Pesan dari error bag bernama; default: bag bawaan.
+    'error' => null,
 ])
 
 @php
-    $errorMessage = $errors->first($name);
+    $errorMessage = $error ?? $errors->first($name);
 @endphp
 
 <div class="ca-admin-field">

@@ -8,7 +8,9 @@ use Illuminate\Foundation\Http\FormRequest;
  * Validates POST data shaped as settings[group][field] => value — the
  * whitelist of valid group/field pairs comes entirely from
  * config('site-settings.groups'); nothing outside it is ever validated
- * or persisted (see SettingsService::setMany()).
+ * or persisted (see SettingsService::setMany()). Draft-workflow groups
+ * (partnership) are not part of this form — see
+ * UpdatePartnershipDraftRequest.
  */
 class UpdateSiteSettingsRequest extends FormRequest
 {
@@ -26,13 +28,32 @@ class UpdateSiteSettingsRequest extends FormRequest
             'settings' => ['array'],
         ];
 
-        foreach (config('site-settings.groups') as $groupKey => $groupData) {
+        foreach ($this->directGroups() as $groupKey => $groupData) {
             foreach ($groupData['fields'] as $fieldKey => $fieldData) {
                 $rules["settings.{$groupKey}.{$fieldKey}"] = $fieldData['rules'];
             }
         }
 
         return $rules;
+    }
+
+    /**
+     * Label admin sebagai nama field di pesan error ("Email harus …",
+     * bukan "settings.contact.email harus …").
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        $attributes = [];
+
+        foreach ($this->directGroups() as $groupKey => $groupData) {
+            foreach ($groupData['fields'] as $fieldKey => $fieldData) {
+                $attributes["settings.{$groupKey}.{$fieldKey}"] = $fieldData['label'];
+            }
+        }
+
+        return $attributes;
     }
 
     /**
@@ -48,7 +69,7 @@ class UpdateSiteSettingsRequest extends FormRequest
             return;
         }
 
-        foreach (config('site-settings.groups') as $groupKey => $groupData) {
+        foreach ($this->directGroups() as $groupKey => $groupData) {
             foreach ($groupData['fields'] as $fieldKey => $fieldData) {
                 if (! array_key_exists($fieldKey, $settings[$groupKey] ?? [])) {
                     continue;
@@ -74,5 +95,14 @@ class UpdateSiteSettingsRequest extends FormRequest
         }
 
         $this->merge(['settings' => $settings]);
+    }
+
+    /** @return array<string, array<string, mixed>> grup yang langsung tersimpan (tanpa draft) */
+    private function directGroups(): array
+    {
+        return array_filter(
+            config('site-settings.groups'),
+            fn (array $group) => ($group['workflow'] ?? null) !== 'draft',
+        );
     }
 }

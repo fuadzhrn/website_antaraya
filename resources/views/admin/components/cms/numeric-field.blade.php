@@ -1,80 +1,98 @@
 {{--
-    One {label, value, helper} numeric triple for a CMS section. Renders a
-    raw number input (never a formatted string) plus a client-side preview
-    slot that only reflects the typed value back as Rp/hari/persen — the
-    preview never computes anything and is never the source of truth
-    (validation server-side is). Tahap 1: the preview script lived in the
-    removed admin-simulation-editor.js (see git history) and must be wired
-    up again when this component is next used.
+    Input angka mentah (tidak pernah string terformat) + pratinjau format
+    langsung di bawahnya: Rp / hari / bulan / tahun / unit / driver / %.
+    Pratinjau (public/assets/admin/js/admin-numeric-preview.js) hanya
+    memformat nilai yang diketik; validasi tetap di server.
 
-    $format: 'rupiah'|'days'|'percentage'|null — null renders the value
-    input disabled with a "belum ditentukan" notice instead, reserved for
-    a future field whose type audit cannot yet be determined.
---}}
-{{--
-    NOTE: $format's @props default is intentionally null, NOT 'rupiah'.
-    Blade's @props macro resolves defaults via `$var ?? $default`, so a
-    caller explicitly passing `:format="null"` would otherwise be silently
-    overwritten back to a non-null default — null and "not passed" must
-    stay indistinguishable from each other, never from a real format.
-    Every other caller passes an explicit non-null format string, so this
-    changes nothing for them.
+    Dua mode:
+    - value-only (dipakai Pengaturan Website): satu input bernama $name.
+    - default (section CMS): tiga input {label, value, helper} di bawah
+      $namePrefix.
+
+    $format wajib salah satu format SimulationFormatterService.
 --}}
 @props([
-    'namePrefix',
-    'errorKeyPrefix',
-    'values' => [],
+    'format',
     'fieldLabel',
-    'format' => null,
+    'valueOnly' => false,
+
+    // mode value-only
+    'name' => null,
+    'errorKey' => null,
+    'value' => null,
+    'error' => null,
+    'helper' => null,
+    'required' => false,
+    'emptyText' => '—',
+
+    // mode default
+    'namePrefix' => null,
+    'errorKeyPrefix' => null,
+    'values' => [],
     'labelMax' => 100,
     'helperMax' => 300,
 ])
 
-<div class="ca-admin-numeric-field" data-numeric-field data-numeric-format="{{ $format }}">
-    <p class="ca-admin-numeric-field__title">{{ $fieldLabel }}</p>
+@php
+    $unitLabels = [
+        'rupiah' => 'Rupiah', 'percentage' => 'Persen', 'days' => 'Hari', 'months' => 'Bulan',
+        'years' => 'Tahun', 'units' => 'Unit', 'drivers' => 'Driver', 'integer' => 'Angka',
+    ];
 
-    <x-admin::form.field :name="$errorKeyPrefix.'.label'" label="Label Tampilan">
-        <x-admin::form.input
-            :name="$namePrefix.'[label]'"
-            :error-key="$errorKeyPrefix.'.label'"
-            :value="$values['label'] ?? ''"
-            :maxlength="$labelMax"
-        />
-    </x-admin::form.field>
+    $inputName = $valueOnly ? $name : $namePrefix.'[value]';
+    $inputKey = $valueOnly ? $errorKey : $errorKeyPrefix.'.value';
+    $inputValue = old($inputKey, $valueOnly ? $value : ($values['value'] ?? ''));
+    $inputError = $error ?? $errors->first($inputKey);
+@endphp
 
-    @if ($format === null)
-        <div class="ca-admin-field">
-            <label class="ca-admin-field__label">Nilai</label>
-            <input type="text" class="ca-admin-field__control" value="Jenis nilai belum ditentukan" disabled>
-            <p class="ca-admin-field__helper">Jenis nilai (persentase atau Rupiah) belum ditentukan secara resmi — field ini terkunci sampai audit resmi menentukan jenisnya.</p>
-        </div>
-    @else
-        <x-admin::form.field :name="$errorKeyPrefix.'.value'" label="Nilai ({{ $format === 'rupiah' ? 'Rupiah' : ($format === 'days' ? 'Hari' : 'Persen') }})">
+<div class="ca-admin-numeric-field" data-numeric-field data-numeric-format="{{ $format }}" data-numeric-empty="{{ $emptyText }}">
+    @unless ($valueOnly)
+        <p class="ca-admin-numeric-field__title">{{ $fieldLabel }}</p>
+
+        <x-admin::form.field :name="$errorKeyPrefix.'.label'" label="Label Tampilan">
+            <x-admin::form.input
+                :name="$namePrefix.'[label]'"
+                :error-key="$errorKeyPrefix.'.label'"
+                :value="$values['label'] ?? ''"
+                :maxlength="$labelMax"
+            />
+        </x-admin::form.field>
+    @endunless
+
+    <x-admin::form.field
+        :name="$inputKey"
+        :label="$valueOnly ? $fieldLabel : 'Nilai ('.($unitLabels[$format] ?? 'Angka').')'"
+        :required="$required"
+        :helper="$helper"
+        :error="$inputError"
+    >
+        <div class="ca-admin-numeric-field__row">
             <input
                 type="number"
-                inputmode="numeric"
+                inputmode="{{ $format === 'percentage' ? 'decimal' : 'numeric' }}"
                 min="0"
                 step="{{ $format === 'percentage' ? '0.01' : '1' }}"
-                name="{{ $namePrefix }}[value]"
-                id="{{ $errorKeyPrefix }}.value"
-                value="{{ old($errorKeyPrefix.'.value', $values['value'] ?? '') }}"
+                name="{{ $inputName }}"
+                id="{{ $inputKey }}"
+                value="{{ $inputValue }}"
+                @required($required)
+                @if ($inputError) aria-invalid="true" aria-describedby="{{ $inputKey }}-error" @elseif ($helper) aria-describedby="{{ $inputKey }}-helper" @endif
                 class="ca-admin-field__control"
                 data-numeric-input
             >
-        </x-admin::form.field>
-
-        <p class="ca-admin-numeric-field__preview" data-numeric-preview>
-            Pratinjau Format Data: <span data-numeric-preview-value>—</span>
-        </p>
-    @endif
-
-    <x-admin::form.field :name="$errorKeyPrefix.'.helper'" label="Helper / Keterangan">
-        <x-admin::form.textarea
-            :name="$namePrefix.'[helper]'"
-            :error-key="$errorKeyPrefix.'.helper'"
-            :value="$values['helper'] ?? ''"
-            :maxlength="$helperMax"
-            rows="2"
-        />
+            <output class="ca-admin-numeric-field__preview" for="{{ $inputKey }}" data-numeric-preview>{{ $emptyText }}</output>
+        </div>
     </x-admin::form.field>
+
+    @unless ($valueOnly)
+        <x-admin::form.field :name="$errorKeyPrefix.'.helper'" label="Helper / Keterangan">
+            <x-admin::form.textarea
+                :name="$namePrefix.'[helper]'"
+                :error-key="$errorKeyPrefix.'.helper'"
+                :value="$values['helper'] ?? ''"
+                :maxlength="$helperMax"
+                rows="2"
+            />
+        </x-admin::form.field>
+    @endunless
 </div>
