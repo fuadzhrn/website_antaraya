@@ -12,6 +12,14 @@ Route::get('/pilihan-armada', [PageController::class, 'show'])->defaults('slug',
 
 Route::get('/cara-kerja', [PageController::class, 'show'])->defaults('slug', 'how-it-works')->name('how-it-works');
 
+Route::get('/tentang-kami', [PageController::class, 'show'])->defaults('slug', 'about')->name('about');
+
+Route::get('/faq-legalitas', [PageController::class, 'show'])->defaults('slug', 'faq-legal')->name('faq-legal');
+
+Route::get('/syarat-disclaimer', [PageController::class, 'show'])->defaults('slug', 'disclaimer')->name('disclaimer');
+
+Route::get('/kebijakan-privasi', [PageController::class, 'show'])->defaults('slug', 'privacy')->name('privacy');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Styleguide identitas visual — HANYA terdaftar di lingkungan lokal

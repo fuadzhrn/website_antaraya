@@ -1,0 +1,55 @@
+/* ANTARAYA — FAQ & Legalitas: accordion (x-faq-item) */
+
+.ca-faq {
+    max-width: var(--ca-container-narrow);
+    margin-top: var(--ca-space-10);
+    border-top: 1px solid var(--ca-color-border);
+}
+
+.ca-faq-item {
+    border-bottom: 1px solid var(--ca-color-border);
+}
+
+.ca-faq-item__heading {
+    margin: 0;
+}
+
+.ca-faq-item__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ca-space-4);
+    width: 100%;
+    min-height: var(--ca-control-height);
+    padding: var(--ca-space-5) 0;
+    background: none;
+    border: none;
+    font-family: var(--ca-font-ui);
+    font-weight: 600;
+    font-size: var(--ca-text-lg);
+    line-height: var(--ca-leading-normal);
+    text-align: left;
+    color: var(--ca-navy-900);
+    cursor: pointer;
+}
+
+.ca-faq-item__icon {
+    color: var(--ca-orange-700);
+    transform: rotate(90deg);
+    transition: transform var(--ca-transition-fast);
+}
+
+.ca-faq-item__question[aria-expanded="true"] .ca-faq-item__icon {
+    transform: rotate(-90deg);
+}
+
+.ca-faq-item__answer {
+    padding: 0 var(--ca-space-10) var(--ca-space-6) 0;
+    white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ca-faq-item__icon {
+        transition: none;
+    }
+}
