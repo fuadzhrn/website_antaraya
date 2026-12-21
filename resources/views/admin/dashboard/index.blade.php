@@ -63,7 +63,7 @@
 
                     <x-admin::status-badge variant="active">Terhubung ke CMS</x-admin::status-badge>
 
-                    <x-admin::button :href="route($item['route'])" variant="ghost" size="sm" icon="arrow-right">
+                    <x-admin::button :href="$item['url']" variant="ghost" size="sm" icon="arrow-right">
                         Buka Editor
                     </x-admin::button>
                 </div>

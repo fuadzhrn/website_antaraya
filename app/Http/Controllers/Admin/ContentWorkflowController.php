@@ -24,7 +24,7 @@ class ContentWorkflowController extends Controller
     public function publish(Request $request, Page $page, string $sectionKey): RedirectResponse
     {
         $section = $page->sections()->where('section_key', $sectionKey)->firstOrFail();
-        $redirect = redirect(route('admin.pages.'.$page->slug).'#section-'.$sectionKey);
+        $redirect = redirect()->route('admin.pages.sections.edit', [$page, $sectionKey]);
 
         try {
             $this->workflowService->publish($section, $request->user());
@@ -45,7 +45,7 @@ class ContentWorkflowController extends Controller
 
         $this->workflowService->discardDraft($section, $request->user());
 
-        return redirect(route('admin.pages.'.$page->slug).'#section-'.$sectionKey)
+        return redirect()->route('admin.pages.sections.edit', [$page, $sectionKey])
             ->with('success', 'Perubahan Draft berhasil dibatalkan.');
     }
 }

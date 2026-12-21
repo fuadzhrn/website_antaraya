@@ -129,7 +129,7 @@
     </x-admin::data-table>
 
     <div class="ca-admin-home-form__actions">
-        <x-admin::button :href="$editorUrl.($hasEditor ? '#section-'.$sectionKey : '')" variant="ghost" icon="arrow-left">
+        <x-admin::button :href="$editorUrl" variant="ghost" icon="arrow-left">
             Kembali ke Editor
         </x-admin::button>
     </div>

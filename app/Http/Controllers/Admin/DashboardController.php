@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Models\PageSection;
-use Illuminate\Support\Facades\Route;
+use App\Support\CmsPages;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -27,23 +27,21 @@ class DashboardController extends Controller
      * route — pages without one (e.g. the Tahap 1 Beranda placeholder) are
      * left out instead of linking to a route that does not exist.
      *
-     * @return array<int, array{route: string, title: string, description: string}>
+     * @return array<int, array{url: string, title: string, description: string}>
      */
     private function quickAccessPages(): array
     {
         $items = [];
 
         foreach (config('cms.pages', []) as $slug => $pageData) {
-            $route = 'admin.pages.'.$slug;
-
-            if (! Route::has($route)) {
+            if (! CmsPages::isBuilt($slug)) {
                 continue;
             }
 
             $items[] = [
-                'route' => $route,
+                'url' => route('admin.pages.show', $slug),
                 'title' => $pageData['name'],
-                'description' => $pageData['description'] ?? '',
+                'description' => count($pageData['sections']).' section',
             ];
         }
 

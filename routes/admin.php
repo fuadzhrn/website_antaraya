@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ContentRevisionController;
 use App\Http\Controllers\Admin\ContentWorkflowController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PageSectionController;
 use App\Http\Controllers\Admin\PageWorkspaceController;
 use App\Http\Controllers\Admin\PartnershipSettingController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -30,6 +31,11 @@ Route::prefix('admin')->middleware('admin.security-headers')->group(function () 
         Route::put('profile/password', [PasswordController::class, 'update'])->name('admin.password.update');
 
         Route::get('pages', [PageWorkspaceController::class, 'index'])->name('admin.pages.index');
+
+        // Editor generik semua halaman & section (CLAUDE.md 5A).
+        Route::get('pages/{page:slug}', [PageSectionController::class, 'index'])->name('admin.pages.show');
+        Route::get('pages/{page:slug}/sections/{sectionKey}', [PageSectionController::class, 'edit'])->name('admin.pages.sections.edit');
+        Route::patch('pages/{page:slug}/sections/{sectionKey}/draft', [PageSectionController::class, 'update'])->name('admin.pages.sections.update');
 
         // Draft/Preview/Publish/Revision workflow — {page:slug} is a real
         // (unambiguous) Eloquent binding; {sectionKey} stays a plain string
@@ -58,7 +64,7 @@ Route::prefix('admin')->middleware('admin.security-headers')->group(function () 
         Route::put('media/{media}/replace', [MediaController::class, 'replace'])->name('admin.media.replace');
         Route::delete('media/{media}', [MediaController::class, 'destroy'])->name('admin.media.destroy');
 
-        // SEO per halaman — dibatasi ke 5 slug CMS yang terkunci; {page:slug}
+        // SEO per halaman — dibatasi ke slug di config/cms.php; {page:slug}
         // adalah binding Eloquent asli (bukan wildcard bebas), diperkuat lagi
         // dengan whereIn agar sebuah slug tak terduga tidak pernah lolos ke
         // controller sama sekali.

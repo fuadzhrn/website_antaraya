@@ -6,13 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Services\PageImageSeoService;
 use App\Services\PageSeoService;
+use App\Support\CmsPages;
 use Illuminate\Support\Facades\URL;
 use Illuminate\View\View;
 
 class SeoController extends Controller
 {
     /**
-     * List the 5 locked CMS pages with their SEO workflow status, Published
+     * List every public CMS page with their SEO workflow status, Published
      * robots/canonical, and last-publish metadata. Read-only — never
      * updates anything.
      */
@@ -27,7 +28,8 @@ class SeoController extends Controller
         foreach (config('cms.pages') as $slug => $pageData) {
             $page = $pages->get($slug);
 
-            if (! $page) {
+            // Halaman tanpa route publik belum punya URL untuk diatur SEO-nya.
+            if (! $page || CmsPages::publicUrl($slug) === null) {
                 continue;
             }
 
@@ -37,7 +39,7 @@ class SeoController extends Controller
                 'page' => $page,
                 'name' => $pageData['name'],
                 'route_name' => $pageData['route_name'],
-                'public_url' => route($pageData['route_name']),
+                'public_url' => CmsPages::publicUrl($slug),
                 'has_draft' => $page->hasSeoDraft(),
                 'robots' => $published['robots'],
                 'canonical' => $published['canonical'],
@@ -51,11 +53,13 @@ class SeoController extends Controller
     }
 
     /**
-     * Edit-SEO workspace for one of the 5 locked pages: Draft SEO form,
+     * Edit-SEO workspace for one public page: Draft SEO form,
      * search-result preview data, and the alt-text audit panel.
      */
     public function edit(Page $page, PageSeoService $seoService, PageImageSeoService $imageSeoService): View
     {
+        abort_if(CmsPages::publicUrl($page->slug) === null, 404);
+
         $fallback = $seoService->staticFallback($page->slug);
 
         $previewUrl = URL::temporarySignedRoute(

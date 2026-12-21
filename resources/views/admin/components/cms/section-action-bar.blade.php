@@ -17,7 +17,7 @@
         'admin.preview.page',
         now()->addMinutes((int) config('content-workflow.preview_expiration_minutes', 30)),
         ['page' => $page->slug],
-    ).'#section-'.$sectionKey;
+    ).'#'.$sectionKey;
 @endphp
 
 <div class="ca-admin-section-action-bar">

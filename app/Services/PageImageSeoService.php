@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\Media;
 use App\Models\Page;
 use App\Models\PageSection;
-use Illuminate\Support\Facades\Route;
+use App\Support\CmsPages;
 
 /**
  * Read-only audit of every image a page's sections currently reference,
@@ -26,22 +26,12 @@ class PageImageSeoService
     /**
      * @var array<string, string>
      */
-    private const CONTENT_CONFIG = [
-        // '<page slug>' => '<config prefix of its fallback content>' — diisi per halaman ANTARAYA.
-    ];
-
     /**
      * @return array<int, array{section_key: string, section_label: string, field_path: string, media_id: ?int, thumbnail_url: ?string, media_name: ?string, alt_effective: ?string, alt_source: string, status: string, edit_url: string}>
      */
     public function auditForPage(Page $page): array
     {
-        $configPrefix = self::CONTENT_CONFIG[$page->slug] ?? null;
-
-        if ($configPrefix === null) {
-            return [];
-        }
-
-        $fallbackSections = config("{$configPrefix}.sections", []);
+        $fallbackSections = config("content.{$page->slug}.sections", []);
         $sectionNames = config("cms.pages.{$page->slug}.sections", []);
 
         $sections = $page->sections()->ordered()->get();
@@ -165,8 +155,8 @@ class PageImageSeoService
 
         $editUrl = ($source === 'media_library' && $media)
             ? route('admin.media.edit', $media)
-            : (Route::has('admin.pages.'.$page->slug)
-                ? route('admin.pages.'.$page->slug).'#section-'.$section->section_key
+            : (CmsPages::isBuilt($page->slug)
+                ? route('admin.pages.sections.edit', [$page, $section->section_key])
                 : route('admin.pages.index'));
 
         return [

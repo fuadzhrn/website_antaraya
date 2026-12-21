@@ -1,0 +1,137 @@
+/* ==========================================================================
+   ANTARAYA Admin — Editor section CMS (admin-section-editor.css)
+   ========================================================================== */
+
+.ca-admin-section-editor {
+    max-width: 860px;
+    padding: var(--ca-space-6);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-admin-section-editor__fields {
+    margin-top: var(--ca-space-5);
+}
+
+.ca-admin-section-editor__errors {
+    margin: 0 0 var(--ca-space-5);
+    padding: 12px 14px;
+    border: 1px solid var(--ca-color-border);
+    border-left: 4px solid var(--ca-color-error);
+    border-radius: var(--ca-radius-control);
+    font-size: var(--ca-text-sm);
+    color: var(--ca-color-error);
+}
+
+.ca-admin-section-editor__dirty {
+    margin-left: var(--ca-space-3);
+    font-size: var(--ca-text-xs);
+    font-weight: 600;
+    color: var(--ca-color-warning);
+}
+
+/* Grup field: CTA, gambar, repeater */
+.ca-admin-cms-group,
+.ca-admin-repeater {
+    min-width: 0;
+    margin: 0 0 var(--ca-space-6);
+    padding: var(--ca-space-5);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-admin-cms-group__legend {
+    padding: 0 var(--ca-space-2);
+    font-family: var(--ca-font-heading);
+    font-weight: 700;
+    font-size: var(--ca-text-base);
+    color: var(--ca-navy-900);
+}
+
+.ca-admin-cms-default-image {
+    display: flex;
+    align-items: center;
+    gap: var(--ca-space-3);
+    margin: 0 0 var(--ca-space-3);
+    font-size: var(--ca-text-xs);
+    color: var(--ca-color-text-muted);
+}
+
+.ca-admin-cms-default-image img {
+    height: 72px;
+    width: auto;
+}
+
+.ca-admin-repeater__item {
+    margin-block: var(--ca-space-4);
+    padding: var(--ca-space-4);
+    background-color: var(--ca-bg-alt);
+    border-radius: var(--ca-radius-control);
+}
+
+.ca-admin-repeater__toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--ca-space-2);
+    margin-bottom: var(--ca-space-3);
+}
+
+.ca-admin-repeater__number {
+    margin-right: auto;
+    font-size: var(--ca-text-sm);
+    font-weight: 600;
+}
+
+.ca-admin-repeater__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-control);
+    background-color: var(--ca-white);
+    color: var(--ca-navy-900);
+    cursor: pointer;
+}
+
+.ca-admin-repeater__button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.ca-admin-repeater__button--danger {
+    color: var(--ca-color-error);
+}
+
+/* Bantuan placeholder */
+.ca-admin-placeholder-help {
+    margin-bottom: var(--ca-space-5);
+    padding: var(--ca-space-3) var(--ca-space-4);
+    background-color: var(--ca-bg-alt);
+    border-radius: var(--ca-radius-control);
+    font-size: var(--ca-text-sm);
+}
+
+.ca-admin-placeholder-help summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ca-admin-placeholder-help dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--ca-space-2) var(--ca-space-5);
+    margin: var(--ca-space-3) 0 0;
+}
+
+.ca-admin-placeholder-help dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ca-space-3);
+}
+
+.ca-admin-placeholder-help dd {
+    margin: 0;
+}

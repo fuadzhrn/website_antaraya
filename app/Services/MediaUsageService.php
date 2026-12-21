@@ -34,7 +34,11 @@ class MediaUsageService
         }
 
         foreach (PageSection::with('page')->get() as $section) {
-            $paths = $this->scanContentForMediaId(is_array($section->content) ? $section->content : [], $media->id);
+            // Draft ikut diperiksa: gambar yang baru dipilih tidak boleh terhapus sebelum publish.
+            $paths = array_unique([
+                ...$this->scanContentForMediaId($section->content ?? [], $media->id),
+                ...$this->scanContentForMediaId($section->draft_content ?? [], $media->id),
+            ]);
 
             foreach ($paths as $path) {
                 $usages[] = [

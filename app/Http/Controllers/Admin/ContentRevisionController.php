@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\ContentRevision;
 use App\Models\Page;
 use App\Services\ContentWorkflowService;
+use App\Support\CmsPages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -31,13 +31,12 @@ class ContentRevisionController extends Controller
             ->orderByDesc('revision_number')
             ->paginate(config('content-workflow.revision_pagination', 20));
 
-        $editorRoute = 'admin.pages.'.$page->slug;
-        $hasEditor = Route::has($editorRoute);
+        $hasEditor = CmsPages::isBuilt($page->slug);
 
         return view('admin.content-revisions.index', [
             'page' => $page,
             'hasEditor' => $hasEditor,
-            'editorUrl' => $hasEditor ? route($editorRoute) : route('admin.pages.index'),
+            'editorUrl' => $hasEditor ? route('admin.pages.sections.edit', [$page, $sectionKey]) : route('admin.pages.index'),
             'section' => $section->load('updatedBy', 'publishedBy'),
             'sectionKey' => $sectionKey,
             'revisions' => $revisions,
@@ -60,10 +59,9 @@ class ContentRevisionController extends Controller
 
         $this->workflowService->restoreRevisionToDraft($section, $contentRevision, $request->user());
 
-        $editorRoute = 'admin.pages.'.$page->slug;
-        $editorUrl = Route::has($editorRoute) ? route($editorRoute).'#section-'.$sectionKey : route('admin.pages.index');
-
-        return redirect($editorUrl)
+        return redirect(CmsPages::isBuilt($page->slug)
+            ? route('admin.pages.sections.edit', [$page, $sectionKey])
+            : route('admin.pages.index'))
             ->with('success', 'Versi revisi berhasil dipulihkan sebagai Draft. Tinjau melalui Preview sebelum dipublikasikan.');
     }
 }

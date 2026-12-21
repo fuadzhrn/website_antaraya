@@ -3,33 +3,29 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Route;
+use App\Support\CmsPages;
 use Illuminate\View\View;
 
 class PageWorkspaceController extends Controller
 {
     /**
-     * List the managed pages straight from config('cms.pages') — the same
-     * single source CmsStructureSeeder, SEO, and the sitemap read — so a
-     * page added there shows up here without a second hardcoded list.
+     * List every page in config('cms.pages') — the same single source the
+     * seeder, SEO, and the sitemap read. Pages that are not built yet are
+     * listed without an editor link.
      */
     public function index(): View
     {
         $pages = [];
 
         foreach (config('cms.pages', []) as $slug => $pageData) {
-            $editorRoute = 'admin.pages.'.$slug;
-
             $pages[$slug] = [
                 'title' => $pageData['name'],
-                'route' => $pageData['route_name'],
-                'sections' => array_keys($pageData['sections'] ?? []),
-                'editor_url' => Route::has($editorRoute) ? route($editorRoute) : null,
+                'public_url' => CmsPages::publicUrl($slug),
+                'section_count' => count($pageData['sections']),
+                'editor_url' => CmsPages::isBuilt($slug) ? route('admin.pages.show', $slug) : null,
             ];
         }
 
-        return view('admin.pages.index', [
-            'pages' => $pages,
-        ]);
+        return view('admin.pages.index', ['pages' => $pages]);
     }
 }

@@ -34,8 +34,8 @@
             @foreach ($pages as $key => $page)
                 <tr>
                     <td>{{ $page['title'] }}</td>
-                    <td><code>{{ route($page['route']) }}</code></td>
-                    <td>{{ count($page['sections']) }} section</td>
+                    <td>@if ($page['public_url'])<code>{{ $page['public_url'] }}</code>@else Belum tayang @endif</td>
+                    <td>{{ $page['section_count'] }} section</td>
                     <td>
                         @if ($page['editor_url'])
                             <x-admin::status-badge variant="active">Terhubung ke CMS</x-admin::status-badge>
@@ -50,9 +50,11 @@
                                     Buka Editor
                                 </x-admin::button>
                             @endif
-                            <x-admin::button :href="route($page['route'])" target="_blank" variant="outline" size="sm" icon="external-link">
-                                Lihat Halaman Publik
-                            </x-admin::button>
+                            @if ($page['public_url'])
+                                <x-admin::button :href="$page['public_url']" target="_blank" variant="outline" size="sm" icon="external-link">
+                                    Lihat Halaman Publik
+                                </x-admin::button>
+                            @endif
                         </div>
                     </td>
                 </tr>
