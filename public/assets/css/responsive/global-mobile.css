@@ -38,25 +38,12 @@ body {
     }
 }
 
-@media (max-width: 479px) {
-    :root {
-        --ca-container-padding: 16px;
-    }
-}
-
 /* -------------------------------------------------------------------------
    SECTION SPACING — same token-redefinition approach. Every section that
    already reduces to --ca-section-space-small at the existing 1180px
    "desktop-small" breakpoint shrinks further here automatically.
    ------------------------------------------------------------------------- */
 @media (max-width: 767px) {
-    :root {
-        --ca-section-space: 72px;
-        --ca-section-space-small: 64px;
-    }
-}
-
-@media (max-width: 479px) {
     :root {
         --ca-section-space: 64px;
         --ca-section-space-small: 56px;

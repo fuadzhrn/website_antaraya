@@ -81,10 +81,10 @@
     /* -------------------------------------------------------------------
        CONTAINER
        ------------------------------------------------------------------- */
-    --ca-container-max: 1240px;
+    --ca-container-max: 1280px;
     --ca-container-wide: 1440px;
     --ca-container-narrow: 880px;
-    --ca-container-padding: 32px;
+    --ca-container-padding: 40px;   /* mobile: 20px (responsive/global-mobile.css) */
 
     --ca-header-height: 80px;   /* mobile: 64px (responsive/global-mobile.css) */
 
@@ -107,7 +107,7 @@
     --ca-space-32: 128px;
 
     /* SECTION SPACING */
-    --ca-section-space: 96px;
+    --ca-section-space: 96px;       /* mobile: 64px (responsive/global-mobile.css) */
     --ca-section-space-small: 72px;
 
     /* -------------------------------------------------------------------
