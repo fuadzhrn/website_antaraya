@@ -1,11 +1,11 @@
 # ANTARAYA — Website Company Profile
 
 Website company profile ANTARAYA (PT Jalur Arah Nusantara): program kemitraan
-kepemilikan & pengelolaan kendaraan logistik dengan bagi hasil bulanan.
+armada motor listrik. Tanpa formulir; semua tombol aksi mengarah ke WhatsApp.
 Dibangun di atas Laravel 13 dengan CMS custom (draft → preview → publish,
-riwayat revisi, Media Library, SEO per halaman, Pengaturan Website, Pesan Masuk).
+riwayat revisi, Media Library, SEO per halaman, Pengaturan Website).
 
-Status: **Tahap 2 (identitas visual)** — Beranda masih berupa placeholder.
+Status: **Tahap 3 (fondasi motor listrik)** — Beranda masih berupa placeholder.
 
 ## Kebutuhan
 
@@ -62,7 +62,9 @@ php artisan serve
 ## Perintah berguna
 
 ```bash
-php artisan test                    # menjalankan test
+php artisan optimize:clear          # WAJIB sebelum test bila config pernah di-cache
+php artisan test                    # menjalankan test PHP
+npm run test:js                     # rumus kalkulator versi JavaScript (fixture sama dengan PHP)
 php artisan migrate:fresh --seed    # reset database (menghapus semua data!)
 ```
 

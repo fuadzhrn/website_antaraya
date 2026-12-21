@@ -13,7 +13,7 @@
 | identitas struktural (nama, slug, route, urutan section). Konten
 | disimpan di kolom `page_sections.content` (JSON).
 |
-| Tahap 1: hanya Beranda (placeholder, tanpa section). Halaman dan section
+| Saat ini hanya Beranda (placeholder, tanpa section). Halaman dan section
 | ANTARAYA ditambahkan di tahap berikutnya.
 |
 */
@@ -26,6 +26,28 @@ return [
             'route_name' => 'home',
             'status' => 'active',
             'sections' => [],
+        ],
+    ],
+
+    /*
+    |----------------------------------------------------------------------
+    | Navigasi publik: route name => label, sesuai urutan menu (CLAUDE.md
+    | bagian 5 & 5A). Terpisah dari 'pages' karena berisi juga halaman yang
+    | belum dibuat; PublicNavigation melewati route yang belum terdaftar.
+    |----------------------------------------------------------------------
+    */
+    'navigation' => [
+        'main' => [
+            'home' => 'Beranda',
+            'about' => 'Tentang Kami',
+            'schemes' => 'Skema & Simulasi',
+            'fleet' => 'Pilihan Armada',
+            'how-it-works' => 'Cara Kerja',
+            'faq-legal' => 'FAQ & Legalitas',
+        ],
+        'legal' => [
+            'disclaimer' => 'Syarat & Disclaimer',
+            'privacy' => 'Kebijakan Privasi',
         ],
     ],
 

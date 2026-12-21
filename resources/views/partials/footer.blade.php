@@ -1,6 +1,6 @@
 @php
     $brandName = $siteSettings['brand.name'] ?? 'ANTARAYA';
-    $brandTagline = $siteSettings['brand.tagline'] ?? 'Jalur Mitra Dapat Armada';
+    $footerTagline = $siteSettings['footer.tagline'] ?? null;
     $logoOnDarkSrc = $siteLogoOnDarkUrl ?? (file_exists(public_path('assets/images/brand/logo-on-dark.png'))
         ? asset_v('assets/images/brand/logo-on-dark.png')
         : null);
@@ -34,7 +34,9 @@
                 <span class="ca-footer__logo-fallback ca-card-title">{{ $brandName }}</span>
             @endif
 
-            <p class="ca-footer__tagline">{{ $brandTagline }}</p>
+            @if ($footerTagline)
+                <p class="ca-footer__tagline">{{ $footerTagline }}</p>
+            @endif
             @if ($footerDescription)
                 <p class="ca-footer__summary">{{ $footerDescription }}</p>
             @endif
@@ -43,7 +45,9 @@
         <div class="ca-footer__column">
             <h3 class="ca-footer__heading">Navigasi</h3>
             <ul class="ca-footer__links ca-list-reset">
-                <li><a href="{{ route('home') }}" class="ca-footer__link">Beranda</a></li>
+                @foreach ([...\App\Support\PublicNavigation::items('main'), ...\App\Support\PublicNavigation::items('legal')] as $item)
+                    <li><a href="{{ $item['url'] }}" class="ca-footer__link">{{ $item['label'] }}</a></li>
+                @endforeach
             </ul>
         </div>
 

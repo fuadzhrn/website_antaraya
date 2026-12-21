@@ -240,7 +240,7 @@ return [
                 'whatsapp' => [
                     'label' => 'Nomor WhatsApp',
                     'type' => 'phone',
-                    'default' => null,
+                    'default' => '0851-1377-6262',
                     'rules' => ['nullable', 'string', 'max:30'],
                 ],
                 'email' => [
@@ -252,7 +252,7 @@ return [
                 'address' => [
                     'label' => 'Alamat',
                     'type' => 'textarea',
-                    'default' => null,
+                    'default' => 'Gajah Mada Tower Lt. 19-03, Jl. Gajah Mada No. 19, Jakarta Pusat',
                     'rules' => ['nullable', 'string', 'max:1000'],
                 ],
                 'business_hours' => [
@@ -297,6 +297,13 @@ return [
         'footer' => [
             'label' => 'Footer',
             'fields' => [
+                // Header memakai brand.tagline (sesuai logo); footer memakai yang panjang.
+                'tagline' => [
+                    'label' => 'Tagline Footer',
+                    'type' => 'text',
+                    'default' => 'Solusi Mitra Punya Bisnis Armada & Driver Punya Motor Usaha Tanpa DP',
+                    'rules' => ['nullable', 'string', 'max:180'],
+                ],
                 'description' => [
                     'label' => 'Deskripsi Footer',
                     'type' => 'textarea',

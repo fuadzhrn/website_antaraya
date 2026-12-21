@@ -26,10 +26,10 @@
             />
 
             <x-form-field
-                label="Skema yang diminati"
-                name="sg_scheme"
+                label="Kelas motor"
+                name="sg_class"
                 type="select"
-                :options="['' => 'Pilih skema', 'konsep-1' => 'Konsep 1 — Armada Baru', 'konsep-2' => 'Konsep 2 — Kendaraan Milik Sendiri']"
+                :options="['' => 'Pilih kelas motor', 'swap' => 'SWAP / Komuter', 'baas' => 'BaaS / Menengah', 'maxi' => 'MAXI / Flagship']"
             />
 
             <x-form-field

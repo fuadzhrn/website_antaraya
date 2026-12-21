@@ -26,7 +26,7 @@
         <div class="ca-button-demo ca-button-demo--dark ca-bg-navy ca-on-dark">
             <p class="ca-button-demo__label">Latar navy — primary, secondary-on-dark</p>
             <div class="ca-cluster">
-                <x-button href="#buttons" variant="primary" icon="file-text">Daftar Mitra</x-button>
+                <x-button href="#buttons" variant="primary" icon="calculator">Hitung Simulasi</x-button>
                 <x-button href="#buttons" variant="secondary-on-dark">
                     <x-brand-icon name="whatsapp" class="ca-btn__icon" />
                     Konsultasi via WhatsApp

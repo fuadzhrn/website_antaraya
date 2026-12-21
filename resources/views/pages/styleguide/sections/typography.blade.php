@@ -14,7 +14,7 @@
 
             <div class="ca-styleguide-type__row">
                 <span class="ca-styleguide-type__meta">Hero · Montserrat 800 · --ca-text-hero</span>
-                <p class="ca-display">ANTARAYA <span class="ca-text-orange-lg">70%</span> untuk mitra</p>
+                <p class="ca-display">Armada <span class="ca-text-orange-lg">motor listrik</span> untuk mitra</p>
             </div>
 
             <div class="ca-styleguide-type__row">
@@ -24,7 +24,7 @@
 
             <div class="ca-styleguide-type__row">
                 <span class="ca-styleguide-type__meta">h3 · Montserrat 700 · --ca-text-xl</span>
-                <p class="ca-card-title">Konsep 2 — Kendaraan Milik Sendiri</p>
+                <p class="ca-card-title">Motor listrik baru tanpa DP untuk driver</p>
             </div>
 
             <div class="ca-styleguide-type__row">
@@ -35,8 +35,8 @@
             <div class="ca-styleguide-type__row">
                 <span class="ca-styleguide-type__meta">Body · Plus Jakarta Sans 400 · 16px / 1.6 · navy-600</span>
                 <p class="ca-body">
-                    Mitra memiliki kendaraan niaga, sementara perusahaan mengelola driver, order dari aplikasi
-                    logistik, dan perawatan unit. Angka pada simulasi merupakan estimasi dan dapat berbeda
+                    Mitra mendaftarkan driver sampai kuota, sementara driver menjalankan order harian di aplikasi
+                    dan menyetor setoran harian. Angka pada simulasi merupakan estimasi dan dapat berbeda
                     dengan hasil sebenarnya.
                 </p>
             </div>
