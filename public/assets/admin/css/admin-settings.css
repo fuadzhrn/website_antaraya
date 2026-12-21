@@ -149,13 +149,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.ca-admin-partnership-grid .ca-admin-field__label {
-    min-height: 2.6em;
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-}
-
 .ca-admin-partnership-actions {
     display: flex;
     flex-wrap: wrap;
@@ -212,10 +205,6 @@
     .ca-admin-partnership-grid,
     .ca-admin-partnership-grid--setoran {
         grid-template-columns: 1fr;
-    }
-
-    .ca-admin-partnership-grid .ca-admin-field__label {
-        min-height: 0;
     }
 }
 

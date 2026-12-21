@@ -40,7 +40,7 @@
         <p class="ca-admin-modal__description">{{ $message }}</p>
 
         <div class="ca-admin-confirm-dialog__actions">
-            <button type="button" class="ca-admin-btn ca-admin-btn--ghost" data-confirm-dialog-close>
+            <button type="button" class="ca-admin-btn ca-admin-btn--ghost ca-admin-btn--md" data-confirm-dialog-close>
                 Batal
             </button>
 
@@ -49,7 +49,7 @@
                 @if (strtoupper($formMethod) !== 'POST')
                     @method($formMethod)
                 @endif
-                <button type="submit" class="ca-admin-btn ca-admin-btn--{{ $variant }}">
+                <button type="submit" class="ca-admin-btn ca-admin-btn--{{ $variant }} ca-admin-btn--md">
                     {{ $confirmLabel }}
                 </button>
             </form>
