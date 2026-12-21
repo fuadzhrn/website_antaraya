@@ -28,7 +28,6 @@ class SiteSettingsComposer
             'siteLogoOnDarkUrl' => $this->settingsService->mediaUrl('brand.logo_on_dark'),
             'siteLogoOnDarkAlt' => $this->settingsService->mediaAlt('brand.logo_on_dark', 'Logo ANTARAYA'),
             'siteFaviconUrl' => $this->settingsService->mediaUrl('brand.favicon'),
-            'siteWhatsappUrl' => $this->settingsService->whatsappUrl('contact.whatsapp'),
         ]);
     }
 }

@@ -264,6 +264,36 @@ return [
             ],
         ],
 
+        // Pesan otomatis per audiens (CLAUDE.md 5A "CTA WhatsApp"). Boleh
+        // memakai placeholder variabel kemitraan. Kosong = pakai default ini.
+        'whatsapp' => [
+            'label' => 'Pesan WhatsApp',
+            'fields' => [
+                'message_mitra' => [
+                    'label' => 'Pesan untuk calon Mitra',
+                    'type' => 'textarea',
+                    'default' => 'Halo ANTARAYA, saya tertarik menjadi Mitra armada motor listrik. Mohon informasi lebih lanjut.',
+                    'maxlength' => 500,
+                    'helper' => 'Boleh memakai angka kemitraan, mis. {biaya_kemitraan} atau {kuota_unit}. Kosongkan untuk memakai pesan bawaan.',
+                    'rules' => ['nullable', 'string', 'max:500'],
+                ],
+                'message_driver' => [
+                    'label' => 'Pesan untuk calon Driver',
+                    'type' => 'textarea',
+                    'default' => 'Halo ANTARAYA, saya tertarik menjadi Driver motor listrik tanpa DP. Mohon informasi lebih lanjut.',
+                    'maxlength' => 500,
+                    'rules' => ['nullable', 'string', 'max:500'],
+                ],
+                'message_umum' => [
+                    'label' => 'Pesan umum',
+                    'type' => 'textarea',
+                    'default' => 'Halo ANTARAYA, saya ingin konsultasi mengenai kemitraan motor listrik.',
+                    'maxlength' => 500,
+                    'rules' => ['nullable', 'string', 'max:500'],
+                ],
+            ],
+        ],
+
         'footer' => [
             'label' => 'Footer',
             'fields' => [

@@ -32,3 +32,23 @@
     width: 26px;
     height: 26px;
 }
+
+/* Peringatan untuk developer (hanya environment local) saat nomor belum diisi */
+.ca-whatsapp-missing {
+    display: inline-block;
+    max-width: 280px;
+    padding: var(--ca-space-2) var(--ca-space-3);
+    border: 1px dashed var(--ca-color-error);
+    border-radius: var(--ca-radius-control);
+    background-color: var(--ca-white);
+    color: var(--ca-color-error);
+    font-size: var(--ca-text-xs);
+    line-height: var(--ca-leading-normal);
+}
+
+.ca-whatsapp-missing--floating {
+    position: fixed;
+    right: var(--ca-space-4);
+    bottom: var(--ca-space-4);
+    z-index: var(--ca-z-sticky);
+}

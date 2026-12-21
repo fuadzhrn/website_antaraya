@@ -202,31 +202,6 @@ class SettingsService
         return $this->getMedia($key)?->alt_text ?? $fallback;
     }
 
-    /**
-     * Build a wa.me URL from a `type=phone` setting, or null if the value
-     * is empty or doesn't normalize into a plausible phone number.
-     *
-     * Indonesian numbers starting with "0" are rewritten to the "62"
-     * country code — the display value itself (returned by get()) is
-     * never touched, only the digits used to build the URL.
-     */
-    public function whatsappUrl(string $key): ?string
-    {
-        $value = $this->get($key);
-
-        if (! $value) {
-            return null;
-        }
-
-        $digits = preg_replace('/\D+/', '', (string) $value);
-
-        if (str_starts_with($digits, '0')) {
-            $digits = '62'.substr($digits, 1);
-        }
-
-        return strlen($digits) >= 8 ? 'https://wa.me/'.$digits : null;
-    }
-
     public function forgetCache(): void
     {
         Cache::forget(self::CACHE_KEY);

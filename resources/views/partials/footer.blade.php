@@ -12,7 +12,7 @@
     // Kontak hanya dari Pengaturan Website — tidak ada nilai cadangan
     // hardcode. Baris yang kosong tidak ditampilkan.
     $whatsapp = $siteSettings['contact.whatsapp'] ?? null;
-    $whatsappUrl = $siteWhatsappUrl ?? null;
+    $whatsappUrl = whatsapp_url('umum');
 
     $email = $siteSettings['contact.email'] ?? null;
     $address = $siteSettings['contact.address'] ?? null;
@@ -54,7 +54,7 @@
                 @if ($whatsappUrl)
                     <li class="ca-footer__contact-item">
                         <x-brand-icon name="whatsapp" class="ca-footer__contact-icon" />
-                        <span>WhatsApp: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="ca-footer__link">{{ $whatsapp }}</a></span>
+                        <span>WhatsApp: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-wa-source="global.footer" class="ca-footer__link">{{ $whatsapp }}</a></span>
                     </li>
                 @endif
                 @if ($email)

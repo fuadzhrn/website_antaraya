@@ -47,6 +47,8 @@
 
         <div class="ca-header__nav-panel" id="ca-mobile-nav-panel" data-mobile-nav-panel>
             @include('partials.desktop-navigation')
+
+            <x-whatsapp-button audience="mitra" source="global.header" class="ca-header__cta">Konsultasi Gratis</x-whatsapp-button>
         </div>
     </div>
 </header>
