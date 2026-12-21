@@ -1,0 +1,50 @@
+/* ==========================================================================
+   ANTARAYA — Styleguide: section partnership (pages/styleguide/partnership.css)
+   ========================================================================== */
+
+.ca-sg-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-sg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--ca-text-sm);
+    color: var(--ca-navy-900);
+}
+
+.ca-sg-table th,
+.ca-sg-table td {
+    padding: var(--ca-space-3) var(--ca-space-4);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--ca-color-border);
+}
+
+.ca-sg-table th {
+    background-color: var(--ca-bg-alt);
+    font-weight: 600;
+}
+
+.ca-sg-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ca-sg-pairs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-5);
+    margin: 0;
+}
+
+.ca-sg-pairs dt {
+    margin-bottom: var(--ca-space-2);
+}
+
+.ca-sg-pairs dd {
+    margin: 0;
+    color: var(--ca-navy-900);
+    overflow-wrap: anywhere;
+}

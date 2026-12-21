@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset_v('assets/css/pages/styleguide/buttons.css') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/pages/styleguide/icons.css') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/pages/styleguide/logos.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/pages/styleguide/partnership.css') }}">
 @endpush
 
 @section('content')
@@ -20,4 +21,5 @@
     @include('pages.styleguide.sections.icons')
     @include('pages.styleguide.sections.forms')
     @include('pages.styleguide.sections.logos')
+    @include('pages.styleguide.sections.partnership')
 @endsection
