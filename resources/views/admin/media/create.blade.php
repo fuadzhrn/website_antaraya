@@ -19,20 +19,20 @@
     <section class="ca-admin-section">
         <div class="ca-admin-media-form-card">
             <p class="ca-admin-media-form-info">
-                Format diterima: JPG, JPEG, PNG, WebP.
-                Ukuran maksimal: {{ number_format(config('media.max_size_kb') / 1024, 1) }} MB.
-                Gambar disimpan pada Media Library dan dapat digunakan di pengaturan maupun konten website.
+                Gambar: JPG, JPEG, PNG, WebP, maksimal {{ number_format(config('media.max_size_kb') / 1024, 1) }} MB.
+                Dokumen: PDF, maksimal {{ number_format(config('media.document.max_size_kb') / 1024, 1) }} MB.
+                File disimpan pada Media Library dan dapat digunakan di pengaturan maupun konten website.
             </p>
 
             <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" class="ca-admin-media-form" data-media-upload-form>
                 @csrf
 
-                <x-admin::form.field name="file" label="Gambar" required>
+                <x-admin::form.field name="file" label="File" required>
                     <input
                         type="file"
                         name="file"
                         id="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept="{{ implode(',', [...config('media.allowed_mime_types'), ...config('media.document.mime_types')]) }}"
                         class="ca-admin-field__control"
                         required
                         data-media-file-input
@@ -43,7 +43,7 @@
                     <img data-media-preview-image alt="">
                 </div>
 
-                <x-admin::form.field name="alt_text" label="Alt Text" required helper="Digunakan untuk aksesibilitas — jelaskan isi gambar secara singkat.">
+                <x-admin::form.field name="alt_text" label="Alt Text" required helper="Digunakan untuk aksesibilitas — jelaskan isi gambar secara singkat. Untuk PDF, isi judul dokumen.">
                     <x-admin::form.input name="alt_text" required maxlength="255" />
                 </x-admin::form.field>
 

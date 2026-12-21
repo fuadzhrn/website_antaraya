@@ -20,8 +20,13 @@
         {{-- PREVIEW + METADATA --}}
         <div class="ca-admin-media-detail">
             <div class="ca-admin-media-detail__preview">
-                @if ($fileExists && $media->url())
+                @if ($fileExists && $media->url() && $media->isImage())
                     <img src="{{ $media->url() }}" alt="{{ $media->alt_text }}">
+                @elseif ($fileExists && $media->url())
+                    <div class="ca-admin-media-detail__missing">
+                        <x-icon name="file-text" size="24" />
+                        <p><a href="{{ $media->url() }}" target="_blank" rel="noopener">Buka dokumen</a></p>
+                    </div>
                 @else
                     <div class="ca-admin-media-detail__missing">
                         <x-icon name="image-off" size="24" />
@@ -95,21 +100,22 @@
 
         {{-- REPLACE FILE --}}
         <div class="ca-admin-media-form-card">
-            <h2 class="ca-admin-table-card__title">Ganti File Gambar</h2>
+            <h2 class="ca-admin-table-card__title">Ganti File</h2>
             <p class="ca-admin-section__description">
                 Mengganti file akan mempertahankan referensi media yang sudah digunakan.
+                File baru harus sejenis ({{ $media->isImage() ? 'gambar' : 'PDF' }}).
             </p>
 
             <form method="POST" action="{{ route('admin.media.replace', $media) }}" enctype="multipart/form-data" class="ca-admin-media-form" data-media-upload-form>
                 @csrf
                 @method('PUT')
 
-                <x-admin::form.field name="file" label="File Gambar Baru" required>
+                <x-admin::form.field name="file" label="File Baru" required>
                     <input
                         type="file"
                         name="file"
                         id="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept="{{ implode(',', $media->isImage() ? config('media.allowed_mime_types') : config('media.document.mime_types')) }}"
                         class="ca-admin-field__control"
                         required
                         data-media-file-input

@@ -39,7 +39,7 @@ class SiteSettingController extends Controller
             'groups' => $groups,
             'values' => $values,
             'mediaFieldValues' => $mediaFieldValues,
-            'recentMedia' => Media::latest()->limit(24)->get(),
+            'recentMedia' => Media::images()->latest()->limit(24)->get(),
             'partnership' => $this->partnershipPanel(),
         ]);
     }

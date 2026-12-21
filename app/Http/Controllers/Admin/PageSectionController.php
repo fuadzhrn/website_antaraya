@@ -44,7 +44,7 @@ class PageSectionController extends Controller
             'sectionKey' => $sectionKey,
             'content' => CmsPages::presenter($page->slug)->editorContent($sectionKey),
             'formView' => "admin.pages.{$page->slug}.sections.{$sectionKey}-form",
-            'mediaItems' => Media::latest()->limit(48)->get(),
+            'mediaItems' => Media::images()->latest()->limit(48)->get(),
             'placeholders' => $text->replacements(),
         ]);
     }

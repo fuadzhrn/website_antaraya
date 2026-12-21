@@ -58,8 +58,10 @@
                 @foreach ($media as $item)
                     <div class="ca-admin-media-card">
                         <a href="{{ route('admin.media.edit', $item) }}" class="ca-admin-media-card__preview">
-                            @if ($item->url())
+                            @if ($item->url() && $item->isImage())
                                 <img src="{{ $item->url() }}" alt="{{ $item->alt_text }}" loading="lazy">
+                            @elseif ($item->url())
+                                <x-icon name="file-text" size="24" class="ca-admin-media-card__missing" />
                             @else
                                 <x-icon name="image-off" size="24" class="ca-admin-media-card__missing" />
                             @endif

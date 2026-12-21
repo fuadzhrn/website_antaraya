@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
@@ -31,6 +32,12 @@ class Media extends Model
         }
 
         return Storage::disk('public')->url($this->file_path);
+    }
+
+    /** Untuk pemilih gambar: dokumen PDF tidak ikut ditawarkan. */
+    public function scopeImages(Builder $query): void
+    {
+        $query->where('mime_type', 'like', 'image/%');
     }
 
     public function isImage(): bool

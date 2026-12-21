@@ -94,7 +94,8 @@ class PageImageSeoService
 
             $isMediaKey = is_string($key) && ($key === 'media_id' || str_ends_with($key, '_media_id'));
 
-            if (! $isMediaKey) {
+            // file_media_id = file unduhan (dokumen legalitas), bukan gambar tampil.
+            if (! $isMediaKey || $key === 'file_media_id') {
                 continue;
             }
 

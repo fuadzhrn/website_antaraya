@@ -31,7 +31,8 @@
 
             var file = input.files && input.files[0];
 
-            if (!file) {
+            // PDF tidak punya pratinjau gambar.
+            if (!file || file.type.indexOf('image/') !== 0) {
                 previewWrap.hidden = true;
                 previewImg.removeAttribute('src');
                 return;

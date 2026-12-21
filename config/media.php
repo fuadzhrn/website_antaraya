@@ -17,4 +17,11 @@ return [
     ],
     'max_width' => 6000,
     'max_height' => 6000,
+
+    // Dokumen (mis. legalitas). Tidak bisa dipilih sebagai gambar.
+    'document' => [
+        'max_size_kb' => 10240,
+        'mimes' => ['pdf'],
+        'mime_types' => ['application/pdf'],
+    ],
 ];

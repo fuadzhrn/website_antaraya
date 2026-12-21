@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin\Media;
 
+use App\Support\MediaUploadRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreMediaRequest extends FormRequest
@@ -16,16 +17,10 @@ class StoreMediaRequest extends FormRequest
      */
     public function rules(): array
     {
+        $file = $this->file('file');
+
         return [
-            'file' => [
-                'required',
-                'file',
-                'image',
-                'mimes:'.implode(',', config('media.allowed_mimes')),
-                'mimetypes:'.implode(',', config('media.allowed_mime_types')),
-                'max:'.config('media.max_size_kb'),
-                'dimensions:max_width='.config('media.max_width').',max_height='.config('media.max_height'),
-            ],
+            'file' => MediaUploadRules::forUpload(is_array($file) ? null : $file),
             'alt_text' => ['required', 'string', 'max:255'],
             'caption' => ['nullable', 'string', 'max:1000'],
         ];
