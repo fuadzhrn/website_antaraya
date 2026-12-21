@@ -34,7 +34,7 @@
                     src="{{ $logoOnDarkSrc }}"
                     alt="{{ $siteLogoOnDarkAlt ?? $brandName }}"
                     class="ca-footer__logo"
-                    height="48"
+                    height="56"
                     loading="lazy"
                 >
             @else
@@ -62,8 +62,17 @@
 
         <div class="ca-footer__column">
             <h3 class="ca-footer__heading">Navigasi</h3>
+            <ul class="ca-footer__links ca-footer__links--split ca-list-reset">
+                @foreach (\App\Support\PublicNavigation::items('main') as $item)
+                    <li><a href="{{ $item['url'] }}" class="ca-footer__link">{{ $item['label'] }}</a></li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div class="ca-footer__column">
+            <h3 class="ca-footer__heading">Informasi</h3>
             <ul class="ca-footer__links ca-list-reset">
-                @foreach ([...\App\Support\PublicNavigation::items('main'), ...\App\Support\PublicNavigation::items('legal')] as $item)
+                @foreach (\App\Support\PublicNavigation::items('legal') as $item)
                     <li><a href="{{ $item['url'] }}" class="ca-footer__link">{{ $item['label'] }}</a></li>
                 @endforeach
             </ul>

@@ -409,6 +409,10 @@ Pilihan Armada, Cara Kerja, dan FAQ & Legalitas punya markup sendiri di
 `pages/{slug}/sections/page-header.blade.php`. `x-sections.page-header` hanya untuk
 Syarat & Disclaimer dan Kebijakan Privasi.
 
+`closing-cta` selalu section terakhir: kartunya menindih tepi atas footer
+(`--ca-closing-overlap`). Tombol kedua "Hitung simulasi" (→ `/skema-simulasi#calculator`) dibuat
+kode dan tidak tampil di halaman Skema & Simulasi.
+
 ### Field standar setiap section
 
 - `is_active`: tampil atau tidak (semua section)

@@ -3,27 +3,34 @@
    Section gelap navy-900. Teks sekunder navy-200, garis navy-800, ikon
    orange-500 (boleh di atas navy-900). Elemen <footer> memakai .ca-on-dark
    sehingga focus ring berwarna putih (base/global.css).
+   Desktop 4 kolom, tablet 2 kolom, HP 1 kolom (responsive/global-mobile.css).
    ========================================================================== */
 
 .ca-footer {
     background-color: var(--ca-navy-900);
+    border-top: 4px solid var(--ca-orange-500);
     color: var(--ca-white);
+}
+
+/* Ruang untuk kartu CTA penutup yang menindih tepi atas footer */
+.ca-main:has(> .ca-closing:last-child) + .ca-footer {
+    padding-top: var(--ca-closing-overlap);
 }
 
 .ca-footer__grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1.4fr;
-    gap: var(--ca-space-12);
-    padding-block: var(--ca-space-20);
+    grid-template-columns: 1.3fr 1.3fr 0.9fr 1.4fr;
+    gap: var(--ca-space-10);
+    padding-block: var(--ca-space-16) var(--ca-space-10);
 }
 
 /* -------------------------------------------------------------------------
    BRAND COLUMN
    ------------------------------------------------------------------------- */
 .ca-footer__logo {
-    height: 48px;
+    height: 56px;
     width: auto;
-    margin-bottom: var(--ca-space-5);
+    margin-bottom: var(--ca-space-4);
 }
 
 .ca-footer__logo-fallback {
@@ -36,7 +43,7 @@
     font-family: var(--ca-font-ui);
     font-weight: 600;
     color: var(--ca-white);
-    margin-bottom: var(--ca-space-4);
+    margin-bottom: var(--ca-space-2);
 }
 
 .ca-footer__summary {
@@ -47,6 +54,25 @@
     max-width: 36ch;
 }
 
+.ca-footer__socials {
+    display: flex;
+    gap: var(--ca-space-2);
+    margin: var(--ca-space-3) 0 0 -10px; /* ikon 24px dalam target 44px: sejajar dengan teks */
+}
+
+.ca-footer__social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ca-white);
+}
+
+.ca-footer__social:hover {
+    color: var(--ca-orange-500);
+}
+
 /* -------------------------------------------------------------------------
    COLUMNS
    ------------------------------------------------------------------------- */
@@ -55,13 +81,17 @@
     font-weight: 700;
     font-size: var(--ca-text-base);
     color: var(--ca-white);
-    margin-bottom: var(--ca-space-5);
+    margin-bottom: var(--ca-space-4);
 }
 
 .ca-footer__links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ca-space-3);
+    display: grid;
+    align-content: start;
+    gap: 10px var(--ca-space-4);
+}
+
+.ca-footer__links--split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .ca-footer__link {
@@ -86,6 +116,7 @@
     font-size: var(--ca-text-sm);
     line-height: var(--ca-leading-relaxed);
     color: var(--ca-color-text-on-dark);
+    overflow-wrap: anywhere;
 }
 
 .ca-footer__contact-icon {
@@ -100,12 +131,14 @@
     border-top: 1px solid var(--ca-color-border-on-dark);
 }
 
+/* 88px di kanan: ruang tombol WhatsApp melayang */
 .ca-footer__bottom-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--ca-space-6);
+    gap: var(--ca-space-8);
     padding-block: var(--ca-space-6);
+    padding-right: 88px;
 }
 
 .ca-footer__copyright,
@@ -115,33 +148,16 @@
     color: var(--ca-color-text-on-dark);
 }
 
-/* Desktop-small safety */
+.ca-footer__copyright {
+    flex-shrink: 0;
+}
+
+.ca-footer__notice {
+    max-width: 640px;
+}
+
 @media (max-width: 1180px) {
     .ca-footer__grid {
-        grid-template-columns: 1.2fr 1fr;
-        row-gap: var(--ca-space-10);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .ca-footer__contact {
-        grid-column: 1 / -1;
-    }
-}
-
-.ca-footer__socials {
-    display: flex;
-    gap: var(--ca-space-2);
-    margin-top: var(--ca-space-4);
-}
-
-.ca-footer__social {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    color: var(--ca-white);
-}
-
-.ca-footer__social:hover {
-    color: var(--ca-orange-500);
 }

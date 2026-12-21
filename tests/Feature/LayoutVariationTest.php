@@ -145,6 +145,22 @@ class LayoutVariationTest extends TestCase
         $this->get('/pilihan-armada')->assertOk()->assertDontSee('#kelas-', false);
     }
 
+    public function test_closing_cta_offers_the_calculator_except_on_the_schemes_page(): void
+    {
+        foreach (['/' => 'home', '/tentang-kami' => 'about', '/skema-simulasi' => 'schemes', '/pilihan-armada' => 'fleet', '/cara-kerja' => 'how-it-works'] as $url => $slug) {
+            $closing = explode('<footer', explode('id="closing-cta"', $this->get($url)->assertOk()->getContent())[1])[0];
+
+            $this->assertStringContainsString('SIAP MEMULAI?', $closing);
+            $this->assertStringContainsString("data-wa-source=\"{$slug}.closing-cta\"", $closing);
+            $this->assertSame($slug !== 'schemes', str_contains($closing, 'href="'.route('schemes').'#calculator"'), $slug);
+        }
+    }
+
+    public function test_footer_separates_navigation_and_information(): void
+    {
+        $this->get('/')->assertSeeInOrder(['<footer', 'Navigasi</h3>', '>Beranda<', '>FAQ &amp; Legalitas<', 'Informasi</h3>', '>Syarat &amp; Disclaimer<', '>Kebijakan Privasi<', 'Kontak</h3>'], false);
+    }
+
     public function test_help_card_needs_a_whatsapp_number(): void
     {
         $this->get('/faq-legalitas')->assertSee('Masih ada pertanyaan?')->assertSee('data-wa-source="faq-legal.help"', false);

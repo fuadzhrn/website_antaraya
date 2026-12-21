@@ -47,6 +47,7 @@ body {
     :root {
         --ca-section-space: 64px;
         --ca-section-space-small: 56px;
+        --ca-closing-overlap: 40px;
     }
 }
 
@@ -153,11 +154,7 @@ img {
     .ca-footer__grid {
         grid-template-columns: 1fr;
         row-gap: var(--ca-space-8);
-        padding-block: var(--ca-space-12);
-    }
-
-    .ca-footer__contact {
-        grid-column: auto;
+        padding-block: var(--ca-space-12) var(--ca-space-10);
     }
 
     .ca-footer__summary {
@@ -168,7 +165,8 @@ img {
         flex-direction: column;
         align-items: flex-start;
         gap: var(--ca-space-2);
-        padding-block: var(--ca-space-5);
+        padding-block: var(--ca-space-5) 80px; /* bawah: ruang tombol WhatsApp melayang */
+        padding-right: var(--ca-container-padding);
     }
 }
 
