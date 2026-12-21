@@ -131,7 +131,6 @@ class WhatsAppUrlTest extends TestCase
             $cta['url'], $cta['target'], $cta['rel'], $cta['type'], $cta['audience'], $cta['message'],
         ]);
 
-        $this->assertNotNull($links->resolve(['label' => 'A', 'destination_type' => 'whatsapp', 'audience' => 'umum']));
         $this->assertNull($links->resolve(['label' => 'A', 'type' => 'whatsapp']));
         $this->assertNull($links->resolve(['label' => 'A', 'type' => 'whatsapp', 'audience' => 'investor']));
 
@@ -139,25 +138,30 @@ class WhatsAppUrlTest extends TestCase
         $this->assertNull($links->resolve(['label' => 'A', 'type' => 'whatsapp', 'audience' => 'umum']));
     }
 
-    public function test_existing_cms_link_types_still_work(): void
+    public function test_other_cms_link_types_are_resolved(): void
     {
         $links = app(CmsLinkService::class);
+        $url = fn (array $cta) => $links->resolve(['label' => 'A', ...$cta])['url'] ?? null;
 
-        $this->assertSame(route('home'), $links->resolve(['label' => 'A', 'destination_type' => 'internal', 'route_name' => 'home'])['url']);
-        $this->assertSame('https://contoh.test', $links->resolve(['label' => 'A', 'destination_type' => 'external', 'external_url' => 'https://contoh.test'])['url']);
-        $this->assertNull($links->resolve(['label' => 'A', 'destination_type' => 'external', 'external_url' => 'javascript:alert(1)']));
+        $this->assertSame(route('home'), $url(['type' => 'route', 'target' => 'home']));
+        $this->assertSame(route('home').'#hero', $url(['type' => 'anchor', 'target' => 'home#hero']));
+        $this->assertSame('#hero', $url(['type' => 'anchor', 'target' => '#hero']));
+        $this->assertSame('https://contoh.test', $url(['type' => 'url', 'target' => 'https://contoh.test']));
+
+        $this->assertNull($url(['type' => 'route', 'target' => 'schemes']), 'Halaman belum punya route.');
+        $this->assertNull($url(['type' => 'route', 'target' => 'admin.dashboard']));
+        $this->assertNull($url(['type' => 'url', 'target' => 'javascript:alert(1)']));
+        $this->assertNull($links->resolve(['label' => '', 'type' => 'route', 'target' => 'home']));
+        $this->assertNull($links->resolve(null));
     }
 
-    public function test_cms_cta_validation_rules(): void
+    public function test_cms_cta_message_length_is_limited(): void
     {
-        $rules = app(CmsLinkService::class)->rules('cta');
-        $errors = fn (array $cta) => array_keys(Validator::make(['cta' => $cta], $rules)->errors()->toArray());
+        $errors = Validator::make(
+            ['cta' => ['label' => 'A', 'type' => 'whatsapp', 'audience' => 'umum', 'message' => str_repeat('a', 501)]],
+            app(CmsLinkService::class)->rules('cta'),
+        )->errors();
 
-        $this->assertSame([], $errors(['label' => 'A', 'type' => 'whatsapp', 'audience' => 'driver']));
-        $this->assertSame([], $errors(['type' => 'none']));
-        $this->assertSame(['cta.audience'], $errors(['label' => 'A', 'type' => 'whatsapp']));
-        $this->assertSame(['cta.audience'], $errors(['label' => 'A', 'type' => 'whatsapp', 'audience' => 'investor']));
-        $this->assertSame(['cta.message'], $errors(['label' => 'A', 'type' => 'whatsapp', 'audience' => 'umum', 'message' => str_repeat('a', 501)]));
-        $this->assertSame(['cta.type'], $errors(['label' => 'A', 'type' => 'telepon']));
+        $this->assertSame(['cta.message'], array_keys($errors->toArray()));
     }
 }

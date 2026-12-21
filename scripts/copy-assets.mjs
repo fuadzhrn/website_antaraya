@@ -81,17 +81,29 @@ const ICONS = [
     'upload-cloud',
     'x',
 
-    // (2) Disiapkan untuk halaman ANTARAYA
+    // (2) Halaman ANTARAYA + pilihan ikon admin (config/cms.php -> icons)
+    'badge-check',
+    'battery-charging',
+    'bike',
     'calculator',
+    'calendar-days',
     'file-text',
+    'fuel',
     'hand-coins',
+    'handshake',
+    'package',
     'package-check',
+    'percent',
+    'plus',
     'route',
+    'smartphone',
     'truck',
     'user-round-check',
     'users',
+    'utensils',
     'wallet',
     'wrench',
+    'zap',
 ];
 
 /* -------------------------------------------------------------------------

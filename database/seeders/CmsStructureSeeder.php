@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class CmsStructureSeeder extends Seeder
 {
     /**
-     * Sync the 5 locked pages and their 25 sections from config/cms.php.
+     * Sync pages and sections from config/cms.php.
      *
      * Safe to run repeatedly: existing pages/sections are left completely
      * untouched (no content, status, or metadata is overwritten) — only
@@ -27,7 +27,11 @@ class CmsStructureSeeder extends Seeder
                 ]
             );
 
+            $sortOrder = 0;
+
             foreach ($pageData['sections'] as $sectionKey => $sectionData) {
+                $sortOrder++;
+
                 $exists = PageSection::where('page_id', $page->id)
                     ->where('section_key', $sectionKey)
                     ->exists();
@@ -44,8 +48,8 @@ class CmsStructureSeeder extends Seeder
                 $section->section_key = $sectionKey;
                 $section->section_name = $sectionData['name'];
                 $section->content = [];
-                $section->is_active = true;
-                $section->sort_order = $sectionData['sort_order'];
+                $section->is_active = $sectionData['is_active'] ?? true;
+                $section->sort_order = $sortOrder;
                 $section->save();
             }
         }

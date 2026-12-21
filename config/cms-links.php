@@ -5,18 +5,19 @@
 | ANTARAYA CMS — CTA Link Whitelist
 |--------------------------------------------------------------------------
 |
-| Whitelist route internal dan anchor yang benar-benar ada pada front-end.
-| CmsLinkService menolak CTA admin yang menunjuk ke route/anchor di luar
-| daftar ini. Tambahkan route & anchor baru setiap kali halaman dibuat.
+| Route dan anchor yang boleh dituju CTA admin, diturunkan langsung dari
+| config/cms.php agar tidak ada daftar kedua yang bisa ketinggalan:
+| anchor = section_key. CmsLinkService menolak tujuan di luar daftar ini
+| dan menyembunyikan CTA ke halaman yang route-nya belum terdaftar.
 |
 */
 
-return [
-    'routes' => [
-        'home',
-    ],
+$pages = (require __DIR__.'/cms.php')['pages'];
 
-    'anchors' => [
-        'home' => [],
-    ],
+return [
+    'routes' => array_column($pages, 'route_name'),
+    'anchors' => array_combine(
+        array_column($pages, 'route_name'),
+        array_map(fn (array $page) => array_keys($page['sections']), array_values($pages)),
+    ),
 ];

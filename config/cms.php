@@ -5,35 +5,120 @@
 | ANTARAYA CMS — Struktur Halaman & Section
 |--------------------------------------------------------------------------
 |
-| Satu-satunya sumber struktur halaman dan section untuk Custom Structured
-| CMS. CmsStructureSeeder membaca array ini untuk membuat/menyinkronkan
-| baris `pages` dan `page_sections`.
+| Satu-satunya sumber struktur halaman dan section (CLAUDE.md 5A).
+| CmsStructureSeeder membaca array ini untuk membuat baris `pages` dan
+| `page_sections` yang belum ada; urutan section = urutan di sini.
 |
-| File ini BUKAN tempat menyimpan konten (teks/gambar/CTA) — hanya
-| identitas struktural (nama, slug, route, urutan section). Konten
-| disimpan di kolom `page_sections.content` (JSON).
+| Hanya identitas struktural. Teks bawaan ada di config/content/{slug}.php,
+| konten admin di `page_sections.content` (JSON).
 |
-| Saat ini hanya Beranda (placeholder, tanpa section). Halaman dan section
-| ANTARAYA ditambahkan di tahap berikutnya.
+| Opsi section:
+| - is_active : false bila section awalnya disembunyikan (default true)
+| - repeaters : batas jumlah item tiap daftar, dipakai form & validasi
+|
+| Halaman bisa disunting di admin setelah presenter dan Form Request-nya
+| ada (App\Support\CmsPages), dan tampil di menu setelah route-nya ada.
 |
 */
+
+$closingCta = ['name' => 'CTA Penutup'];
+$pageHeader = ['name' => 'Header Halaman'];
 
 return [
     'pages' => [
         'home' => [
             'name' => 'Beranda',
-            'slug' => 'home',
             'route_name' => 'home',
-            'status' => 'active',
-            'sections' => [],
+            'sections' => [
+                'hero' => ['name' => 'Banner Utama'],
+                'key-figures' => ['name' => 'Angka Penting'],
+                'advantages' => ['name' => 'Kartu Keunggulan', 'repeaters' => ['items' => ['min' => 1, 'max' => 8]]],
+                'why-electric' => ['name' => 'Mengapa Motor Listrik', 'repeaters' => ['rows' => ['min' => 1, 'max' => 8]]],
+                'partnership-summary' => ['name' => 'Ringkasan Struktur Kemitraan'],
+                // Nonaktif sampai klien mengonfirmasi izin logo (CLAUDE.md bagian 7 no. 9).
+                'ecosystem' => [
+                    'name' => 'Ekosistem Aplikator & Merek Motor',
+                    'is_active' => false,
+                    'repeaters' => ['apps' => ['min' => 0, 'max' => 10], 'brands' => ['min' => 0, 'max' => 10]],
+                ],
+                'closing-cta' => $closingCta,
+            ],
+        ],
+        'about' => [
+            'name' => 'Tentang Kami',
+            'route_name' => 'about',
+            'sections' => [
+                'page-header' => $pageHeader,
+                'program-profile' => ['name' => 'Profil Program'],
+                'ecosystem-roles' => ['name' => 'Peran dalam Ekosistem'],
+                'vision-pillars' => ['name' => 'Visi & Pilar Utama'],
+                'closing-cta' => $closingCta,
+            ],
+        ],
+        'schemes' => [
+            'name' => 'Skema & Simulasi',
+            'route_name' => 'schemes',
+            'sections' => [
+                'page-header' => $pageHeader,
+                'partnership-structure' => ['name' => 'Struktur Kemitraan & Kuota'],
+                'calculator' => ['name' => 'Kalkulator Simulasi'],
+                'driver-earnings' => ['name' => 'Gambaran Penghasilan Driver'],
+                'disclaimer' => ['name' => 'Disclaimer Simulasi'],
+                'battery-bi-checking' => ['name' => 'Skema Baterai & BI Checking'],
+                'closing-cta' => $closingCta,
+            ],
+        ],
+        'fleet' => [
+            'name' => 'Pilihan Armada',
+            'route_name' => 'fleet',
+            'sections' => [
+                'page-header' => $pageHeader,
+                'classes' => ['name' => 'Kelas Motor'],
+                'visual-disclaimer' => ['name' => 'Keterangan Visual'],
+                'why-electric-fleet' => ['name' => 'Keunggulan Armada Motor Listrik'],
+                'closing-cta' => $closingCta,
+            ],
+        ],
+        'how-it-works' => [
+            'name' => 'Cara Kerja',
+            'route_name' => 'how-it-works',
+            'sections' => [
+                'page-header' => $pageHeader,
+                'partnership-steps' => ['name' => 'Langkah Kemitraan'],
+                'service-coverage' => ['name' => 'Cakupan Layanan & Transparansi'],
+                'closing-cta' => $closingCta,
+            ],
+        ],
+        'faq-legal' => [
+            'name' => 'FAQ & Legalitas',
+            'route_name' => 'faq-legal',
+            'sections' => [
+                'page-header' => $pageHeader,
+                'faq' => ['name' => 'Pertanyaan & Jawaban'],
+                'legal-documents' => ['name' => 'Dokumen Legalitas'],
+                'general-disclaimer' => ['name' => 'Disclaimer Umum'],
+            ],
+        ],
+        'disclaimer' => [
+            'name' => 'Syarat & Disclaimer',
+            'route_name' => 'disclaimer',
+            'sections' => [
+                'content' => ['name' => 'Isi Syarat & Disclaimer'],
+            ],
+        ],
+        'privacy' => [
+            'name' => 'Kebijakan Privasi',
+            'route_name' => 'privacy',
+            'sections' => [
+                'content' => ['name' => 'Isi Kebijakan Privasi'],
+            ],
         ],
     ],
 
     /*
     |----------------------------------------------------------------------
     | Navigasi publik: route name => label, sesuai urutan menu (CLAUDE.md
-    | bagian 5 & 5A). Terpisah dari 'pages' karena berisi juga halaman yang
-    | belum dibuat; PublicNavigation melewati route yang belum terdaftar.
+    | bagian 5 & 5A). PublicNavigation melewati route yang belum terdaftar.
     |----------------------------------------------------------------------
     */
     'navigation' => [
@@ -53,30 +138,30 @@ return [
 
     /*
     |----------------------------------------------------------------------
-    | Site settings — hanya daftar key valid (group.key) yang boleh
-    | disimpan di tabel `site_settings`. SiteSettingSeeder membaca daftar
-    | ini untuk membuat baris kosong (value = null) bila belum ada.
-    | Value sebenarnya diisi admin lewat PROMPT 16 (Pengaturan Website).
+    | Ikon Lucide yang boleh dipilih admin untuk kartu: nama file => label.
+    | Setiap nama wajib ada di ICONS pada scripts/copy-assets.mjs.
     |----------------------------------------------------------------------
     */
-    'settings' => [
-        'brand' => [
-            'logo_horizontal' => 'media',
-            'logo_on_dark' => 'media',
-            'favicon' => 'media',
-            'tagline' => 'text',
-        ],
-        'contact' => [
-            'whatsapp' => 'phone',
-            'email' => 'email',
-            'address' => 'textarea',
-            'business_hours' => 'text',
-        ],
-        'footer' => [
-            'description' => 'textarea',
-        ],
-        'social' => [
-            'instagram' => 'url',
-        ],
+    'icons' => [
+        'handshake' => 'Jabat tangan',
+        'users' => 'Orang banyak',
+        'user-round-check' => 'Orang terverifikasi',
+        'bike' => 'Motor / sepeda',
+        'battery-charging' => 'Baterai',
+        'zap' => 'Listrik',
+        'fuel' => 'Bahan bakar',
+        'wrench' => 'Perawatan',
+        'percent' => 'Persentase',
+        'hand-coins' => 'Bagi hasil',
+        'wallet' => 'Dompet',
+        'smartphone' => 'Aplikasi',
+        'package' => 'Paket',
+        'utensils' => 'Makanan',
+        'route' => 'Rute',
+        'shield-check' => 'Perlindungan',
+        'badge-check' => 'Tanda sah',
+        'calendar-days' => 'Kalender',
+        'file-text' => 'Dokumen',
+        'calculator' => 'Kalkulator',
     ],
 ];

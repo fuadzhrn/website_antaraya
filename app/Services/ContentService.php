@@ -135,7 +135,7 @@ class ContentService
             if (! $section) {
                 $result[$sectionKey] = [
                     'content' => $fallbackContent,
-                    'is_active' => true,
+                    'is_active' => config("cms.pages.{$pageSlug}.sections.{$sectionKey}.is_active", true),
                     'section_name' => null,
                 ];
 

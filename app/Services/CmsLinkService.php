@@ -2,171 +2,140 @@
 
 namespace App\Services;
 
+use App\Rules\CmsCtaTarget;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
 /**
- * Resolves a CMS CTA array (destination_type/route_name/anchor/external_url)
- * into a safe URL, or null if it shouldn't be rendered at all.
+ * Resolves a CMS CTA into a safe URL, or null if it shouldn't be rendered.
+ *
+ * Shape (CLAUDE.md 5A): {label, type, target, audience?, message?}
+ * - route    : target = route name                ("schemes")
+ * - anchor   : target = "{route}#{section-key}"   ("schemes#calculator")
+ *              or "#{section-key}" on the same page
+ * - url      : target = http/https URL
+ * - whatsapp : audience (required) + message (optional), no target
  *
  * This is the ONLY place admin-supplied link data is turned into an actual
- * href — route names and anchors are checked against config('cms-links'),
- * external URLs are restricted to http/https. Never call route() directly
- * with unvalidated admin input.
- *
- * WhatsApp CTAs carry `audience` (required) and `message` (optional) and
- * are resolved through WhatsAppLinkService. The type is read from `type`
- * (CLAUDE.md 5A) with `destination_type` as the older name; the remaining
- * 5A types (route/anchor/url) follow with the CMS refactor in Tahap 4.
+ * href — routes and anchors are checked against config('cms-links'). A CTA
+ * to a page that has no public route yet resolves to null.
  */
 class CmsLinkService
 {
-    public const TYPES = ['internal', 'external', 'whatsapp', 'none'];
+    public const TYPES = ['route', 'anchor', 'whatsapp', 'url'];
 
     public function __construct(private readonly WhatsAppLinkService $whatsApp)
     {
     }
 
     /**
-     * Validation rules for one CTA field group, for use in Form Requests:
-     * [...$links->rules('content.primary_cta')].
+     * Validation rules for one CTA field group. An empty label is allowed
+     * and simply hides the button.
      *
      * @return array<string, array<int, mixed>>
      */
-    public function rules(string $prefix, string $typeKey = 'type'): array
+    public function rules(string $prefix): array
     {
-        $type = "{$prefix}.{$typeKey}";
-
         return [
-            "{$prefix}.label" => ["required_unless:{$type},none", 'nullable', 'string', 'max:60'],
-            $type => ['required', Rule::in(self::TYPES)],
-            "{$prefix}.route_name" => ["required_if:{$type},internal", 'nullable', Rule::in(config('cms-links.routes', []))],
-            "{$prefix}.external_url" => ["required_if:{$type},external", 'nullable', 'url:http,https', 'max:500'],
-            "{$prefix}.audience" => ["required_if:{$type},whatsapp", 'nullable', Rule::in(WhatsAppLinkService::AUDIENCES)],
+            "{$prefix}.label" => ['nullable', 'string', 'max:60'],
+            "{$prefix}.type" => ['required', Rule::in(self::TYPES)],
+            "{$prefix}.target" => ["required_if:{$prefix}.type,route,anchor,url", 'nullable', 'string', 'max:500', new CmsCtaTarget()],
+            "{$prefix}.audience" => ["required_if:{$prefix}.type,whatsapp", 'nullable', Rule::in(WhatsAppLinkService::AUDIENCES)],
             "{$prefix}.message" => ['nullable', 'string', 'max:'.WhatsAppLinkService::MESSAGE_MAX_LENGTH],
         ];
     }
 
     /**
-     * WhatsApp CTAs additionally return type/audience/message, so the view
-     * can render them with <x-whatsapp-button>.
-     *
      * @param array<string, mixed>|null $cta
-     * @return array{label: string, url: string, target: string, rel: ?string, type?: string, audience?: string, message?: ?string}|null
+     * @return array{label: string, type: string, url: string, target: string, rel: ?string, audience: ?string, message: ?string}|null
      */
     public function resolve(?array $cta): ?array
     {
-        if (! $cta || ($cta['is_active'] ?? true) === false) {
-            return null;
-        }
-
         $label = trim((string) ($cta['label'] ?? ''));
+        $type = $cta['type'] ?? null;
 
-        if ($label === '') {
+        if ($label === '' || ! in_array($type, self::TYPES, true)) {
             return null;
         }
 
-        $type = $cta['type'] ?? $cta['destination_type'] ?? 'none';
-
-        return match ($type) {
-            'internal' => $this->resolveInternal($cta, $label),
-            'external' => $this->resolveExternal($cta, $label),
-            'whatsapp' => $this->resolveWhatsApp($cta, $label),
-            default => null,
-        };
-    }
-
-    /**
-     * Null when the audience is missing/unknown or no WhatsApp number is set.
-     *
-     * @param array<string, mixed> $cta
-     * @return array{label: string, url: string, target: string, rel: string, type: string, audience: string, message: ?string}|null
-     */
-    private function resolveWhatsApp(array $cta, string $label): ?array
-    {
+        $target = trim((string) ($cta['target'] ?? ''));
         $audience = $cta['audience'] ?? null;
-
-        if (! in_array($audience, WhatsAppLinkService::AUDIENCES, true)) {
-            return null;
-        }
-
         $message = trim((string) ($cta['message'] ?? '')) ?: null;
-        $url = $this->whatsApp->url($audience, $message);
+
+        $url = match ($type) {
+            'route' => $this->isAllowedRoute($target) && Route::has($target) ? route($target) : null,
+            'anchor' => $this->anchorUrl($target),
+            'url' => $this->isSafeExternalUrl($target) ? $target : null,
+            'whatsapp' => in_array($audience, WhatsAppLinkService::AUDIENCES, true) ? $this->whatsApp->url($audience, $message) : null,
+        };
 
         if ($url === null) {
             return null;
         }
 
+        $newTab = in_array($type, ['url', 'whatsapp'], true);
+
         return [
             'label' => $label,
+            'type' => $type,
             'url' => $url,
-            'target' => '_blank',
-            'rel' => 'noopener',
-            'type' => 'whatsapp',
-            'audience' => $audience,
-            'message' => $message,
+            'target' => $newTab ? '_blank' : '_self',
+            'rel' => $newTab ? 'noopener' : null,
+            'audience' => $type === 'whatsapp' ? $audience : null,
+            'message' => $type === 'whatsapp' ? $message : null,
         ];
     }
 
-    /**
-     * @param array<string, mixed> $cta
-     * @return array{label: string, url: string, target: string, rel: ?string}|null
-     */
-    private function resolveInternal(array $cta, string $label): ?array
+    /** Dipakai CmsCtaTarget: apakah target sah untuk tipe ini? */
+    public function isValidTarget(string $type, string $target): bool
     {
-        $routeName = $cta['route_name'] ?? null;
-        $allowedRoutes = config('cms-links.routes', []);
-
-        if (! $routeName || ! in_array($routeName, $allowedRoutes, true)) {
-            return null;
-        }
-
-        $url = route($routeName);
-
-        $anchor = trim((string) ($cta['anchor'] ?? ''));
-        $allowedAnchors = config("cms-links.anchors.{$routeName}", []);
-
-        if ($anchor !== '' && in_array($anchor, $allowedAnchors, true)) {
-            $url .= '#'.$anchor;
-        }
-
-        return [
-            'label' => $label,
-            'url' => $url,
-            'target' => '_self',
-            'rel' => null,
-        ];
+        return match ($type) {
+            'route' => $this->isAllowedRoute($target),
+            'anchor' => $this->parseAnchor($target) !== null,
+            'url' => $this->isSafeExternalUrl($target),
+            default => true,
+        };
     }
 
-    /**
-     * @param array<string, mixed> $cta
-     * @return array{label: string, url: string, target: string, rel: ?string}|null
-     */
-    private function resolveExternal(array $cta, string $label): ?array
+    private function anchorUrl(string $target): ?string
     {
-        $url = trim((string) ($cta['external_url'] ?? ''));
+        $parsed = $this->parseAnchor($target);
 
-        if ($url === '' || ! $this->isSafeExternalUrl($url)) {
+        if ($parsed === null) {
             return null;
         }
 
-        $openNewTab = (bool) ($cta['open_new_tab'] ?? false);
+        [$route, $anchor] = $parsed;
 
-        return [
-            'label' => $label,
-            'url' => $url,
-            'target' => $openNewTab ? '_blank' : '_self',
-            'rel' => $openNewTab ? 'noopener noreferrer' : null,
-        ];
+        if ($route === null) {
+            return '#'.$anchor;
+        }
+
+        return Route::has($route) ? route($route).'#'.$anchor : null;
+    }
+
+    /** @return array{0: ?string, 1: string}|null */
+    private function parseAnchor(string $target): ?array
+    {
+        [$route, $anchor] = [...explode('#', $target, 2), ''];
+        $anchors = config('cms-links.anchors', []);
+
+        if ($route === '') {
+            return in_array($anchor, array_merge(...array_values($anchors)), true) ? [null, $anchor] : null;
+        }
+
+        return in_array($anchor, $anchors[$route] ?? [], true) ? [$route, $anchor] : null;
+    }
+
+    private function isAllowedRoute(string $route): bool
+    {
+        return in_array($route, config('cms-links.routes', []), true);
     }
 
     private function isSafeExternalUrl(string $url): bool
     {
         $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
 
-        if (! in_array($scheme, ['http', 'https'], true)) {
-            return false;
-        }
-
-        return filter_var($url, FILTER_VALIDATE_URL) !== false;
+        return in_array($scheme, ['http', 'https'], true) && filter_var($url, FILTER_VALIDATE_URL) !== false;
     }
 }
