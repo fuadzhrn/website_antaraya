@@ -84,7 +84,7 @@ return [
         ],
 
         'closing-cta' => [
-            'eyebrow' => null,
+            'eyebrow' => 'SIAP MEMULAI?',
             'title' => 'Mari berkenalan dan diskusikan kemitraan Anda',
             'subtitle' => 'Tim ANTARAYA siap menjelaskan program, peran Mitra, dan langkah memulainya.',
             'cta' => ['label' => 'Konsultasi Gratis', 'type' => 'whatsapp', 'target' => null, 'audience' => 'mitra', 'message' => null],

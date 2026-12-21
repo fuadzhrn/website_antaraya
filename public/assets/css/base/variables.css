@@ -109,6 +109,7 @@
     /* SECTION SPACING */
     --ca-section-space: 96px;       /* mobile: 64px (responsive/global-mobile.css) */
     --ca-section-space-small: 72px;
+    --ca-closing-overlap: 56px;     /* kartu CTA penutup menindih footer; mobile: 40px */
 
     /* -------------------------------------------------------------------
        RADIUS — tombol/input 10px, chip ikon 12px, kartu 16px

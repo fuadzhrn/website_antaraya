@@ -77,7 +77,7 @@ return [
         ],
 
         'closing-cta' => [
-            'eyebrow' => null,
+            'eyebrow' => 'SIAP MEMULAI?',
             'title' => 'Siap memulai langkah pertama?',
             'subtitle' => 'Tim ANTARAYA akan menjelaskan setiap langkah kemitraan, dari registrasi hingga bagi hasil.',
             'cta' => ['label' => 'Konsultasi Gratis', 'type' => 'whatsapp', 'target' => null, 'audience' => 'mitra', 'message' => null],

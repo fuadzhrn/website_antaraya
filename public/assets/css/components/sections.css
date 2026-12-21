@@ -22,11 +22,87 @@
     }
 }
 
-.ca-closing-cta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* x-sections.closing-cta: kartu navy di latar navy-50, menindih tepi atas footer
+   (ruangnya ditambah di layouts/footer.css lewat --ca-closing-overlap). */
+.ca-closing {
+    display: flow-root;
+    padding-top: var(--ca-section-space-small);
+    background-color: var(--ca-bg-alt);
+}
+
+.ca-closing__card {
+    position: relative;
+    z-index: var(--ca-z-base);
+    display: grid;
     gap: var(--ca-space-8);
+    margin-bottom: calc(-1 * var(--ca-closing-overlap));
+    padding: var(--ca-space-10) var(--ca-space-6) var(--ca-space-16);
+    background-color: var(--ca-navy-900);
+    border: 1px solid var(--ca-navy-800); /* tepi kartu tetap terlihat di atas footer navy */
+    border-radius: var(--ca-radius-card);
+    overflow: hidden;
+    text-align: center;
+}
+
+.ca-closing__card .ca-section-heading {
+    position: relative;
+    align-items: center;
+    max-width: none;
+}
+
+.ca-closing__actions {
+    position: relative;
+    display: grid;
+    gap: var(--ca-space-3);
+}
+
+.ca-closing__actions .ca-btn {
+    width: 100%;
+}
+
+/* Latar solid agar label tidak pernah berada di atas ornamen oranye */
+.ca-closing__actions .ca-btn--secondary-on-dark {
+    background-color: var(--ca-navy-900);
+}
+
+.ca-closing__actions .ca-btn--secondary-on-dark:hover {
+    background-color: var(--ca-navy-800);
+}
+
+.ca-closing__road {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 180px; /* HP & tablet: hanya di sudut, tidak mencapai teks */
+    height: 142px;
+}
+
+.ca-closing__asphalt {
+    stroke: var(--ca-navy-800);
+}
+
+.ca-closing__arc {
+    fill: var(--ca-orange-500);
+}
+
+@media (min-width: 900px) {
+    .ca-closing__card {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        align-items: center;
+        gap: var(--ca-space-16);
+        padding: var(--ca-space-10);
+        text-align: left;
+    }
+
+    .ca-closing__card .ca-section-heading {
+        align-items: flex-start;
+        max-width: 60ch;
+    }
+
+    .ca-closing__road {
+        width: 380px;
+        height: 100%;
+    }
 }
 
 .ca-disclaimer {

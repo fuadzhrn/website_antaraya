@@ -112,7 +112,7 @@ return [
         ],
 
         'closing-cta' => [
-            'eyebrow' => null,
+            'eyebrow' => 'SIAP MEMULAI?',
             'title' => 'Mulai bisnis armada motor listrik bersama ANTARAYA',
             'subtitle' => 'Kuota {kuota_unit} per kemitraan dengan DP awal {dp_kemitraan}.',
             'cta' => $cta('Konsultasi Gratis', 'whatsapp', null, 'mitra'),

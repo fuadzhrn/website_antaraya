@@ -95,7 +95,7 @@ return [
         ],
 
         'closing-cta' => [
-            'eyebrow' => null,
+            'eyebrow' => 'SIAP MEMULAI?',
             'title' => 'Ingin tahu armada yang sesuai untuk bisnis Anda?',
             'subtitle' => 'Diskusikan pilihan kelas motor dan kuota {kuota_unit} bersama tim ANTARAYA.',
             'cta' => ['label' => 'Konsultasi Gratis', 'type' => 'whatsapp', 'target' => null, 'audience' => 'mitra', 'message' => null],

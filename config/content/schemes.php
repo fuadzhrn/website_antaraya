@@ -86,7 +86,7 @@ return [
         ],
 
         'closing-cta' => [
-            'eyebrow' => null,
+            'eyebrow' => 'SIAP MEMULAI?',
             'title' => 'Siap memulai kemitraan armada motor listrik?',
             'subtitle' => 'Diskusikan skema, simulasi, dan kuota {kuota_unit} bersama tim ANTARAYA.',
             'cta' => ['label' => 'Konsultasi Gratis', 'type' => 'whatsapp', 'target' => null, 'audience' => 'mitra', 'message' => null],
