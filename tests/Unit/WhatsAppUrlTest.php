@@ -148,7 +148,7 @@ class WhatsAppUrlTest extends TestCase
         $this->assertSame('#hero', $url(['type' => 'anchor', 'target' => '#hero']));
         $this->assertSame('https://contoh.test', $url(['type' => 'url', 'target' => 'https://contoh.test']));
 
-        $this->assertNull($url(['type' => 'route', 'target' => 'schemes']), 'Halaman belum punya route.');
+        $this->assertNull($url(['type' => 'route', 'target' => 'fleet']), 'Halaman belum punya route.');
         $this->assertNull($url(['type' => 'route', 'target' => 'admin.dashboard']));
         $this->assertNull($url(['type' => 'url', 'target' => 'javascript:alert(1)']));
         $this->assertNull($links->resolve(['label' => '', 'type' => 'route', 'target' => 'home']));

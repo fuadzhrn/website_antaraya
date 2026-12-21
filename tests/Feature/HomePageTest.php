@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Presenters\Pages\HomePresenter;
 use App\Services\PartnershipSettingsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
@@ -17,12 +16,6 @@ class HomePageTest extends TestCase
     {
         parent::setUp();
         $this->seed();
-    }
-
-    private function publishRoute(): void
-    {
-        Route::get('/skema-simulasi', fn () => '')->name('schemes');
-        Route::getRoutes()->refreshNameLookups();
     }
 
     public function test_sections_render_in_order_with_partnership_values(): void
@@ -58,17 +51,19 @@ class HomePageTest extends TestCase
         $this->assertSame(['40 unit', 'Rp7.500.000', '52,5 : 47,5', 'Tanpa DP'], array_map(fn ($figure) => (string) $figure['value'], $figures));
     }
 
-    public function test_simulation_buttons_wait_for_the_schemes_page(): void
+    public function test_simulation_buttons_open_the_calculator(): void
     {
-        $sections = app(HomePresenter::class)->sections();
-        $this->assertSame('#partnership-summary', $sections['hero']['primary_cta']['url']);
-        $this->assertNull($sections['partnership-summary']['cta']);
-
-        $this->publishRoute();
-
         $sections = app(HomePresenter::class)->sections();
         $this->assertSame(route('schemes').'#calculator', $sections['hero']['primary_cta']['url']);
         $this->assertSame(route('schemes').'#calculator', $sections['partnership-summary']['cta']['url']);
+    }
+
+    public function test_hero_button_to_an_unbuilt_page_falls_back_to_the_summary(): void
+    {
+        \App\Models\Page::query()->delete();
+        config()->set('content.home.sections.hero.primary_cta', ['label' => 'Lihat Armada', 'type' => 'route', 'target' => 'fleet']);
+
+        $this->assertSame('#partnership-summary', app(HomePresenter::class)->sections()['hero']['primary_cta']['url']);
     }
 
     public function test_default_content_uses_placeholders_instead_of_partnership_numbers(): void

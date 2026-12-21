@@ -66,7 +66,7 @@ class SectionEditorTest extends TestCase
         $this->get('/admin/pages/home/sections/tidak-ada')->assertNotFound();
         $this->get(route('admin.seo.index'))->assertOk()->assertDontSee('Pilihan Armada');
         $this->get('/admin/seo/fleet')->assertNotFound();
-        $this->assertSame(1, substr_count((string) $this->get('/sitemap.xml')->assertOk()->getContent(), '<loc>'));
+        $this->assertSame(2, substr_count((string) $this->get('/sitemap.xml')->assertOk()->getContent(), '<loc>'));
     }
 
     /** @return iterable<string, array{string}> */

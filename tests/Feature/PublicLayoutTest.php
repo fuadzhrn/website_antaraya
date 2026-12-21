@@ -21,14 +21,14 @@ class PublicLayoutTest extends TestCase
 
     public function test_navigation_only_lists_pages_that_exist(): void
     {
-        $this->assertSame(['Beranda'], array_column(PublicNavigation::items('main'), 'label'));
+        $this->assertSame(['Beranda', 'Skema & Simulasi'], array_column(PublicNavigation::items('main'), 'label'));
         $this->assertSame([], PublicNavigation::items('legal'));
 
-        Route::get('/skema-simulasi', fn () => '')->name('schemes');
+        Route::get('/pilihan-armada', fn () => '')->name('fleet');
         Route::getRoutes()->refreshNameLookups();
 
-        $this->assertSame(['Beranda', 'Skema & Simulasi'], array_column(PublicNavigation::items('main'), 'label'));
-        $this->get('/')->assertSee('Skema &amp; Simulasi', false);
+        $this->assertSame(['Beranda', 'Skema & Simulasi', 'Pilihan Armada'], array_column(PublicNavigation::items('main'), 'label'));
+        $this->get('/')->assertSee('Skema &amp; Simulasi', false)->assertSee('Pilihan Armada');
     }
 
     public function test_header_floating_and_footer_link_to_whatsapp(): void
