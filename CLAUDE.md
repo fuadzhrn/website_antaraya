@@ -600,14 +600,28 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
 - Semua slug, route, section key, field, dan nama file **wajib mengikuti bagian 5A**.
   Jika butuh sesuatu di luar 5A, berhenti dan tanyakan dulu.
 - Untuk aturan bisnis yang ambigu (lihat bagian 7), **tanyakan dulu**, jangan menebak.
-- **Setelah setiap tahap, verifikasi dengan urutan ini:** `php artisan optimize:clear`,
-  `php artisan test`, `php artisan route:list`, `php artisan view:cache`,
-  `php artisan config:cache`, lalu `php artisan optimize:clear` lagi.
-  **Jangan pernah menjalankan test saat config ter-cache:** pengaturan database `:memory:` di
+- **Setelah setiap tahap, verifikasi lengkap satu kali** dengan urutan di "Mode hemat token" di
+  bawah. **Jangan pernah menjalankan test saat config ter-cache** (jalankan
+  `php artisan optimize:clear` dulu bila ter-cache): pengaturan database `:memory:` di
   `phpunit.xml` diabaikan, sehingga test mengosongkan database lokal yang asli.
 - `php artisan migrate` dan `db:seed` boleh dijalankan di database lokal. `migrate:fresh` atau
   apa pun yang menghapus data (admin, konten, media) harus minta izin dulu.
 - Jalankan `npm run assets:copy` hanya jika daftar ikon/font berubah.
-  Pastikan admin bisa login dan halaman terdampak terbuka tanpa error.
-- **Akhiri setiap tugas dengan laporan singkat:** file yang dihapus atau diubah, hasil
-  verifikasi, hal yang butuh keputusan saya, dan daftar commit.
+- **Akhiri setiap tugas dengan laporan singkat** sesuai "Mode hemat token".
+
+### Mode hemat token (berlaku untuk semua tahap)
+
+- CLAUDE.md sudah dimuat otomatis: jangan membacanya ulang. Baca file kode hanya bagian yang
+  perlu diubah, dan jangan membaca ulang file setelah diedit.
+- Selama mengerjakan: jalankan HANYA test yang terkait (`php artisan test --filter=...`).
+- Verifikasi lengkap SEKALI di akhir tahap: `php artisan test` (tampilkan ringkasan dan
+  kegagalan saja), `php artisan route:list` (jumlah route saja), `php artisan view:cache`, lalu
+  `php artisan optimize:clear`. `npm run test:js` hanya jika file JS kalkulator berubah.
+- JANGAN menjalankan server lokal, curl, atau skrip login admin. Pengecekan tampilan dan
+  klik di browser dilakukan oleh pemilik project.
+- grep: pakai `-l` atau `-c` (nama file / jumlah), bukan menampilkan seluruh baris.
+- Output perintah panjang dipotong (mis. `| tail -n 20`).
+- Laporan akhir maksimal ±25 baris: ringkasan per langkah (1-2 baris), hasil test (1 baris),
+  hal yang butuh keputusan pemilik project, daftar commit. Tanpa daftar semua file dan tanpa
+  diff stat.
+- Jika ragu, tanya singkat dulu daripada mengeksplorasi banyak file.
