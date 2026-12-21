@@ -50,8 +50,9 @@ return [
             'sections' => [
                 'page-header' => $pageHeader,
                 'program-profile' => ['name' => 'Profil Program'],
-                'ecosystem-roles' => ['name' => 'Peran dalam Ekosistem'],
-                'vision-pillars' => ['name' => 'Visi & Pilar Utama'],
+                // Maksimal 4: Penyedia Motor bisa ditambahkan setelah klien memastikannya (CLAUDE.md bagian 7 no. 6).
+                'ecosystem-roles' => ['name' => 'Peran dalam Ekosistem', 'repeaters' => ['items' => ['min' => 3, 'max' => 4]]],
+                'vision-pillars' => ['name' => 'Visi & Pilar Utama', 'repeaters' => ['items' => ['min' => 1, 'max' => 8]]],
                 'closing-cta' => $closingCta,
             ],
         ],
@@ -95,8 +96,9 @@ return [
             'route_name' => 'faq-legal',
             'sections' => [
                 'page-header' => $pageHeader,
-                'faq' => ['name' => 'Pertanyaan & Jawaban'],
-                'legal-documents' => ['name' => 'Dokumen Legalitas'],
+                'faq' => ['name' => 'Pertanyaan & Jawaban', 'repeaters' => ['items' => ['min' => 1, 'max' => 30]]],
+                // Nonaktif sampai klien mengirim dokumen (CLAUDE.md bagian 7 no. 11).
+                'legal-documents' => ['name' => 'Dokumen Legalitas', 'is_active' => false, 'repeaters' => ['items' => ['min' => 0, 'max' => 12]]],
                 'general-disclaimer' => ['name' => 'Disclaimer Umum'],
             ],
         ],

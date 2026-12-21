@@ -23,7 +23,8 @@ abstract class PageSectionRequest extends FormRequest
         'type' => 'Jenis tombol', 'target' => 'Tujuan tombol', 'audience' => 'Audiens WhatsApp', 'message' => 'Pesan WhatsApp',
         'media_id' => 'Gambar', 'alt' => 'Teks alternatif gambar', 'text' => 'Teks', 'icon' => 'Ikon', 'name' => 'Nama',
         'aspect' => 'Aspek', 'petrol' => 'Motor bensin', 'electric' => 'Motor listrik', 'note' => 'Catatan',
-        'class' => 'Kelas motor', 'example' => 'Contoh merek',
+        'class' => 'Kelas motor', 'example' => 'Contoh merek', 'vision' => 'Visi ekosistem', 'question' => 'Pertanyaan',
+        'answer' => 'Jawaban', 'number' => 'Nomor dokumen', 'file_media_id' => 'File', 'body' => 'Isi',
     ];
 
     abstract protected function slug(): string;
@@ -159,6 +160,16 @@ abstract class PageSectionRequest extends FormRequest
     protected function disclaimerRules(): array
     {
         return ['title' => ['nullable', 'string', 'max:160'], 'text' => ['required', 'string', 'max:3000']];
+    }
+
+    /** @return array<string, array<int, mixed>> isi halaman teks panjang (Markdown, App\Support\LongText) */
+    protected function longTextRules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:160'],
+            'subtitle' => ['nullable', 'string', 'max:500'],
+            'body' => ['required', 'string', 'max:20000'],
+        ];
     }
 
     protected function sectionKey(): string

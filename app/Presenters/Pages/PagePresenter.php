@@ -24,8 +24,8 @@ use Illuminate\Support\HtmlString;
  */
 abstract class PagePresenter
 {
-    /** Field teks yang merupakan kode, bukan teks tampil. */
-    private const RAW_KEYS = ['icon', 'class'];
+    /** Field teks berupa kode, atau Markdown yang diolah LongText di presenter. */
+    private const RAW_KEYS = ['icon', 'class', 'body', 'analytics_body', 'contact_body'];
 
     public function __construct(
         protected readonly ContentService $content,
