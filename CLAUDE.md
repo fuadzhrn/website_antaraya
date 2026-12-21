@@ -71,18 +71,30 @@ Backup CarAsset asli ada di luar folder ini dan **tidak boleh disentuh**.
 - **Tahap 2 (identitas visual) SELESAI:** token warna & tombol, font dan ikon self-hosted di
   `public/assets/`, `<x-icon>`/`<x-brand-icon>`, logo & favicon, penanda versi aset `asset_v()`,
   Vite/Tailwind dihapus, terjemahan `lang/id`, halaman `/_styleguide` (lokal).
+- **Tahap 3 (fondasi motor listrik) SELESAI:**
+  - Settings grup `partnership` dengan draft → publish: `PartnershipSettingsService`, draft di
+    tabel `site_setting_drafts`, nilai lama/baru di kolom `activity_logs.changes`.
+  - Rumus: `PartnershipCalculator` (PHP) dan kembarannya
+    `public/assets/js/pages/schemes/partnership-calculator.js`, diuji dengan fixture yang sama
+    (`tests/Fixtures/partnership-cases.json`; `php artisan test` dan `npm run test:js`).
+  - `partnership_text()`, `whatsapp_url()`, `<x-whatsapp-button>`, CTA CMS bertipe `whatsapp`.
+  - Navigasi publik dari `config/cms.php` → `navigation` (hanya halaman yang route-nya ada).
 
-**Dampak perubahan ke motor listrik pada kode yang ada:**
-- Gambar mobil di `public/assets/images/fleet/` diganti gambar motor (lihat bagian 4).
-- Formulir publik (`POST /konsultasi`), `ContactFormController`, dan menu admin
-  "Pesan Masuk" **tidak dipakai lagi** karena website tanpa formulir. Keputusan (Tahap 3):
-  route `POST /konsultasi` dan semua route admin Pesan Masuk dilepas, menunya disembunyikan,
-  dan angka "pesan baru" di Dashboard dihapus. Kode, model, migration, dan tabel tetap
-  disimpan (jangan di-drop).
+**Formulir & Pesan Masuk dinonaktifkan** karena website tanpa formulir: route `POST /konsultasi`
+dan semua route admin Pesan Masuk dilepas, menunya disembunyikan, dan angka "pesan baru" di
+Dashboard dihapus. Kode, model, migration, dan tabel tetap disimpan (jangan di-drop), ditandai
+komentar "Tidak dipakai sejak versi motor listrik".
 
 **Sisa pekerjaan yang sudah diketahui:**
-- Script pratinjau untuk komponen admin `cms/numeric-field` perlu dipasang ulang saat variabel
-  kemitraan dibuat.
+- Tahap 4 (CMS): CTA selain `whatsapp` masih memakai format lama (`destination_type`), komponen
+  admin memakai `description` (bukan `subtitle`), anchor admin `#section-{key}`, repeater
+  belum bisa tambah/hapus, dan form CTA admin (`cms/cta-fields`) belum punya pilihan WhatsApp.
+- `ContentWorkflowController` memanggil route editor yang belum ada, sehingga Publish section
+  akan error sampai controller generik Tahap 4 dibuat.
+- Media Library belum menerima PDF (dibutuhkan untuk dokumen legalitas), dan pengecekan
+  "gambar masih dipakai" belum melihat konten draft.
+- Tombol ✕ tertutup panel saat menu mobile terbuka (menu ditutup dengan mengetuk area gelap).
+- Pembaruan keamanan paket Composer (`composer audit`, termasuk 1 celah kritis Laravel).
 - Belum ada halaman error 404/500 custom, Open Graph, JSON-LD, dan tracking klik WhatsApp.
 
 ---
@@ -558,9 +570,9 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
 
 1. ~~Bersih-bersih salinan CarAsset~~ (selesai)
 2. ~~Identitas visual~~ (selesai)
-3. Fondasi motor listrik: variabel kemitraan di settings (bagian 6) + `PartnershipCalculator` +
+3. ~~Fondasi motor listrik: variabel kemitraan di settings (bagian 6) + `PartnershipCalculator` +
    unit test + audit log; settings pesan WhatsApp; helper link WhatsApp + placeholder teks
-   variabel; nonaktifkan formulir publik & menu Pesan Masuk; ganti aset gambar mobil.
+   variabel; nonaktifkan formulir publik & menu Pesan Masuk; ganti aset gambar mobil~~ (selesai).
 4. Refactor kerangka CMS (controller generik + presenter per halaman + komponen section
    berulang), lalu bangun halaman berurutan: Beranda → Skema & Simulasi → Pilihan Armada →
    Cara Kerja → Tentang Kami → FAQ & Legalitas → Syarat & Disclaimer → Kebijakan Privasi.
