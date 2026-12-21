@@ -26,7 +26,9 @@
     color: var(--ca-navy-900);
 }
 
-.ca-admin a {
+/* Link berbentuk tombol dikecualikan agar warna teks variannya berlaku.
+   :where() menjaga spesifisitas aturan ini tetap sama untuk link lain. */
+.ca-admin a:where(:not(.ca-admin-btn)) {
     color: inherit;
 }
 

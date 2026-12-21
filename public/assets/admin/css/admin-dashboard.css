@@ -41,7 +41,9 @@
     max-width: 640px;
 }
 
-.ca-admin-welcome__title {
+/* .ca-admin di depan: harus menang atas ".ca-admin h2" (teks navy) di
+   admin-base.css, karena panel ini berlatar navy. */
+.ca-admin .ca-admin-welcome__title {
     font-family: var(--ca-font-heading);
     font-weight: 800;
     font-size: var(--ca-text-2xl);
