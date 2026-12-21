@@ -50,6 +50,12 @@ class SettingsService
     }
 
     /**
+     * Stored values, layered over the defaults in config/site-settings.php.
+     * A default only applies while the row does not exist yet (new key,
+     * seeder not run) — a row the admin deliberately cleared stays null.
+     * Defaults are merged outside the cache so a newly added key works even
+     * when an older cached copy is still around.
+     *
      * @return array<string, mixed> flat "group.key" => value
      */
     public function all(): array
@@ -58,45 +64,88 @@ class SettingsService
             return self::$resolved;
         }
 
-        return self::$resolved = Cache::rememberForever(self::CACHE_KEY, function () {
+        $stored = Cache::rememberForever(self::CACHE_KEY, function () {
             return SiteSetting::all()
                 ->mapWithKeys(fn (SiteSetting $setting) => [$setting->group.'.'.$setting->key => $setting->value])
                 ->all();
         });
+
+        return self::$resolved = [...$this->defaults(), ...$stored];
+    }
+
+    /**
+     * @return array<string, mixed> flat "group.key" => default
+     */
+    private function defaults(): array
+    {
+        $defaults = [];
+
+        foreach (config('site-settings.groups') as $groupKey => $groupData) {
+            foreach ($groupData['fields'] as $fieldKey => $fieldData) {
+                $defaults[$groupKey.'.'.$fieldKey] = $fieldData['default'] ?? null;
+            }
+        }
+
+        return $defaults;
     }
 
     /**
      * Persist multiple settings at once. Only keys present in
      * config('site-settings.groups') are ever written — anything else in
      * $settings is silently ignored (whitelist, not a free key-value store).
+     * Draft-workflow groups (partnership) are ignored here on purpose: they
+     * only go live through publishGroup().
      *
      * @param array<string, mixed> $settings flat "group.key" => value
      */
     public function setMany(array $settings, User $user): void
     {
         foreach (config('site-settings.groups') as $groupKey => $groupData) {
+            if (($groupData['workflow'] ?? null) === 'draft') {
+                continue;
+            }
+
             foreach ($groupData['fields'] as $fieldKey => $fieldData) {
                 $settingKey = $groupKey.'.'.$fieldKey;
 
-                if (! array_key_exists($settingKey, $settings)) {
-                    continue;
+                if (array_key_exists($settingKey, $settings)) {
+                    $this->write($groupKey, $fieldKey, $fieldData['type'], $settings[$settingKey]);
                 }
-
-                $setting = SiteSetting::where('group', $groupKey)->where('key', $fieldKey)->first();
-
-                if (! $setting) {
-                    $setting = new SiteSetting();
-                    $setting->group = $groupKey;
-                    $setting->key = $fieldKey;
-                    $setting->type = $fieldData['type'];
-                }
-
-                $setting->value = $settings[$settingKey];
-                $setting->save();
             }
         }
 
         $this->forgetCache();
+    }
+
+    /**
+     * Write every given key of one draft-workflow group. Called ONLY by
+     * PartnershipSettingsService::publish() inside its transaction; the
+     * caller clears the cache after the transaction commits.
+     *
+     * @param array<string, mixed> $values field key => value, without the group prefix
+     */
+    public function publishGroup(string $groupKey, array $values): void
+    {
+        foreach (config("site-settings.groups.{$groupKey}.fields", []) as $fieldKey => $fieldData) {
+            if (array_key_exists($fieldKey, $values)) {
+                $this->write($groupKey, $fieldKey, $fieldData['type'], $values[$fieldKey]);
+            }
+        }
+    }
+
+    private function write(string $groupKey, string $fieldKey, string $type, mixed $value): void
+    {
+        $setting = SiteSetting::where('group', $groupKey)->where('key', $fieldKey)->first();
+
+        if (! $setting) {
+            $setting = new SiteSetting();
+            $setting->group = $groupKey;
+            $setting->key = $fieldKey;
+            $setting->type = $type;
+        }
+
+        $setting->value = $value;
+        $setting->save();
     }
 
     /**

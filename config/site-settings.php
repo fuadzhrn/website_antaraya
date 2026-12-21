@@ -10,10 +10,194 @@
 | kosong; UpdateSiteSettingsRequest & SiteSettingController membaca ini
 | untuk validasi dan render form — admin TIDAK BISA menambah key bebas.
 |
+| Grup dengan 'workflow' => 'draft' (saat ini hanya `partnership`) TIDAK
+| ikut form pengaturan biasa: nilainya disimpan sebagai draft dulu lalu
+| dipublikasikan lewat PartnershipSettingsService.
+|
 */
+
+// Batas atas Rupiah. Bukan aturan bisnis: menjaga agar hitungan bilangan
+// bulat PartnershipCalculator (PHP 64-bit) tidak pernah meluap.
+$rupiahMax = 1_000_000_000;
+$setoranMax = 1_000_000;
 
 return [
     'groups' => [
+        // Variabel kemitraan — CLAUDE.md bagian 6. Nama key = nama
+        // placeholder pada teks CMS, mis. {biaya_kemitraan}.
+        // 'format' menentukan pratinjau admin & tampilan di teks.
+        'partnership' => [
+            'label' => 'Kemitraan & Simulasi',
+            'workflow' => 'draft',
+            'sections' => [
+                'kemitraan' => 'Kemitraan',
+                'setoran' => 'Setoran per kelas motor',
+                'bagi_hasil' => 'Bagi hasil',
+                'kalkulator' => 'Kalkulator',
+            ],
+            'fields' => [
+                'masa_kemitraan' => [
+                    'label' => 'Masa kemitraan',
+                    'section' => 'kemitraan',
+                    'type' => 'number',
+                    'format' => 'years',
+                    'default' => 5,
+                    'rules' => ['required', 'integer', 'between:1,50'],
+                ],
+                'biaya_kemitraan' => [
+                    'label' => 'Biaya kemitraan',
+                    'section' => 'kemitraan',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 18_000_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$rupiahMax],
+                ],
+                'dp_kemitraan' => [
+                    'label' => 'DP biaya kemitraan',
+                    'section' => 'kemitraan',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 7_500_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$rupiahMax],
+                ],
+                'kuota_unit' => [
+                    'label' => 'Kuota unit/driver per kemitraan',
+                    'section' => 'kemitraan',
+                    'type' => 'number',
+                    'format' => 'units',
+                    'default' => 50,
+                    'rules' => ['required', 'integer', 'between:1,500'],
+                ],
+                'biaya_bi_checking' => [
+                    'label' => 'Biaya tambahan atas nama perusahaan (COL-5)',
+                    'section' => 'kemitraan',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => null,
+                    'empty_text' => 'menyesuaikan ketentuan',
+                    'helper' => 'Boleh dikosongkan. Bila kosong, website menampilkan "menyesuaikan ketentuan".',
+                    'rules' => ['nullable', 'integer', 'min:0', 'max:'.$rupiahMax],
+                ],
+
+                'setoran_swap_min' => [
+                    'label' => 'SWAP / Komuter: setoran terendah per hari',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 50_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_swap_max' => [
+                    'label' => 'SWAP / Komuter: setoran tertinggi per hari',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 55_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_swap_acuan' => [
+                    'label' => 'SWAP / Komuter: setoran acuan kalkulator',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 50_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_baas_min' => [
+                    'label' => 'BaaS / Menengah: setoran terendah per hari',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 60_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_baas_max' => [
+                    'label' => 'BaaS / Menengah: setoran tertinggi per hari',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 65_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_baas_acuan' => [
+                    'label' => 'BaaS / Menengah: setoran acuan kalkulator',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 60_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                // 65.000 menunggu konfirmasi klien (CLAUDE.md bagian 7 no. 2).
+                'setoran_maxi_min' => [
+                    'label' => 'MAXI / Flagship: setoran terendah per hari',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 65_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_maxi_max' => [
+                    'label' => 'MAXI / Flagship: setoran tertinggi per hari',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 75_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+                'setoran_maxi_acuan' => [
+                    'label' => 'MAXI / Flagship: setoran acuan kalkulator',
+                    'section' => 'setoran',
+                    'type' => 'number',
+                    'format' => 'rupiah',
+                    'default' => 70_000,
+                    'rules' => ['required', 'integer', 'min:0', 'max:'.$setoranMax],
+                ],
+
+                'persen_penyedia_motor' => [
+                    'label' => 'Porsi penyedia motor/operasional (dari setoran)',
+                    'section' => 'bagi_hasil',
+                    'type' => 'number',
+                    'format' => 'percentage',
+                    'default' => 35,
+                    'rules' => ['required', 'numeric', 'between:0,100', 'decimal:0,2'],
+                ],
+                'persen_mitra' => [
+                    'label' => 'Bagi hasil mitra (dari laba bersih)',
+                    'section' => 'bagi_hasil',
+                    'type' => 'number',
+                    'format' => 'percentage',
+                    'default' => 50,
+                    'helper' => 'Bagi hasil ANTARAYA dihitung otomatis: 100% dikurangi angka ini.',
+                    'rules' => ['required', 'numeric', 'between:0,100', 'decimal:0,2'],
+                ],
+
+                'hari_operasional' => [
+                    'label' => 'Hari operasional driver per bulan',
+                    'section' => 'kalkulator',
+                    'type' => 'number',
+                    'format' => 'days',
+                    'default' => 26,
+                    'rules' => ['required', 'integer', 'between:1,31'],
+                ],
+                'tenor_bulan' => [
+                    'label' => 'Tenor cicilan motor driver (acuan)',
+                    'section' => 'kalkulator',
+                    'type' => 'number',
+                    'format' => 'months',
+                    'default' => 18,
+                    'rules' => ['required', 'integer', 'between:1,60'],
+                ],
+                'driver_aktif_default' => [
+                    'label' => 'Jumlah driver aktif bawaan di kalkulator',
+                    'section' => 'kalkulator',
+                    'type' => 'number',
+                    'format' => 'drivers',
+                    'default' => 3,
+                    'rules' => ['required', 'integer', 'between:1,500'],
+                ],
+            ],
+        ],
+
         'brand' => [
             'label' => 'Identitas Brand',
             'fields' => [
