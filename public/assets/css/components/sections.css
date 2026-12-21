@@ -50,3 +50,18 @@
     font-size: var(--ca-text-sm);
     white-space: pre-line;
 }
+
+/* x-fitted-image: gambar kartu; batas lebar (setengah lebar file) dari Blade */
+.ca-fitted-image {
+    display: flex;
+    justify-content: center;
+    height: 272px;
+    padding: var(--ca-space-4);
+    background-color: var(--ca-navy-50);
+}
+
+.ca-fitted-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

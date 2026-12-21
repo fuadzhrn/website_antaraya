@@ -8,6 +8,10 @@ Route::get('/', [PageController::class, 'show'])->defaults('slug', 'home')->name
 
 Route::get('/skema-simulasi', [PageController::class, 'show'])->defaults('slug', 'schemes')->name('schemes');
 
+Route::get('/pilihan-armada', [PageController::class, 'show'])->defaults('slug', 'fleet')->name('fleet');
+
+Route::get('/cara-kerja', [PageController::class, 'show'])->defaults('slug', 'how-it-works')->name('how-it-works');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Styleguide identitas visual — HANYA terdaftar di lingkungan lokal

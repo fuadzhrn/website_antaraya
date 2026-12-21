@@ -1,0 +1,39 @@
+/* ANTARAYA — Cara Kerja: kartu layanan + kartu lebar transparansi */
+
+.ca-services {
+    display: grid;
+    gap: var(--ca-space-5);
+    margin-top: var(--ca-space-10);
+}
+
+.ca-service-card {
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+    overflow: hidden;
+}
+
+.ca-service-card__body {
+    padding: var(--ca-space-6);
+}
+
+.ca-service-card__body .ca-card-title {
+    margin: 0 0 var(--ca-space-2);
+}
+
+.ca-service-card__body p {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .ca-services {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ca-services__transparency {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--ca-space-5);
+    }
+}

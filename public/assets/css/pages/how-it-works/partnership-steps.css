@@ -1,0 +1,80 @@
+/* ANTARAYA — Cara Kerja: alur langkah. HP: garis di kiri; desktop: mendatar. */
+
+.ca-steps {
+    --ca-step-size: 56px;
+    display: grid;
+    margin-top: var(--ca-space-10);
+}
+
+.ca-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--ca-step-size) 1fr;
+    gap: var(--ca-space-5);
+    padding-bottom: var(--ca-space-8);
+}
+
+.ca-step:last-child {
+    padding-bottom: 0;
+}
+
+/* Garis dari titik ini ke titik berikutnya */
+.ca-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: var(--ca-step-size);
+    bottom: 0;
+    left: calc(var(--ca-step-size) / 2 - 1px);
+    width: 2px;
+    background-color: var(--ca-navy-200);
+}
+
+.ca-step__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ca-step-size);
+    height: var(--ca-step-size);
+    background-color: var(--ca-navy-900);
+    border-radius: 50%;
+    font-family: var(--ca-font-heading);
+    font-weight: 800;
+    font-size: var(--ca-text-2xl);
+    color: var(--ca-orange-500);
+}
+
+.ca-step .ca-card-title {
+    margin: 0 0 var(--ca-space-2);
+}
+
+.ca-step p {
+    margin: 0;
+}
+
+@media (min-width: 1024px) {
+    .ca-steps {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .ca-step {
+        display: block;
+        padding: 0 var(--ca-space-5) 0 0;
+    }
+
+    .ca-step:last-child {
+        padding-right: 0;
+    }
+
+    .ca-step:not(:last-child)::before {
+        top: calc(var(--ca-step-size) / 2 - 1px);
+        right: 0;
+        bottom: auto;
+        left: var(--ca-step-size);
+        width: auto;
+        height: 2px;
+    }
+
+    .ca-step__number {
+        margin-bottom: var(--ca-space-5);
+    }
+}

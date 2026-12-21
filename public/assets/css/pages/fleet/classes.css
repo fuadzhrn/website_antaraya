@@ -1,0 +1,88 @@
+/* ANTARAYA — Pilihan Armada: kartu kelas motor */
+
+/* HP & tablet: geser horizontal sampai tepi layar, kartu berikutnya mengintip */
+.ca-classes {
+    display: flex;
+    gap: var(--ca-space-4);
+    margin: var(--ca-space-10) calc(-1 * var(--ca-container-padding)) 0;
+    padding: var(--ca-space-1) var(--ca-container-padding) var(--ca-space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--ca-container-padding);
+}
+
+.ca-class-card {
+    display: flex;
+    flex: 0 0 min(85vw, 360px);
+    flex-direction: column;
+    scroll-snap-align: start;
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+    overflow: hidden;
+}
+
+.ca-class-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--ca-space-6);
+}
+
+.ca-class-card__badge {
+    margin-bottom: var(--ca-space-3);
+    padding: var(--ca-space-1) var(--ca-space-3);
+    background-color: var(--ca-orange-50);
+    border: 1px solid var(--ca-orange-100);
+    border-radius: var(--ca-radius-pill);
+    font-weight: 600;
+    font-size: var(--ca-text-xs);
+    color: var(--ca-orange-700);
+}
+
+.ca-class-card__body .ca-card-title {
+    margin: 0;
+}
+
+.ca-class-card__example {
+    margin: var(--ca-space-1) 0 0;
+    font-size: var(--ca-text-sm);
+}
+
+.ca-class-card__deposit {
+    width: 100%;
+    margin: var(--ca-space-4) 0;
+    padding-block: var(--ca-space-3);
+    border-block: 1px solid var(--ca-color-border);
+    font-size: var(--ca-text-sm);
+}
+
+.ca-class-card__deposit span {
+    display: block;
+}
+
+.ca-class-card__deposit strong {
+    font-size: var(--ca-text-lg);
+    color: var(--ca-navy-900);
+}
+
+.ca-class-card__text {
+    margin: 0 0 var(--ca-space-6);
+}
+
+.ca-class-card .ca-btn,
+.ca-class-card .ca-whatsapp-missing {
+    margin-top: auto;
+}
+
+@media (min-width: 1024px) {
+    .ca-classes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--ca-space-5);
+        margin-inline: 0;
+        padding: 0;
+        overflow: visible;
+    }
+}

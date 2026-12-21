@@ -1,0 +1,13 @@
+/* ANTARAYA — Pilihan Armada: keunggulan armada (2x2, HP 1 kolom) */
+
+.ca-fleet-reasons {
+    display: grid;
+    gap: var(--ca-space-5);
+    margin-top: var(--ca-space-10);
+}
+
+@media (min-width: 768px) {
+    .ca-fleet-reasons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
