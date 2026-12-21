@@ -51,11 +51,55 @@
     white-space: pre-line;
 }
 
+/* Keterangan wajib di atas gambar AI/ilustrasi (x-illustration, x-fitted-image) */
+.ca-illustration-tag {
+    position: absolute;
+    right: var(--ca-space-3);
+    bottom: var(--ca-space-3);
+    padding: 2px var(--ca-space-2);
+    background-color: var(--ca-navy-900);
+    border-radius: var(--ca-radius-pill);
+    font-weight: 500;
+    font-size: var(--ca-text-xs);
+    line-height: var(--ca-leading-normal);
+    color: var(--ca-white);
+}
+
+/* x-illustration: foto; batas lebar (setengah lebar file) dari Blade */
+.ca-illustration {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    border-radius: var(--ca-radius-card);
+    overflow: hidden;
+}
+
+.ca-illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* x-road: motif jalan navy + lengkungan oranye */
+.ca-road__arc {
+    fill: var(--ca-orange-500);
+}
+
+.ca-road__asphalt {
+    fill: var(--ca-navy-900);
+}
+
+.ca-road__line {
+    stroke: var(--ca-white);
+}
+
 /* x-fitted-image: gambar kartu; batas lebar (setengah lebar file) dari Blade */
 .ca-fitted-image {
+    position: relative;
     display: flex;
     justify-content: center;
     height: 272px;
+    margin: 0;
     padding: var(--ca-space-4);
     background-color: var(--ca-navy-50);
 }

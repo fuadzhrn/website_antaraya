@@ -25,11 +25,7 @@
 
         <div class="ca-hero__visual">
             {{-- Lengkungan oranye dari logo + jalan navy bergaris putih --}}
-            <svg class="ca-hero__road" viewBox="0 0 1440 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-                <path class="ca-hero__arc" d="M60 248 Q 560 60 1440 30 L1440 54 Q 600 88 150 248 Z" />
-                <path class="ca-hero__asphalt" d="M0 234 Q 720 198 1440 234 L1440 290 L0 290 Z" />
-                <path class="ca-hero__line" d="M0 264 Q 720 230 1440 264" fill="none" stroke-width="5" stroke-dasharray="34 26" />
-            </svg>
+            <x-road class="ca-hero__road" />
 
             <div class="ca-hero__fleet">
                 @foreach (['image_left' => 'left', 'image_center' => 'center', 'image_right' => 'right'] as $field => $position)

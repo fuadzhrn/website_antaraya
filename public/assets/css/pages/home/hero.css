@@ -72,18 +72,6 @@
     height: 100%;
 }
 
-.ca-hero__arc {
-    fill: var(--ca-orange-500);
-}
-
-.ca-hero__asphalt {
-    fill: var(--ca-navy-900);
-}
-
-.ca-hero__line {
-    stroke: var(--ca-white);
-}
-
 .ca-hero__fleet {
     position: absolute;
     inset-inline: 0;

@@ -151,7 +151,7 @@ abstract class PagePresenter
      * Gambar pilihan admin (Media Library) menang atas path statis bawaan.
      *
      * @param array{media_id: ?int, alt?: ?string, path?: ?string} $image
-     * @return array{src: string, alt: string, width: ?int, height: ?int}|null
+     * @return array{src: string, srcset: ?string, alt: string, width: ?int, height: ?int}|null
      */
     private function image(array $image): ?array
     {
@@ -161,6 +161,7 @@ abstract class PagePresenter
         if ($media?->url()) {
             return [
                 'src' => $media->url(),
+                'srcset' => null,
                 'alt' => $alt !== '' ? $alt : (string) $media->alt_text,
                 'width' => $media->width,
                 'height' => $media->height,
@@ -175,6 +176,27 @@ abstract class PagePresenter
 
         [$width, $height] = getimagesize(public_path($path)) ?: [null, null];
 
-        return ['src' => asset_v($path), 'alt' => $alt, 'width' => $width, 'height' => $height];
+        return ['src' => asset_v($path), 'srcset' => $this->srcset($path, $width), 'alt' => $alt, 'width' => $width, 'height' => $height];
+    }
+
+    /** Versi kecil gambar statis dikenali dari nama file: "hub-armada-600.webp" mendampingi "hub-armada.webp". */
+    private function srcset(string $path, ?int $width): ?string
+    {
+        ['dirname' => $directory, 'filename' => $name, 'extension' => $extension] = pathinfo($path);
+        $candidates = [];
+
+        foreach (glob(public_path("{$directory}/{$name}-*.{$extension}")) ?: [] as $file) {
+            if (preg_match('/-(\d+)$/', pathinfo($file, PATHINFO_FILENAME), $match) && basename($file) === "{$name}-{$match[1]}.{$extension}") {
+                $candidates[(int) $match[1]] = asset_v("{$directory}/".basename($file))." {$match[1]}w";
+            }
+        }
+
+        if ($candidates === [] || ! $width) {
+            return null;
+        }
+
+        ksort($candidates);
+
+        return implode(', ', [...$candidates, asset_v($path)." {$width}w"]);
     }
 }
