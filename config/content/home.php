@@ -12,7 +12,7 @@
 |
 */
 
-$image = fn (string $file, string $alt) => ['media_id' => null, 'alt' => $alt, 'path' => "assets/images/fleet/{$file}.webp"];
+$image = fn (string $file, string $alt, string $folder = 'fleet') => ['media_id' => null, 'alt' => $alt, 'path' => "assets/images/{$folder}/{$file}.webp"];
 $cta = fn (string $label, string $type, ?string $target = null, ?string $audience = null) => [
     'label' => $label, 'type' => $type, 'target' => $target, 'audience' => $audience, 'message' => null,
 ];
@@ -76,6 +76,7 @@ return [
             'eyebrow' => 'Mengapa motor listrik?',
             'title' => 'Motor bensin dan motor listrik, dibandingkan',
             'subtitle' => null,
+            'image' => $image('tukar-baterai', 'Ilustrasi driver menukar baterai motor listrik di stasiun penukaran', 'home'),
             'petrol_label' => 'Motor Bensin',
             'electric_label' => 'Motor Listrik',
             'rows' => [
@@ -92,6 +93,7 @@ return [
             'eyebrow' => 'Struktur kemitraan',
             'title' => 'Struktur Kemitraan & Kuota',
             'subtitle' => 'Kemitraan 1 pintu untuk armada motor listrik baru.',
+            'image' => $image('hub-armada', 'Ilustrasi hub armada dengan deretan motor listrik', 'home'),
             'fee_label' => 'Biaya kemitraan',
             'down_payment_label' => 'DP biaya kemitraan',
             'term_label' => 'Masa kemitraan',

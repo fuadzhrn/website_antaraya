@@ -45,6 +45,7 @@ class UpdateHomeSectionRequest extends PageSectionRequest
             ],
             'why-electric' => [
                 ...$this->headingRules(),
+                ...$this->imageRules('image'),
                 'petrol_label' => $label,
                 'electric_label' => $label,
                 ...$this->repeaterRules('rows', [
@@ -56,6 +57,7 @@ class UpdateHomeSectionRequest extends PageSectionRequest
             ],
             'partnership-summary' => [
                 ...$this->headingRules(),
+                ...$this->imageRules('image'),
                 'fee_label' => $label,
                 'down_payment_label' => $label,
                 'term_label' => $label,
