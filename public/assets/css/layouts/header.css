@@ -127,7 +127,9 @@
     height: 26px;
 }
 
-.ca-header__menu-icon--close {
+/* Dua kelas: .ca-icon (components/icon-box.css, dimuat setelah file ini)
+   menetapkan display: inline-block dan akan menang atas satu kelas saja. */
+.ca-header__menu-toggle .ca-header__menu-icon--close {
     display: none;
 }
 
