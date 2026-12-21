@@ -1,0 +1,915 @@
+{
+    "_keterangan": "Kasus uji bersama PartnershipCalculator (PHP) dan partnership-calculator.js. \"settings\" pada tiap kasus menimpa \"settings\" dasar. \"error\" = kode alasan exception.",
+    "settings": {
+        "masa_kemitraan": 5,
+        "biaya_kemitraan": 18000000,
+        "dp_kemitraan": 7500000,
+        "kuota_unit": 50,
+        "hari_operasional": 26,
+        "tenor_bulan": 18,
+        "persen_penyedia_motor": 35,
+        "persen_mitra": 50,
+        "setoran_swap_min": 50000,
+        "setoran_swap_max": 55000,
+        "setoran_swap_acuan": 50000,
+        "setoran_baas_min": 60000,
+        "setoran_baas_max": 65000,
+        "setoran_baas_acuan": 60000,
+        "setoran_maxi_min": 65000,
+        "setoran_maxi_max": 75000,
+        "setoran_maxi_acuan": 70000,
+        "driver_aktif_default": 3,
+        "biaya_bi_checking": null
+    },
+    "cases": [
+        {
+            "name": "setoran 50.000, 1 driver: BEP di luar tenor",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 422500,
+                "estimasi_bep_bulan": 43,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 7605000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "setoran 50.000, 3 driver: BEP dalam tenor",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 1267500,
+                "estimasi_bep_bulan": 15,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 22815000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "setoran 55.000, 1 driver",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 55000,
+                "jumlah_driver_aktif": 1
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 55000,
+                "jumlah_driver_aktif": 1,
+                "laba_kotor": 1430000,
+                "porsi_penyedia": 500500,
+                "laba_bersih": 929500,
+                "bagian_mitra": 464750,
+                "bagian_antaraya": 464750,
+                "laba_kotor_harian": 55000,
+                "porsi_penyedia_harian": 19250,
+                "laba_bersih_harian": 35750,
+                "bagian_mitra_harian": 17875,
+                "bagian_antaraya_harian": 17875,
+                "pendapatan_mitra_bulanan": 464750,
+                "estimasi_bep_bulan": 39,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 8365500,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "kuota penuh, acuan SWAP",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 50
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 50,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 21125000,
+                "estimasi_bep_bulan": 1,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 380250000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "kuota penuh, acuan BaaS",
+            "settings": {},
+            "input": {
+                "kelas": "baas",
+                "setoran_harian": 60000,
+                "jumlah_driver_aktif": 50
+            },
+            "expected": {
+                "kelas": "baas",
+                "setoran_harian": 60000,
+                "jumlah_driver_aktif": 50,
+                "laba_kotor": 1560000,
+                "porsi_penyedia": 546000,
+                "laba_bersih": 1014000,
+                "bagian_mitra": 507000,
+                "bagian_antaraya": 507000,
+                "laba_kotor_harian": 60000,
+                "porsi_penyedia_harian": 21000,
+                "laba_bersih_harian": 39000,
+                "bagian_mitra_harian": 19500,
+                "bagian_antaraya_harian": 19500,
+                "pendapatan_mitra_bulanan": 25350000,
+                "estimasi_bep_bulan": 1,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 2,
+                "total_selama_tenor": 456300000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "kuota penuh, acuan MAXI",
+            "settings": {},
+            "input": {
+                "kelas": "maxi",
+                "setoran_harian": 70000,
+                "jumlah_driver_aktif": 50
+            },
+            "expected": {
+                "kelas": "maxi",
+                "setoran_harian": 70000,
+                "jumlah_driver_aktif": 50,
+                "laba_kotor": 1820000,
+                "porsi_penyedia": 637000,
+                "laba_bersih": 1183000,
+                "bagian_mitra": 591500,
+                "bagian_antaraya": 591500,
+                "laba_kotor_harian": 70000,
+                "porsi_penyedia_harian": 24500,
+                "laba_bersih_harian": 45500,
+                "bagian_mitra_harian": 22750,
+                "bagian_antaraya_harian": 22750,
+                "pendapatan_mitra_bulanan": 29575000,
+                "estimasi_bep_bulan": 1,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 2,
+                "total_selama_tenor": 532350000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "batas atas BaaS, 10 driver",
+            "settings": {},
+            "input": {
+                "kelas": "baas",
+                "setoran_harian": 65000,
+                "jumlah_driver_aktif": 10
+            },
+            "expected": {
+                "kelas": "baas",
+                "setoran_harian": 65000,
+                "jumlah_driver_aktif": 10,
+                "laba_kotor": 1690000,
+                "porsi_penyedia": 591500,
+                "laba_bersih": 1098500,
+                "bagian_mitra": 549250,
+                "bagian_antaraya": 549250,
+                "laba_kotor_harian": 65000,
+                "porsi_penyedia_harian": 22750,
+                "laba_bersih_harian": 42250,
+                "bagian_mitra_harian": 21125,
+                "bagian_antaraya_harian": 21125,
+                "pendapatan_mitra_bulanan": 5492500,
+                "estimasi_bep_bulan": 4,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 2,
+                "total_selama_tenor": 98865000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "batas bawah MAXI, 2 driver",
+            "settings": {},
+            "input": {
+                "kelas": "maxi",
+                "setoran_harian": 65000,
+                "jumlah_driver_aktif": 2
+            },
+            "expected": {
+                "kelas": "maxi",
+                "setoran_harian": 65000,
+                "jumlah_driver_aktif": 2,
+                "laba_kotor": 1690000,
+                "porsi_penyedia": 591500,
+                "laba_bersih": 1098500,
+                "bagian_mitra": 549250,
+                "bagian_antaraya": 549250,
+                "laba_kotor_harian": 65000,
+                "porsi_penyedia_harian": 22750,
+                "laba_bersih_harian": 42250,
+                "bagian_mitra_harian": 21125,
+                "bagian_antaraya_harian": 21125,
+                "pendapatan_mitra_bulanan": 1098500,
+                "estimasi_bep_bulan": 17,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 2,
+                "total_selama_tenor": 19773000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "batas atas MAXI, 17 driver",
+            "settings": {},
+            "input": {
+                "kelas": "maxi",
+                "setoran_harian": 75000,
+                "jumlah_driver_aktif": 17
+            },
+            "expected": {
+                "kelas": "maxi",
+                "setoran_harian": 75000,
+                "jumlah_driver_aktif": 17,
+                "laba_kotor": 1950000,
+                "porsi_penyedia": 682500,
+                "laba_bersih": 1267500,
+                "bagian_mitra": 633750,
+                "bagian_antaraya": 633750,
+                "laba_kotor_harian": 75000,
+                "porsi_penyedia_harian": 26250,
+                "laba_bersih_harian": 48750,
+                "bagian_mitra_harian": 24375,
+                "bagian_antaraya_harian": 24375,
+                "pendapatan_mitra_bulanan": 10773750,
+                "estimasi_bep_bulan": 2,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 2,
+                "total_selama_tenor": 193927500,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "pembulatan: persen_mitra 33.33",
+            "settings": {
+                "persen_mitra": 33.33
+            },
+            "input": {
+                "kelas": "baas",
+                "setoran_harian": 60000,
+                "jumlah_driver_aktif": 1
+            },
+            "expected": {
+                "kelas": "baas",
+                "setoran_harian": 60000,
+                "jumlah_driver_aktif": 1,
+                "laba_kotor": 1560000,
+                "porsi_penyedia": 546000,
+                "laba_bersih": 1014000,
+                "bagian_mitra": 337966,
+                "bagian_antaraya": 676034,
+                "laba_kotor_harian": 60000,
+                "porsi_penyedia_harian": 21000,
+                "laba_bersih_harian": 39000,
+                "bagian_mitra_harian": 12999,
+                "bagian_antaraya_harian": 26001,
+                "pendapatan_mitra_bulanan": 337966,
+                "estimasi_bep_bulan": 54,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 6083392,
+                "persen_antaraya": 66.67,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 21.66,
+                "persen_efektif_antaraya": 43.34
+            }
+        },
+        {
+            "name": "pembulatan: kedua persen desimal, 7 driver, 27 hari",
+            "settings": {
+                "persen_penyedia_motor": 35.25,
+                "persen_mitra": 33.33,
+                "hari_operasional": 27
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50001,
+                "jumlah_driver_aktif": 7
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50001,
+                "jumlah_driver_aktif": 7,
+                "laba_kotor": 1350027,
+                "porsi_penyedia": 475885,
+                "laba_bersih": 874142,
+                "bagian_mitra": 291352,
+                "bagian_antaraya": 582791,
+                "laba_kotor_harian": 50001,
+                "porsi_penyedia_harian": 17625,
+                "laba_bersih_harian": 32376,
+                "bagian_mitra_harian": 10791,
+                "bagian_antaraya_harian": 21585,
+                "pendapatan_mitra_bulanan": 2039462,
+                "estimasi_bep_bulan": 9,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 4,
+                "total_selama_tenor": 36710313,
+                "persen_antaraya": 66.67,
+                "persen_efektif_penyedia": 35.25,
+                "persen_efektif_mitra": 21.58,
+                "persen_efektif_antaraya": 43.17
+            }
+        },
+        {
+            "name": "pembulatan: tepat setengah dibulatkan ke atas",
+            "settings": {
+                "persen_penyedia_motor": 0,
+                "persen_mitra": 50,
+                "hari_operasional": 1
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50001,
+                "jumlah_driver_aktif": 1
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50001,
+                "jumlah_driver_aktif": 1,
+                "laba_kotor": 50001,
+                "porsi_penyedia": 0,
+                "laba_bersih": 50001,
+                "bagian_mitra": 25001,
+                "bagian_antaraya": 25001,
+                "laba_kotor_harian": 50001,
+                "porsi_penyedia_harian": 0,
+                "laba_bersih_harian": 50001,
+                "bagian_mitra_harian": 25001,
+                "bagian_antaraya_harian": 25001,
+                "pendapatan_mitra_bulanan": 25001,
+                "estimasi_bep_bulan": 720,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 40,
+                "total_selama_tenor": 450009,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 0,
+                "persen_efektif_mitra": 50,
+                "persen_efektif_antaraya": 50
+            }
+        },
+        {
+            "name": "persen yang tidak tepat di float (1.15)",
+            "settings": {
+                "persen_mitra": 1.15
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 4
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 4,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 9718,
+                "bagian_antaraya": 835283,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 374,
+                "bagian_antaraya_harian": 32126,
+                "pendapatan_mitra_bulanan": 38870,
+                "estimasi_bep_bulan": 464,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 103,
+                "total_selama_tenor": 699660,
+                "persen_antaraya": 98.85,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 0.75,
+                "persen_efektif_antaraya": 64.25
+            }
+        },
+        {
+            "name": "persen berupa teks seperti dari database",
+            "settings": {
+                "persen_penyedia_motor": "35",
+                "persen_mitra": "33.33",
+                "biaya_kemitraan": "18000000"
+            },
+            "input": {
+                "kelas": "baas",
+                "setoran_harian": 60000,
+                "jumlah_driver_aktif": 3
+            },
+            "expected": {
+                "kelas": "baas",
+                "setoran_harian": 60000,
+                "jumlah_driver_aktif": 3,
+                "laba_kotor": 1560000,
+                "porsi_penyedia": 546000,
+                "laba_bersih": 1014000,
+                "bagian_mitra": 337966,
+                "bagian_antaraya": 676034,
+                "laba_kotor_harian": 60000,
+                "porsi_penyedia_harian": 21000,
+                "laba_bersih_harian": 39000,
+                "bagian_mitra_harian": 12999,
+                "bagian_antaraya_harian": 26001,
+                "pendapatan_mitra_bulanan": 1013899,
+                "estimasi_bep_bulan": 18,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 18250175,
+                "persen_antaraya": 66.67,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 21.66,
+                "persen_efektif_antaraya": 43.34
+            }
+        },
+        {
+            "name": "BEP habis dibagi: tidak ditambah satu bulan",
+            "settings": {
+                "biaya_kemitraan": 12675000
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 422500,
+                "estimasi_bep_bulan": 30,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 2,
+                "total_selama_tenor": 7605000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "BEP tepat sama dengan tenor",
+            "settings": {
+                "biaya_kemitraan": 22815000
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 1267500,
+                "estimasi_bep_bulan": 18,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 3,
+                "total_selama_tenor": 22815000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "BEP satu Rupiah di atas tenor",
+            "settings": {
+                "biaya_kemitraan": 22815001
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 1267500,
+                "estimasi_bep_bulan": 19,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": 4,
+                "total_selama_tenor": 22815000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "bagian mitra nol: BEP tidak pernah tercapai",
+            "settings": {
+                "persen_mitra": 0
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 3,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 0,
+                "bagian_antaraya": 845000,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 0,
+                "bagian_antaraya_harian": 32500,
+                "pendapatan_mitra_bulanan": 0,
+                "estimasi_bep_bulan": null,
+                "bep_dalam_tenor": false,
+                "minimal_driver_bep_dalam_tenor": null,
+                "total_selama_tenor": 0,
+                "persen_antaraya": 100,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 0,
+                "persen_efektif_antaraya": 65
+            }
+        },
+        {
+            "name": "biaya kemitraan nol",
+            "settings": {
+                "biaya_kemitraan": 0
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "expected": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1,
+                "laba_kotor": 1300000,
+                "porsi_penyedia": 455000,
+                "laba_bersih": 845000,
+                "bagian_mitra": 422500,
+                "bagian_antaraya": 422500,
+                "laba_kotor_harian": 50000,
+                "porsi_penyedia_harian": 17500,
+                "laba_bersih_harian": 32500,
+                "bagian_mitra_harian": 16250,
+                "bagian_antaraya_harian": 16250,
+                "pendapatan_mitra_bulanan": 422500,
+                "estimasi_bep_bulan": 0,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 1,
+                "total_selama_tenor": 7605000,
+                "persen_antaraya": 50,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 32.5,
+                "persen_efektif_antaraya": 32.5
+            }
+        },
+        {
+            "name": "seluruh laba untuk mitra",
+            "settings": {
+                "persen_mitra": 100
+            },
+            "input": {
+                "kelas": "maxi",
+                "setoran_harian": 70000,
+                "jumlah_driver_aktif": 5
+            },
+            "expected": {
+                "kelas": "maxi",
+                "setoran_harian": 70000,
+                "jumlah_driver_aktif": 5,
+                "laba_kotor": 1820000,
+                "porsi_penyedia": 637000,
+                "laba_bersih": 1183000,
+                "bagian_mitra": 1183000,
+                "bagian_antaraya": 0,
+                "laba_kotor_harian": 70000,
+                "porsi_penyedia_harian": 24500,
+                "laba_bersih_harian": 45500,
+                "bagian_mitra_harian": 45500,
+                "bagian_antaraya_harian": 0,
+                "pendapatan_mitra_bulanan": 5915000,
+                "estimasi_bep_bulan": 4,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 1,
+                "total_selama_tenor": 106470000,
+                "persen_antaraya": 0,
+                "persen_efektif_penyedia": 35,
+                "persen_efektif_mitra": 65,
+                "persen_efektif_antaraya": 0
+            }
+        },
+        {
+            "name": "nilai terbesar yang diizinkan",
+            "settings": {
+                "setoran_maxi_max": 1000000,
+                "kuota_unit": 500,
+                "hari_operasional": 31,
+                "tenor_bulan": 60,
+                "persen_penyedia_motor": 0.01,
+                "persen_mitra": 99.99,
+                "biaya_kemitraan": 1000000000
+            },
+            "input": {
+                "kelas": "maxi",
+                "setoran_harian": 1000000,
+                "jumlah_driver_aktif": 500
+            },
+            "expected": {
+                "kelas": "maxi",
+                "setoran_harian": 1000000,
+                "jumlah_driver_aktif": 500,
+                "laba_kotor": 31000000,
+                "porsi_penyedia": 3100,
+                "laba_bersih": 30996900,
+                "bagian_mitra": 30993800,
+                "bagian_antaraya": 3100,
+                "laba_kotor_harian": 1000000,
+                "porsi_penyedia_harian": 100,
+                "laba_bersih_harian": 999900,
+                "bagian_mitra_harian": 999800,
+                "bagian_antaraya_harian": 100,
+                "pendapatan_mitra_bulanan": 15496900155,
+                "estimasi_bep_bulan": 1,
+                "bep_dalam_tenor": true,
+                "minimal_driver_bep_dalam_tenor": 1,
+                "total_selama_tenor": 929814009300,
+                "persen_antaraya": 0.01,
+                "persen_efektif_penyedia": 0.01,
+                "persen_efektif_mitra": 99.98,
+                "persen_efektif_antaraya": 0.01
+            }
+        },
+        {
+            "name": "driver 0",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 0
+            },
+            "error": "driver_tidak_valid"
+        },
+        {
+            "name": "driver negatif",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": -1
+            },
+            "error": "driver_tidak_valid"
+        },
+        {
+            "name": "driver di atas kuota",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 51
+            },
+            "error": "driver_tidak_valid"
+        },
+        {
+            "name": "driver pecahan",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1.5
+            },
+            "error": "driver_tidak_valid"
+        },
+        {
+            "name": "setoran di bawah rentang kelas",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 49999,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "setoran_tidak_valid"
+        },
+        {
+            "name": "setoran di atas rentang kelas",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 55001,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "setoran_tidak_valid"
+        },
+        {
+            "name": "setoran kelas lain",
+            "settings": {},
+            "input": {
+                "kelas": "maxi",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "setoran_tidak_valid"
+        },
+        {
+            "name": "setoran pecahan",
+            "settings": {},
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000.5,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "setoran_tidak_valid"
+        },
+        {
+            "name": "kelas tidak dikenal",
+            "settings": {},
+            "input": {
+                "kelas": "premium",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "kelas_tidak_dikenal"
+        },
+        {
+            "name": "kelas huruf besar",
+            "settings": {},
+            "input": {
+                "kelas": "SWAP",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "kelas_tidak_dikenal"
+        },
+        {
+            "name": "pengaturan: persen di atas 100",
+            "settings": {
+                "persen_mitra": 100.01
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "pengaturan_tidak_valid"
+        },
+        {
+            "name": "pengaturan: persen tiga desimal",
+            "settings": {
+                "persen_mitra": 33.333
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "pengaturan_tidak_valid"
+        },
+        {
+            "name": "pengaturan: hari operasional 0",
+            "settings": {
+                "hari_operasional": 0
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "pengaturan_tidak_valid"
+        },
+        {
+            "name": "pengaturan: acuan di luar rentang",
+            "settings": {
+                "setoran_swap_acuan": 56000
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "pengaturan_tidak_valid"
+        },
+        {
+            "name": "pengaturan: nilai kosong",
+            "settings": {
+                "tenor_bulan": null
+            },
+            "input": {
+                "kelas": "swap",
+                "setoran_harian": 50000,
+                "jumlah_driver_aktif": 1
+            },
+            "error": "pengaturan_tidak_valid"
+        }
+    ]
+}

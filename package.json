@@ -4,7 +4,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "assets:copy": "node scripts/copy-assets.mjs"
+        "assets:copy": "node scripts/copy-assets.mjs",
+        "test:js": "node --test tests/js/*.test.mjs"
     },
     "devDependencies": {
         "@fontsource/montserrat": "5.3.0",
