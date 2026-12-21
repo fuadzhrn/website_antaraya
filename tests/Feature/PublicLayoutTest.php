@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Services\SettingsService;
 use App\Support\PublicNavigation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class PublicLayoutTest extends TestCase
@@ -21,14 +20,60 @@ class PublicLayoutTest extends TestCase
 
     public function test_navigation_only_lists_pages_that_exist(): void
     {
-        $this->assertSame(['Beranda', 'Skema & Simulasi', 'Pilihan Armada', 'Cara Kerja'], array_column(PublicNavigation::items('main'), 'label'));
-        $this->assertSame([], PublicNavigation::items('legal'));
+        config()->set('cms.navigation.main.belum-ada', 'Halaman Baru');
 
-        Route::get('/kebijakan-privasi', fn () => '')->name('privacy');
-        Route::getRoutes()->refreshNameLookups();
+        $this->assertSame(
+            ['Beranda', 'Tentang Kami', 'Skema & Simulasi', 'Pilihan Armada', 'Cara Kerja', 'FAQ & Legalitas'],
+            array_column(PublicNavigation::items('main'), 'label'),
+        );
+        $this->assertSame(['Syarat & Disclaimer', 'Kebijakan Privasi'], array_column(PublicNavigation::items('legal'), 'label'));
+    }
 
-        $this->assertSame(['Kebijakan Privasi'], array_column(PublicNavigation::items('legal'), 'label'));
-        $this->get('/')->assertSee('Skema &amp; Simulasi', false)->assertSee('Kebijakan Privasi');
+    public function test_legal_pages_are_linked_from_the_footer_only(): void
+    {
+        [$beforeFooter, $footer] = explode('<footer', $this->get('/')->assertOk()->getContent());
+
+        foreach (['/syarat-disclaimer', '/kebijakan-privasi'] as $path) {
+            $this->assertStringContainsString($path.'"', $footer);
+            $this->assertStringNotContainsString($path.'"', $beforeFooter);
+        }
+    }
+
+    public function test_empty_footer_rows_are_hidden_and_appear_once_filled(): void
+    {
+        $footer = fn () => explode('<footer', $this->get('/')->assertOk()->getContent())[1];
+
+        $html = $footer();
+        $this->assertStringContainsString('PT Jalur Arah Nusantara', $html);
+        $this->assertStringContainsString('infomitra@antaraya.com', $html);
+        foreach (['Pool / Hub Baterai', 'ca-footer__socials', 'menyusul'] as $hidden) {
+            $this->assertStringNotContainsStringIgnoringCase($hidden, $html);
+        }
+
+        $admin = User::factory()->create();
+        app(SettingsService::class)->setMany(['contact.pool_address' => 'Jl. Contoh No. 1', 'social.instagram' => 'https://instagram.com/contoh'], $admin);
+
+        $html = $footer();
+        $this->assertStringContainsString('Pool / Hub Baterai: Jl. Contoh No. 1', $html);
+        $this->assertStringContainsString('href="https://instagram.com/contoh"', $html);
+        $this->assertStringContainsString('aria-label="Instagram"', $html);
+        $this->assertStringNotContainsString('aria-label="Facebook"', $html);
+
+        app(SettingsService::class)->setMany(array_fill_keys(['contact.whatsapp', 'contact.email', 'contact.address', 'contact.pool_address', 'contact.website', 'footer.disclaimer'], null), $admin);
+
+        $html = $footer();
+        $this->assertStringNotContainsString('ca-footer__contact', $html);
+        $this->assertStringNotContainsString('ca-footer__notice', $html);
+    }
+
+    public function test_sitemap_lists_all_eight_pages(): void
+    {
+        preg_match_all('#<loc>(.*?)</loc>#', $this->get('/sitemap.xml')->assertOk()->getContent(), $matches);
+
+        $this->assertSame(
+            ['', '/tentang-kami', '/skema-simulasi', '/pilihan-armada', '/cara-kerja', '/faq-legalitas', '/syarat-disclaimer', '/kebijakan-privasi'],
+            array_map(fn (string $url) => rtrim((string) parse_url($url, PHP_URL_PATH), '/'), $matches[1]),
+        );
     }
 
     public function test_header_floating_and_footer_link_to_whatsapp(): void

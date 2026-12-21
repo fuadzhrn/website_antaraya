@@ -61,7 +61,8 @@ class HomePageTest extends TestCase
     public function test_hero_button_to_an_unbuilt_page_falls_back_to_the_summary(): void
     {
         \App\Models\Page::query()->delete();
-        config()->set('content.home.sections.hero.primary_cta', ['label' => 'Baca Kebijakan', 'type' => 'route', 'target' => 'privacy']);
+        config()->set('cms-links.routes', [...config('cms-links.routes'), 'belum-ada']);
+        config()->set('content.home.sections.hero.primary_cta', ['label' => 'Halaman baru', 'type' => 'route', 'target' => 'belum-ada']);
 
         $this->assertSame('#partnership-summary', app(HomePresenter::class)->sections()['hero']['primary_cta']['url']);
     }
