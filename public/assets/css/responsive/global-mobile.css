@@ -268,12 +268,13 @@ img {
 }
 
 /* -------------------------------------------------------------------------
-   SAFE-AREA — sticky/fixed header keeps clear of a notch in landscape;
-   harmless (0px) on devices without one.
+   SAFE-AREA — sticky/fixed header keeps clear of a notch in landscape.
+   max(): tanpa notch (0px) header tetap memakai jarak tepi .ca-container,
+   sejajar dengan isi halaman.
    ------------------------------------------------------------------------- */
 @media (max-width: 1023px) {
     .ca-header__inner {
-        padding-left: env(safe-area-inset-left, 0px);
-        padding-right: env(safe-area-inset-right, 0px);
+        padding-left: max(var(--ca-container-padding), env(safe-area-inset-left, 0px));
+        padding-right: max(var(--ca-container-padding), env(safe-area-inset-right, 0px));
     }
 }
