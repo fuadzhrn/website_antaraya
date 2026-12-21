@@ -59,3 +59,10 @@
         gap: var(--ca-space-4);
     }
 }
+
+/* Enam menu + CTA harus muat dalam container pada layar 1024px */
+@media (min-width: 1024px) and (max-width: 1180px) {
+    .ca-navigation__link {
+        font-size: var(--ca-text-sm);
+    }
+}

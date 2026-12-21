@@ -69,14 +69,14 @@
             </ul>
         </div>
 
-        @if ($whatsappUrl || $email || $address)
+        @if ($whatsappUrl || $email || $address || $poolAddress || $website)
         <div class="ca-footer__column ca-footer__contact">
             <h3 class="ca-footer__heading">Kontak</h3>
             <ul class="ca-footer__links ca-list-reset">
                 @if ($whatsappUrl)
                     <li class="ca-footer__contact-item">
                         <x-brand-icon name="whatsapp" class="ca-footer__contact-icon" />
-                        <span>WhatsApp: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-wa-source="global.footer" class="ca-footer__link">{{ $whatsapp }}</a></span>
+                        <span>WhatsApp / Telepon: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-wa-source="global.footer" class="ca-footer__link">{{ $whatsapp }}</a></span>
                     </li>
                 @endif
                 @if ($email)
@@ -88,7 +88,7 @@
                 @if ($address)
                     <li class="ca-footer__contact-item">
                         <x-icon name="map-pin" class="ca-footer__contact-icon" />
-                        <span>{{ $address }}</span>
+                        <span>Kantor: {{ $address }}</span>
                     </li>
                 @endif
                 @if ($poolAddress)
