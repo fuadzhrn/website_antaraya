@@ -246,7 +246,7 @@ return [
                 'email' => [
                     'label' => 'Email',
                     'type' => 'email',
-                    'default' => null,
+                    'default' => 'infomitra@antaraya.com',
                     'rules' => ['nullable', 'email', 'max:255'],
                 ],
                 'address' => [
