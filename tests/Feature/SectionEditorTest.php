@@ -60,13 +60,13 @@ class SectionEditorTest extends TestCase
 
     public function test_only_built_pages_have_an_editor_and_unbuilt_pages_stay_out_of_public_lists(): void
     {
-        $this->get(route('admin.pages.index'))->assertOk()->assertSee('Pilihan Armada')->assertSee('Editor belum tersedia');
+        $this->get(route('admin.pages.index'))->assertOk()->assertSee('Kebijakan Privasi')->assertSee('Editor belum tersedia');
         $this->get(route('admin.pages.show', 'home'))->assertOk()->assertSee('Banner Utama');
-        $this->get('/admin/pages/fleet')->assertNotFound();
+        $this->get('/admin/pages/privacy')->assertNotFound();
         $this->get('/admin/pages/home/sections/tidak-ada')->assertNotFound();
-        $this->get(route('admin.seo.index'))->assertOk()->assertDontSee('Pilihan Armada');
-        $this->get('/admin/seo/fleet')->assertNotFound();
-        $this->assertSame(2, substr_count((string) $this->get('/sitemap.xml')->assertOk()->getContent(), '<loc>'));
+        $this->get(route('admin.seo.index'))->assertOk()->assertDontSee('Kebijakan Privasi');
+        $this->get('/admin/seo/privacy')->assertNotFound();
+        $this->assertSame(4, substr_count((string) $this->get('/sitemap.xml')->assertOk()->getContent(), '<loc>'));
     }
 
     /** @return iterable<string, array{string}> */
