@@ -410,6 +410,13 @@ return [
                     // config membuat `php artisan config:cache` gagal.
                     'rules' => ['nullable', 'in:"index,follow","noindex,nofollow"'],
                 ],
+                'og_image' => [
+                    'label' => 'Gambar saat link dibagikan (Open Graph)',
+                    'type' => 'media',
+                    'default' => null,
+                    'helper' => 'Tampil saat link website dibagikan di WhatsApp atau media sosial. Ukuran ideal 1200 × 630. Kosongkan untuk memakai gambar bawaan ANTARAYA.',
+                    'rules' => ['nullable', 'integer', 'exists:media,id'],
+                ],
             ],
         ],
     ],

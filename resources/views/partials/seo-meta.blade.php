@@ -19,6 +19,9 @@
     // Favicon PNG bisa diganti admin lewat Pengaturan Website (Media
     // Library); bila kosong memakai file statis brand.
     $faviconPngSrc = $siteFaviconUrl ?? asset_v('assets/images/brand/favicon.png');
+
+    // Gambar saat link dibagikan: pilihan admin (seo.og_image) atau bawaan.
+    $ogImage = $siteOgImage ?? ['url' => asset_v('assets/images/og/og-default.jpg'), 'width' => 1200, 'height' => 630];
 @endphp
 
 <meta charset="utf-8">
@@ -30,6 +33,13 @@
 <meta name="robots" content="{{ $pageRobots }}">
 {{-- navy-900 — satu-satunya hex di view (meta tidak bisa membaca token CSS) --}}
 <meta name="theme-color" content="#171F4D">
+
+<meta property="og:image" content="{{ $ogImage['url'] }}">
+@if ($ogImage['width'] && $ogImage['height'])
+    <meta property="og:image:width" content="{{ $ogImage['width'] }}">
+    <meta property="og:image:height" content="{{ $ogImage['height'] }}">
+@endif
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="{{ $pageCanonical ?? url()->current() }}">
 

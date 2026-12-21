@@ -21,7 +21,13 @@ class SiteSettingsComposer
 
     public function compose(View $view): void
     {
+        $ogImage = $this->settingsService->getMedia('seo.og_image');
+
         $view->with([
+            // null = seo-meta memakai gambar bawaan.
+            'siteOgImage' => $ogImage?->url()
+                ? ['url' => url($ogImage->url()), 'width' => $ogImage->width, 'height' => $ogImage->height]
+                : null,
             'siteSettings' => $this->settingsService->all(),
             'siteLogoHorizontalUrl' => $this->settingsService->mediaUrl('brand.logo_horizontal'),
             'siteLogoHorizontalAlt' => $this->settingsService->mediaAlt('brand.logo_horizontal', 'Logo ANTARAYA'),

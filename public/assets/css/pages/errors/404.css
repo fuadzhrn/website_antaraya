@@ -1,0 +1,34 @@
+/* ANTARAYA — Halaman 404 */
+
+.ca-not-found {
+    display: grid;
+    justify-items: center;
+    gap: var(--ca-space-8);
+}
+
+.ca-not-found .ca-illustration {
+    width: min(100%, 320px);
+}
+
+.ca-not-found h1 {
+    margin: var(--ca-space-2) 0 var(--ca-space-4);
+}
+
+.ca-not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ca-space-3);
+    margin-top: var(--ca-space-6);
+}
+
+@media (min-width: 900px) {
+    .ca-not-found {
+        grid-template-columns: 400px minmax(0, 1fr);
+        align-items: center;
+        gap: var(--ca-space-16);
+    }
+
+    .ca-not-found .ca-illustration {
+        width: 100%;
+    }
+}

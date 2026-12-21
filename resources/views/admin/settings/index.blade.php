@@ -57,7 +57,7 @@
                                 :selected-media="$mediaFieldValues[$flatKey] ?? null"
                                 :media-items="$recentMedia"
                                 :required="$isRequired"
-                                helper="Kosongkan untuk memakai tampilan bawaan (nama brand berupa teks)."
+                                :helper="$fieldData['helper'] ?? 'Kosongkan untuk memakai tampilan bawaan (nama brand berupa teks).'"
                             />
                         @elseif ($fieldData['type'] === 'textarea')
                             <x-admin::form.field :name="$errorKey" :label="$fieldData['label']" :required="$isRequired" :helper="$fieldData['helper'] ?? null">
