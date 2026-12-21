@@ -1,7 +1,8 @@
 /* ==========================================================================
    ANTARAYA Admin — Secure Mobility Gateway (admin-auth.css)
-   Halaman login admin. Konsep: gerbang aman menuju sistem pengelolaan
-   konten ANTARAYA — bukan form generik di tengah layar.
+   Halaman login admin. Kiri: panel navy-900 dengan garis jalan oranye
+   (motif lengkungan jalan dari logo) + logo-on-dark. Kanan: panel login
+   putih di atas latar navy-50. Tombol masuk = varian primary.
    Prefix wajib: ca-admin-
    ========================================================================== */
 
@@ -16,8 +17,14 @@ html, body {
 
 .ca-admin-body {
     font-family: var(--ca-font-body);
-    background-color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
+    background-color: var(--ca-navy-900);
     overflow-x: hidden;
+}
+
+.ca-admin-body :focus-visible {
+    outline: var(--ca-focus-ring);
+    outline-offset: var(--ca-focus-offset);
 }
 
 .ca-admin-auth {
@@ -31,14 +38,14 @@ html, body {
 }
 
 /* -------------------------------------------------------------------------
-   EDITORIAL — kiri, Midnight Navy, grid halus + route line abstrak
+   EDITORIAL — kiri, navy-900, grid halus + garis jalan oranye
    ------------------------------------------------------------------------- */
 .ca-admin-auth__editorial {
     position: relative;
     display: flex;
     align-items: center;
     overflow: hidden;
-    background-color: var(--ca-color-navy);
+    background-color: var(--ca-navy-900);
     padding: var(--ca-space-16) var(--ca-space-16);
 }
 
@@ -46,9 +53,10 @@ html, body {
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        linear-gradient(var(--ca-navy-800) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ca-navy-800) 1px, transparent 1px);
     background-size: 56px 56px;
+    /* Mask hanya memakai kanal alpha (bukan warna tampil) */
     -webkit-mask-image: radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.9), transparent 75%);
     mask-image: radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.9), transparent 75%);
     pointer-events: none;
@@ -57,8 +65,8 @@ html, body {
 .ca-admin-auth__route {
     position: absolute;
     inset: 0;
-    color: var(--ca-color-green);
-    opacity: 0.35;
+    color: var(--ca-orange-500);
+    opacity: 0.6;
     pointer-events: none;
 }
 
@@ -72,11 +80,11 @@ html, body {
 
 .ca-admin-auth__route-node {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background-color: var(--ca-color-gold);
-    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+    background-color: var(--ca-orange-500);
+    box-shadow: 0 0 0 4px var(--ca-navy-800);
 }
 
 .ca-admin-auth__route-node--1 { top: 22%; right: 18%; }
@@ -98,15 +106,15 @@ html, body {
 }
 
 .ca-admin-auth__brand-logo {
-    height: 40px;
+    height: 48px;
     width: auto;
 }
 
 .ca-admin-auth__brand-fallback {
     font-family: var(--ca-font-heading);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--ca-text-xl);
-    color: var(--ca-color-white);
+    color: var(--ca-white);
 }
 
 .ca-admin-auth__label {
@@ -118,18 +126,18 @@ html, body {
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ca-color-gold);
+    color: var(--ca-orange-500);
     padding: 6px 14px;
-    border: 1px solid rgba(212, 175, 55, 0.35);
+    border: 1px solid var(--ca-navy-800);
     border-radius: var(--ca-radius-pill);
 }
 
 .ca-admin-auth__headline {
     font-family: var(--ca-font-heading);
-    font-weight: 600;
-    font-size: clamp(32px, 2.4vw + 16px, 48px);
+    font-weight: 800;
+    font-size: clamp(30px, 2.2vw + 14px, 44px);
     line-height: var(--ca-leading-tight);
-    color: var(--ca-color-white);
+    color: var(--ca-white);
     margin: 0;
 }
 
@@ -137,7 +145,7 @@ html, body {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-base);
     line-height: var(--ca-leading-relaxed);
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--ca-color-text-on-dark);
     max-width: 42ch;
     margin: 0;
 }
@@ -157,19 +165,13 @@ html, body {
 }
 
 .ca-admin-auth__checkpoint-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--ca-radius-md);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: var(--ca-color-green);
-}
-
-.ca-admin-auth__checkpoint-icon svg {
-    width: 16px;
-    height: 16px;
+    box-sizing: content-box;
+    width: 20px;
+    height: 20px;
+    padding: 8px;
+    border-radius: var(--ca-radius-chip);
+    background-color: var(--ca-navy-800);
+    color: var(--ca-orange-500);
 }
 
 .ca-admin-auth__checkpoint-label {
@@ -177,20 +179,14 @@ html, body {
     font-size: var(--ca-text-xs);
     font-weight: 500;
     letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--ca-color-text-on-dark);
     white-space: nowrap;
 }
 
 .ca-admin-auth__checkpoint-divider {
     width: 28px;
-    height: 1px;
-    background: repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.3) 0,
-        rgba(255, 255, 255, 0.3) 4px,
-        transparent 4px,
-        transparent 8px
-    );
+    height: 0;
+    border-top: 1px dashed var(--ca-navy-200);
     flex-shrink: 0;
 }
 
@@ -202,7 +198,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--ca-color-extra-light-gray);
+    background-color: var(--ca-bg-alt);
     padding: var(--ca-space-10);
 }
 
@@ -210,14 +206,15 @@ html, body {
     position: relative;
     width: 100%;
     max-width: 460px;
-    background-color: var(--ca-color-white);
-    border: 1px solid var(--ca-border-color);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-xl);
-    box-shadow: var(--ca-shadow-lg);
+    box-shadow: var(--ca-shadow-md);
     padding: var(--ca-space-10) var(--ca-space-8);
     overflow: hidden;
 }
 
+/* Pita oranye di atas panel (blok warna brand, bukan teks) */
 .ca-admin-auth__panel::before {
     content: "";
     position: absolute;
@@ -225,7 +222,7 @@ html, body {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--ca-color-green) 0%, var(--ca-color-gold) 100%);
+    background-color: var(--ca-orange-500);
 }
 
 .ca-admin-auth__panel-label {
@@ -235,22 +232,23 @@ html, body {
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--ca-color-green);
+    color: var(--ca-color-accent-text);
     margin-bottom: var(--ca-space-3);
 }
 
 .ca-admin-auth__title {
     font-family: var(--ca-font-heading);
-    font-weight: 600;
-    font-size: var(--ca-text-3xl);
-    color: var(--ca-color-navy);
+    font-weight: 800;
+    font-size: var(--ca-text-2xl);
+    line-height: var(--ca-leading-heading);
+    color: var(--ca-navy-900);
     margin: 0 0 var(--ca-space-2);
 }
 
 .ca-admin-auth__panel-description {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-text-secondary);
+    color: var(--ca-color-text);
     margin: 0 0 var(--ca-space-6);
 }
 
@@ -259,17 +257,19 @@ html, body {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
     padding: 12px 14px;
-    border-radius: var(--ca-radius-sm);
+    border: 1px solid var(--ca-color-border);
+    border-left-width: 4px;
+    border-radius: var(--ca-radius-control);
     margin-bottom: var(--ca-space-5);
 }
 
 .ca-admin-auth__notice {
-    background-color: var(--ca-bg-green-soft);
-    color: #0f5b30;
+    border-left-color: var(--ca-color-success);
+    color: var(--ca-navy-900);
 }
 
 .ca-admin-auth__error {
-    background-color: rgba(220, 38, 38, 0.08);
+    border-left-color: var(--ca-color-error);
     color: var(--ca-color-error);
 }
 
@@ -279,7 +279,7 @@ html, body {
 }
 
 /* -------------------------------------------------------------------------
-   FIELD
+   FIELD (layout auth tidak memuat admin-components.css)
    ------------------------------------------------------------------------- */
 .ca-admin-field {
     display: flex;
@@ -292,7 +292,7 @@ html, body {
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
     font-weight: 600;
-    color: var(--ca-color-charcoal);
+    color: var(--ca-navy-900);
 }
 
 .ca-admin-field__control-wrap {
@@ -303,60 +303,62 @@ html, body {
 
 .ca-admin-field__control {
     width: 100%;
+    min-height: var(--ca-control-height);
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-base);
-    color: var(--ca-color-charcoal);
-    background-color: var(--ca-color-white);
-    border: 1px solid var(--ca-border-color);
-    border-radius: var(--ca-radius-md);
-    padding: 12px 14px;
-    transition: border-color var(--ca-transition-fast), box-shadow var(--ca-transition-fast);
+    color: var(--ca-navy-900);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-navy-600);
+    border-radius: var(--ca-radius-control);
+    padding: 11px 14px;
+    transition: border-color var(--ca-transition-fast);
 }
 
 .ca-admin-field__control-wrap .ca-admin-field__control {
-    padding-right: 44px;
+    padding-right: 48px;
+}
+
+.ca-admin-field__control:hover {
+    border-color: var(--ca-navy-900);
 }
 
 .ca-admin-field__control:focus-visible {
-    outline: none;
-    border-color: var(--ca-color-green);
-    box-shadow: var(--ca-shadow-focus);
+    border-color: var(--ca-navy-900);
 }
 
 .ca-admin-field__toggle {
     position: absolute;
-    right: 6px;
+    right: 4px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     background: none;
     border: none;
-    border-radius: var(--ca-radius-sm);
-    color: var(--ca-color-slate);
+    border-radius: var(--ca-radius-control);
+    color: var(--ca-color-text-muted);
     cursor: pointer;
     transition: color var(--ca-transition-fast), background-color var(--ca-transition-fast);
 }
 
-.ca-admin-field__toggle svg {
-    width: 18px;
-    height: 18px;
+.ca-admin-field__toggle-icon {
+    display: inline-flex;
+}
+
+.ca-admin-field__toggle-icon[hidden] {
+    display: none;
 }
 
 .ca-admin-field__toggle:hover {
-    color: var(--ca-color-navy);
-    background-color: var(--ca-bg-navy-soft);
-}
-
-.ca-admin-field__toggle:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
+    color: var(--ca-navy-900);
+    background-color: var(--ca-navy-50);
 }
 
 .ca-admin-field__capslock {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-xs);
+    font-weight: 600;
     color: var(--ca-color-warning);
     margin: 2px 0 0;
 }
@@ -369,26 +371,22 @@ html, body {
     align-items: center;
     justify-content: center;
     width: 100%;
+    min-height: 48px;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-base);
     font-weight: 600;
-    color: var(--ca-color-white);
-    background-color: var(--ca-color-green);
+    color: var(--ca-white);
+    background-color: var(--ca-orange-700);
     border: none;
-    border-radius: var(--ca-radius-md);
-    padding: 14px;
+    border-radius: var(--ca-radius-control);
+    padding: 12px;
     cursor: pointer;
     margin-top: var(--ca-space-2);
-    transition: filter var(--ca-transition-fast), opacity var(--ca-transition-fast);
+    transition: background-color var(--ca-transition-fast), opacity var(--ca-transition-fast);
 }
 
 .ca-admin-auth__submit:hover {
-    filter: brightness(0.94);
-}
-
-.ca-admin-auth__submit:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
+    background-color: var(--ca-orange-800);
 }
 
 .ca-admin-auth__submit.is-loading {
@@ -400,36 +398,26 @@ html, body {
     display: inline-flex;
     align-items: center;
     gap: var(--ca-space-2);
+    min-height: var(--ca-control-height);
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    font-weight: 500;
-    color: var(--ca-color-slate);
+    font-weight: 600;
+    color: var(--ca-color-link);
     text-decoration: none;
-    margin-top: var(--ca-space-6);
-    transition: color var(--ca-transition-fast);
-}
-
-.ca-admin-auth__back svg {
-    width: 16px;
-    height: 16px;
+    margin-top: var(--ca-space-4);
 }
 
 .ca-admin-auth__back:hover {
-    color: var(--ca-color-navy);
-}
-
-.ca-admin-auth__back:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-    border-radius: var(--ca-radius-sm);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .ca-admin-auth__footnote {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
     text-align: center;
-    margin: var(--ca-space-6) 0 0;
+    margin: var(--ca-space-4) 0 0;
 }
 
 /* -------------------------------------------------------------------------
@@ -456,8 +444,7 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
     .ca-admin-field__control,
     .ca-admin-field__toggle,
-    .ca-admin-auth__submit,
-    .ca-admin-auth__back {
+    .ca-admin-auth__submit {
         transition: none;
     }
 }

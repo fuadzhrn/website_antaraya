@@ -21,8 +21,9 @@
 
             <div class="ca-admin-auth__editorial-inner">
                 <div class="ca-admin-auth__brand">
+                    {{-- Panel kiri berlatar navy -> logo versi latar gelap --}}
                     @if (file_exists(public_path('assets/images/brand/logo-on-dark.png')))
-                        <img src="{{ asset('assets/images/brand/logo-on-dark.png') }}" alt="ANTARAYA" class="ca-admin-auth__brand-logo">
+                        <img src="{{ asset_v('assets/images/brand/logo-on-dark.png') }}" alt="ANTARAYA" class="ca-admin-auth__brand-logo">
                     @else
                         <span class="ca-admin-auth__brand-fallback">ANTARAYA</span>
                     @endif
@@ -42,17 +43,17 @@
 
                 <div class="ca-admin-auth__checkpoints" aria-hidden="true">
                     <div class="ca-admin-auth__checkpoint">
-                        <span class="ca-admin-auth__checkpoint-icon" data-lucide="log-in"></span>
+                        <x-icon name="log-in" class="ca-admin-auth__checkpoint-icon" />
                         <span class="ca-admin-auth__checkpoint-label">Akses</span>
                     </div>
                     <span class="ca-admin-auth__checkpoint-divider"></span>
                     <div class="ca-admin-auth__checkpoint">
-                        <span class="ca-admin-auth__checkpoint-icon" data-lucide="shield-check"></span>
+                        <x-icon name="shield-check" class="ca-admin-auth__checkpoint-icon" />
                         <span class="ca-admin-auth__checkpoint-label">Verifikasi</span>
                     </div>
                     <span class="ca-admin-auth__checkpoint-divider"></span>
                     <div class="ca-admin-auth__checkpoint">
-                        <span class="ca-admin-auth__checkpoint-icon" data-lucide="panels-top-left"></span>
+                        <x-icon name="panels-top-left" class="ca-admin-auth__checkpoint-icon" />
                         <span class="ca-admin-auth__checkpoint-label">Kelola</span>
                     </div>
                 </div>
@@ -110,8 +111,10 @@
                                 aria-pressed="false"
                                 aria-label="Tampilkan password"
                             >
-                                <span data-lucide="eye" data-icon-show aria-hidden="true"></span>
-                                <span data-lucide="eye-off" data-icon-hide aria-hidden="true" hidden></span>
+                                {{-- Dibungkus <span>: admin-login.js mengatur properti
+                                     .hidden, yang hanya ada pada elemen HTML (bukan <svg>). --}}
+                                <span class="ca-admin-field__toggle-icon" data-icon-show><x-icon name="eye" /></span>
+                                <span class="ca-admin-field__toggle-icon" data-icon-hide hidden><x-icon name="eye-off" /></span>
                             </button>
                         </div>
                         <p class="ca-admin-field__capslock" data-capslock-indicator aria-live="polite" hidden>
@@ -125,7 +128,7 @@
                 </form>
 
                 <a href="{{ route('home') }}" class="ca-admin-auth__back">
-                    <span data-lucide="arrow-left" aria-hidden="true"></span>
+                    <x-icon name="arrow-left" />
                     Kembali ke Website ANTARAYA
                 </a>
 
@@ -137,5 +140,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/admin/js/admin-login.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-login.js') }}" defer></script>
 @endpush

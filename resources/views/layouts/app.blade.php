@@ -3,32 +3,36 @@
 <head>
     @include('partials.seo-meta')
 
-    {{-- Urutan wajib: reset > variables > typography > utilities > global > layouts > components > page-specific --}}
-    <link rel="stylesheet" href="{{ asset('assets/css/base/reset.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/base/variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/base/typography.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/base/utilities.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/base/global.css') }}">
+    {{-- Font dimuat paling awal (preload + @font-face) --}}
+    @include('partials.fonts')
 
-    <link rel="stylesheet" href="{{ asset('assets/css/layouts/header.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/layouts/navigation.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/layouts/footer.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/layouts/page-shell.css') }}">
+    {{-- Urutan wajib: reset > variables > typography > utilities > global > layouts > components > page-specific.
+         Semua aset lokal memakai asset_v() (penanda versi ?v={filemtime}). --}}
+    <link rel="stylesheet" href="{{ asset_v('assets/css/base/reset.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/base/variables.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/base/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/base/utilities.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/base/global.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('assets/css/components/buttons.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/components/section-heading.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/components/icon-box.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/components/form-field.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/components/whatsapp-button.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/layouts/header.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/layouts/navigation.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/layouts/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/layouts/page-shell.css') }}">
+
+    <link rel="stylesheet" href="{{ asset_v('assets/css/components/buttons.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/components/section-heading.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/components/icon-box.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/components/form-field.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/css/components/whatsapp-button.css') }}">
 
     {{-- Responsive enhancement — loaded last among shared styles so its
          media-query overrides win over the desktop rules above; each
-         page additionally pushes its own {page}-mobile.css after this
-         via @stack('styles'). --}}
-    <link rel="stylesheet" href="{{ asset('assets/css/responsive/global-mobile.css') }}">
+         page additionally pushes its own section CSS after this via
+         @stack('styles'). --}}
+    <link rel="stylesheet" href="{{ asset_v('assets/css/responsive/global-mobile.css') }}">
 
     @if ($previewMode ?? false)
-        <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-preview-banner.css') }}">
+        <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-preview-banner.css') }}">
     @endif
 
     @stack('styles')
@@ -37,10 +41,10 @@
     <a href="#main-content" class="ca-skip-link">Lewati ke konten utama</a>
 
     @if ($previewMode ?? false)
-        <div class="ca-preview-banner" role="status">
+        <div class="ca-preview-banner ca-on-dark" role="status">
             <div class="ca-preview-banner__inner">
                 <span class="ca-preview-banner__label">
-                    <span data-lucide="eye" aria-hidden="true"></span>
+                    <x-icon name="eye" />
                     Mode Preview Draft
                 </span>
                 <p class="ca-preview-banner__description">
@@ -74,11 +78,8 @@
         @include('partials.whatsapp-button')
     </div>
 
-    {{-- Lucide Icons — dipanggil terpusat di sini, jangan diulang di partial/component lain --}}
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
-    <script src="{{ asset('assets/js/global/lucide-init.js') }}" defer></script>
-    <script src="{{ asset('assets/js/global/header-scroll.js') }}" defer></script>
-    <script src="{{ asset('assets/js/global/mobile-navigation.js') }}" defer></script>
+    <script src="{{ asset_v('assets/js/global/header-scroll.js') }}" defer></script>
+    <script src="{{ asset_v('assets/js/global/mobile-navigation.js') }}" defer></script>
 
     @stack('scripts')
 </body>

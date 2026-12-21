@@ -1,0 +1,67 @@
+/* ==========================================================================
+   ANTARAYA — Styleguide: section colors (pages/styleguide/colors.css)
+   ========================================================================== */
+
+.ca-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--ca-space-4);
+}
+
+.ca-swatch-grid--compact {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.ca-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--ca-space-3);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+    background-color: var(--ca-white);
+}
+
+.ca-swatch__chip {
+    display: block;
+    height: 72px;
+    margin-bottom: var(--ca-space-2);
+    border-radius: var(--ca-radius-chip);
+    border: 1px solid var(--ca-color-border);
+}
+
+.ca-swatch__token {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: var(--ca-text-xs);
+    font-weight: 600;
+    color: var(--ca-navy-900);
+}
+
+.ca-swatch__value {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: var(--ca-text-xs);
+    color: var(--ca-color-text);
+}
+
+.ca-swatch__usage {
+    font-size: var(--ca-text-xs);
+    line-height: var(--ca-leading-normal);
+    color: var(--ca-color-text-muted);
+}
+
+.ca-contrast-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ca-space-3);
+    margin-top: var(--ca-space-8);
+    padding: var(--ca-space-4) var(--ca-space-5);
+    border: 1px solid var(--ca-color-border);
+    border-left: 4px solid var(--ca-color-info);
+    border-radius: var(--ca-radius-control);
+    color: var(--ca-color-info);
+}
+
+.ca-contrast-note p {
+    margin: 0;
+    color: var(--ca-navy-900);
+}

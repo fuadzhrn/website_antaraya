@@ -22,8 +22,8 @@
     gap: var(--ca-space-3);
     padding: var(--ca-space-4);
     margin-bottom: var(--ca-space-4);
-    background: var(--ca-color-extra-light-gray, #f4f4f2);
-    border-radius: var(--ca-radius-sm, 4px);
+    background: var(--ca-bg-alt);
+    border-radius: var(--ca-radius-control);
 }
 
 .ca-admin-seo-identity__item {
@@ -36,7 +36,7 @@
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
     font-weight: 600;
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -44,7 +44,7 @@
 .ca-admin-seo-identity__value {
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
     word-break: break-all;
 }
 
@@ -53,7 +53,7 @@
 .ca-admin-seo-workspace {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: var(--ca-space-5, 24px);
+    gap: var(--ca-space-6);
     align-items: start;
 }
 
@@ -71,24 +71,24 @@
 
 .ca-admin-seo-panel {
     padding: var(--ca-space-4);
-    background: var(--ca-color-white, #fff);
-    border: 1px solid var(--ca-border-color);
-    border-radius: var(--ca-radius-sm, 4px);
+    background: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-control);
 }
 
 .ca-admin-seo-panel__title {
     margin: 0 0 var(--ca-space-3);
-    font-family: var(--ca-font-heading, var(--ca-font-ui));
+    font-family: var(--ca-font-heading);
     font-size: var(--ca-text-base);
     font-weight: 700;
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
 }
 
 .ca-admin-seo-panel__note {
     margin: 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 /* --- Character counter --------------------------------------------------- */
@@ -97,54 +97,60 @@
     margin: 4px 0 var(--ca-space-3);
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-admin-seo-counter.is-short,
 .ca-admin-seo-counter.is-long {
-    color: #7a5a13;
-}
-
-.ca-admin-seo-counter.is-good {
-    color: var(--ca-color-green, #1c6b4a);
-}
-
-.ca-admin-seo-counter.is-over {
-    color: var(--ca-color-danger, #b3261e);
+    color: var(--ca-color-warning);
     font-weight: 600;
 }
 
-/* --- Search result preview ------------------------------------------------ */
+.ca-admin-seo-counter.is-good {
+    color: var(--ca-color-success);
+    font-weight: 600;
+}
+
+.ca-admin-seo-counter.is-over {
+    color: var(--ca-color-error);
+    font-weight: 600;
+}
+
+/* --- Search result preview ------------------------------------------------
+   Gambaran kasar hasil pencarian. Memakai palet & font ANTARAYA (bukan
+   warna/font asli Google) agar tidak ada warna di luar palet. */
 
 .ca-admin-seo-preview {
-    padding: var(--ca-space-3);
-    background: var(--ca-color-extra-light-gray, #f4f4f2);
-    border-radius: var(--ca-radius-sm, 4px);
+    padding: var(--ca-space-4);
+    background: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-control);
 }
 
 .ca-admin-seo-preview__title {
     margin: 0 0 2px;
-    font-family: arial, sans-serif;
+    font-family: var(--ca-font-ui);
     font-size: 18px;
+    font-weight: 500;
     line-height: 1.3;
-    color: #1a0dab;
+    color: var(--ca-color-link);
     overflow-wrap: anywhere;
 }
 
 .ca-admin-seo-preview__url {
     margin: 0 0 4px;
-    font-family: arial, sans-serif;
+    font-family: var(--ca-font-ui);
     font-size: 13px;
-    color: #006621;
+    color: var(--ca-navy-900);
     overflow-wrap: anywhere;
 }
 
 .ca-admin-seo-preview__description {
     margin: 0;
-    font-family: arial, sans-serif;
+    font-family: var(--ca-font-ui);
     font-size: 13px;
     line-height: 1.5;
-    color: #4d5156;
+    color: var(--ca-color-text);
 }
 
 .ca-admin-seo-preview__meta {
@@ -154,14 +160,14 @@
 .ca-admin-seo-preview__robots {
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-admin-seo-preview__disclaimer {
     margin: var(--ca-space-3) 0 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
     font-style: italic;
 }
 
@@ -171,7 +177,7 @@
     margin: 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-admin-seo-alt-audit__list {
@@ -189,7 +195,7 @@
     align-items: start;
     gap: var(--ca-space-3);
     padding-bottom: var(--ca-space-3);
-    border-bottom: 1px dashed var(--ca-border-color);
+    border-bottom: 1px dashed var(--ca-color-border);
 }
 
 .ca-admin-seo-alt-audit__item:last-child {
@@ -201,7 +207,7 @@
     width: 48px;
     height: 48px;
     object-fit: cover;
-    border-radius: var(--ca-radius-sm, 4px);
+    border-radius: var(--ca-radius-control);
 }
 
 .ca-admin-seo-alt-audit__thumb-placeholder {
@@ -210,9 +216,9 @@
     justify-content: center;
     width: 48px;
     height: 48px;
-    color: var(--ca-color-slate);
-    background: var(--ca-color-extra-light-gray, #f4f4f2);
-    border-radius: var(--ca-radius-sm, 4px);
+    color: var(--ca-color-text-muted);
+    background: var(--ca-bg-alt);
+    border-radius: var(--ca-radius-control);
 }
 
 .ca-admin-seo-alt-audit__section {
@@ -220,7 +226,7 @@
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
     font-weight: 600;
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -229,27 +235,28 @@
     margin: 2px 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
 }
 
 .ca-admin-seo-alt-audit__alt {
     margin: 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
 }
 
 .ca-admin-seo-alt-audit__source {
     display: block;
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-admin-seo-alt-audit__helper {
     margin: var(--ca-space-2) 0 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: #7a5a13;
+    font-weight: 600;
+    color: var(--ca-color-warning);
 }
 
 /* --- Index table canonical column ------------------------------------------ */
@@ -266,5 +273,5 @@
     margin-top: 2px;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }

@@ -8,12 +8,12 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-dashboard.css') }}">
 @endpush
 
 @section('content')
     {{-- SECTION 1 — WELCOME PANEL --}}
-    <section class="ca-admin-welcome">
+    <section class="ca-admin-welcome ca-on-dark">
         <div class="ca-admin-welcome__main">
             <h2 class="ca-admin-welcome__title">Selamat Datang, {{ auth()->user()->name }}</h2>
             <p class="ca-admin-welcome__description">
@@ -23,16 +23,16 @@
 
             <div class="ca-admin-welcome__meta">
                 <span class="ca-admin-welcome__meta-item">
-                    <span data-lucide="shield-check" aria-hidden="true"></span>
+                    <x-icon name="shield-check" />
                     Role: Administrator
                 </span>
                 <span class="ca-admin-welcome__meta-item">
-                    <span data-lucide="circle-check" aria-hidden="true"></span>
+                    <x-icon name="circle-check" />
                     Autentikasi Aktif
                 </span>
                 @if (auth()->user()->last_login_at)
                     <span class="ca-admin-welcome__meta-item">
-                        <span data-lucide="clock" aria-hidden="true"></span>
+                        <x-icon name="clock" />
                         Login terakhir: {{ auth()->user()->last_login_at->translatedFormat('d F Y, H:i') }} WIB
                     </span>
                 @endif

@@ -4,8 +4,9 @@
 
 <div class="ca-admin-sidebar__brand">
     <a href="{{ route('admin.dashboard') }}" class="ca-admin-sidebar__brand-link">
+        {{-- Sidebar berlatar navy -> logo versi latar gelap --}}
         @if (file_exists(public_path('assets/images/brand/logo-on-dark.png')))
-            <img src="{{ asset('assets/images/brand/logo-on-dark.png') }}" alt="ANTARAYA" class="ca-admin-sidebar__brand-logo">
+            <img src="{{ asset_v('assets/images/brand/logo-on-dark.png') }}" alt="ANTARAYA" class="ca-admin-sidebar__brand-logo">
         @else
             <span class="ca-admin-sidebar__brand-fallback">ANTARAYA</span>
         @endif
@@ -24,7 +25,7 @@
                 @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
                 title="Dashboard"
             >
-                <span class="ca-admin-sidebar__link-icon" data-lucide="layout-dashboard" aria-hidden="true"></span>
+                <x-icon name="layout-dashboard" class="ca-admin-sidebar__link-icon" />
                 <span class="ca-admin-sidebar__link-label">Dashboard</span>
             </a>
         </li>
@@ -45,7 +46,7 @@
                     @if (request()->routeIs($item['route'])) aria-current="page" @endif
                     title="{{ $item['label'] }}"
                 >
-                    <span class="ca-admin-sidebar__link-icon" data-lucide="{{ $item['icon'] }}" aria-hidden="true"></span>
+                    <x-icon :name="$item['icon']" class="ca-admin-sidebar__link-icon" />
                     <span class="ca-admin-sidebar__link-label">{{ $item['label'] }}</span>
                 </a>
             </li>
@@ -71,7 +72,7 @@
                     @if ($isCurrent) aria-current="page" @endif
                     title="{{ $item['label'] }}"
                 >
-                    <span class="ca-admin-sidebar__link-icon" data-lucide="{{ $item['icon'] }}" aria-hidden="true"></span>
+                    <x-icon :name="$item['icon']" class="ca-admin-sidebar__link-icon" />
                     <span class="ca-admin-sidebar__link-label">{{ $item['label'] }}</span>
                 </a>
             </li>
@@ -93,7 +94,7 @@
                 @if (request()->routeIs('admin.profile.*')) aria-current="page" @endif
                 title="Profil Admin"
             >
-                <span class="ca-admin-sidebar__link-icon" data-lucide="circle-user-round" aria-hidden="true"></span>
+                <x-icon name="circle-user-round" class="ca-admin-sidebar__link-icon" />
                 <span class="ca-admin-sidebar__link-label">Profil Admin</span>
             </a>
         </li>
@@ -101,7 +102,7 @@
             <form method="POST" action="{{ route('admin.logout') }}" class="ca-admin-sidebar__logout-form">
                 @csrf
                 <button type="submit" class="ca-admin-sidebar__link ca-admin-sidebar__link--button" title="Keluar">
-                    <span class="ca-admin-sidebar__link-icon" data-lucide="log-out" aria-hidden="true"></span>
+                    <x-icon name="log-out" class="ca-admin-sidebar__link-icon" />
                     <span class="ca-admin-sidebar__link-label">Keluar</span>
                 </button>
             </form>

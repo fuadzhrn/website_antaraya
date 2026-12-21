@@ -11,7 +11,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-media.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-media.css') }}">
 @endpush
 
 @section('content')
@@ -61,7 +61,7 @@
                             @if ($item->url())
                                 <img src="{{ $item->url() }}" alt="{{ $item->alt_text }}" loading="lazy">
                             @else
-                                <span class="ca-admin-media-card__missing" data-lucide="image-off" aria-hidden="true"></span>
+                                <x-icon name="image-off" size="24" class="ca-admin-media-card__missing" />
                             @endif
                         </a>
 

@@ -17,10 +17,10 @@
             role="{{ $meta['role'] }}"
             data-flash-message
         >
-            <span class="ca-admin-flash__icon" data-lucide="{{ $meta['icon'] }}" aria-hidden="true"></span>
+            <x-icon :name="$meta['icon']" class="ca-admin-flash__icon" />
             <p class="ca-admin-flash__text">{{ session($key) }}</p>
             <button type="button" class="ca-admin-flash__close" data-flash-close aria-label="Tutup notifikasi">
-                <span data-lucide="x" aria-hidden="true"></span>
+                <x-icon name="x" />
             </button>
         </div>
     @endif

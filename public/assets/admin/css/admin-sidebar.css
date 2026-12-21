@@ -1,10 +1,13 @@
 /* ==========================================================================
    ANTARAYA Admin — Sidebar (admin-sidebar.css)
+   Latar navy-900 (diatur di admin-layout.css). Teks sekunder navy-200,
+   garis navy-800, item aktif berlatar navy-800 dengan garis & ikon
+   orange-500 (boleh di atas navy-900). Logo: logo-on-dark.png.
    Prefix wajib: ca-admin-
    ========================================================================== */
 
 .ca-admin-sidebar {
-    color: var(--ca-color-white);
+    color: var(--ca-white);
 }
 
 /* -------------------------------------------------------------------------
@@ -14,9 +17,9 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     padding: var(--ca-space-6) var(--ca-space-5) var(--ca-space-5);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--ca-color-border-on-dark);
 }
 
 .ca-admin-sidebar__brand-link {
@@ -25,32 +28,32 @@
 }
 
 .ca-admin-sidebar__brand-logo {
-    height: 28px;
+    height: 36px;
     width: auto;
 }
 
 .ca-admin-sidebar__brand-fallback {
     font-family: var(--ca-font-heading);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--ca-text-lg);
-    color: var(--ca-color-white);
+    color: var(--ca-white);
 }
 
 .ca-admin-sidebar__brand-mark {
     display: none;
     font-family: var(--ca-font-heading);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--ca-text-lg);
-    color: var(--ca-color-white);
+    color: var(--ca-orange-500);
 }
 
 .ca-admin-sidebar__brand-label {
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--ca-color-text-on-dark);
 }
 
 /* -------------------------------------------------------------------------
@@ -69,7 +72,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--ca-color-text-on-dark);
     margin: var(--ca-space-5) var(--ca-space-3) var(--ca-space-2);
 }
 
@@ -78,7 +81,7 @@
 }
 
 .ca-admin-sidebar__group-label.is-active {
-    color: var(--ca-color-green);
+    color: var(--ca-orange-500);
 }
 
 .ca-admin-sidebar__menu {
@@ -95,10 +98,11 @@
     align-items: center;
     gap: var(--ca-space-3);
     width: 100%;
+    min-height: var(--ca-control-height);
     padding: 10px var(--ca-space-3);
     border-left: 3px solid transparent;
-    border-radius: var(--ca-radius-md);
-    color: rgba(255, 255, 255, 0.75);
+    border-radius: var(--ca-radius-control);
+    color: var(--ca-color-text-on-dark);
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
     font-weight: 500;
@@ -113,27 +117,27 @@
 }
 
 .ca-admin-sidebar__link:hover {
-    background-color: rgba(255, 255, 255, 0.06);
-    color: var(--ca-color-white);
+    background-color: var(--ca-navy-800);
+    color: var(--ca-white);
 }
 
 .ca-admin-sidebar__link.is-active {
-    background-color: rgba(22, 163, 74, 0.18);
-    border-left-color: var(--ca-color-green);
-    color: var(--ca-color-white);
+    background-color: var(--ca-navy-800);
+    border-left-color: var(--ca-orange-500);
+    color: var(--ca-white);
+    font-weight: 600;
 }
 
 .ca-admin-sidebar__link-icon {
-    display: inline-flex;
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    color: rgba(255, 255, 255, 0.6);
+    width: 20px;
+    height: 20px;
+    color: var(--ca-color-text-on-dark);
 }
 
 .ca-admin-sidebar__link:hover .ca-admin-sidebar__link-icon,
 .ca-admin-sidebar__link.is-active .ca-admin-sidebar__link-icon {
-    color: var(--ca-color-green);
+    color: var(--ca-orange-500);
 }
 
 .ca-admin-sidebar__link-label {
@@ -152,7 +156,7 @@
 .ca-admin-sidebar__account {
     flex-shrink: 0;
     padding: var(--ca-space-4);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--ca-color-border-on-dark);
 }
 
 .ca-admin-sidebar__user {
@@ -166,7 +170,7 @@
     font-family: var(--ca-font-ui);
     font-weight: 600;
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-white);
+    color: var(--ca-white);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -175,7 +179,7 @@
 .ca-admin-sidebar__user-email {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-xs);
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--ca-color-text-on-dark);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

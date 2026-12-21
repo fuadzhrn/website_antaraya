@@ -1,0 +1,35 @@
+/* ==========================================================================
+   ANTARAYA — Styleguide: section icons (pages/styleguide/icons.css)
+   ========================================================================== */
+
+.ca-icon-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--ca-space-6);
+}
+
+.ca-icon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: var(--ca-space-3);
+}
+
+.ca-icon-list__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ca-space-2);
+    padding: var(--ca-space-4) var(--ca-space-2);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-chip);
+    background-color: var(--ca-white);
+    color: var(--ca-navy-900);
+}
+
+.ca-icon-list__name {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 11px;
+    color: var(--ca-color-text-muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}

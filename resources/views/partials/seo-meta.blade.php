@@ -16,9 +16,9 @@
         ? 'noindex, nofollow, noarchive'
         : str_replace(',', ', ', $seo['robots'] ?? ($siteSettings['seo.default_robots'] ?? 'index,follow'));
 
-    $faviconSrc = $siteFaviconUrl ?? (file_exists(public_path('assets/images/brand/favicon.png'))
-        ? asset('assets/images/brand/favicon.png')
-        : asset('favicon.ico'));
+    // Favicon PNG bisa diganti admin lewat Pengaturan Website (Media
+    // Library); bila kosong memakai file statis brand.
+    $faviconPngSrc = $siteFaviconUrl ?? asset_v('assets/images/brand/favicon.png');
 @endphp
 
 <meta charset="utf-8">
@@ -28,12 +28,11 @@
     <meta name="description" content="{{ $pageDescription ?? $seoDefaultDescription }}">
 @endif
 <meta name="robots" content="{{ $pageRobots }}">
-<meta name="theme-color" content="#0F172A">
+{{-- navy-900 — satu-satunya hex di view (meta tidak bisa membaca token CSS) --}}
+<meta name="theme-color" content="#171F4D">
 
 <link rel="canonical" href="{{ $pageCanonical ?? url()->current() }}">
 
-<link rel="icon" href="{{ $faviconSrc }}">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Poppins:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="{{ $faviconPngSrc }}">
+<link rel="apple-touch-icon" href="{{ asset_v('assets/images/brand/apple-touch-icon.png') }}">

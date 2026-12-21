@@ -1,5 +1,13 @@
 /* ==========================================================================
    ANTARAYA — Button component (buttons.css)
+   Sesuai tabel tombol CLAUDE.md bagian 4:
+   - primary            : latar orange-700, teks putih, hover orange-800
+   - secondary          : latar putih, teks navy-900, border 1,5px navy-900, hover navy-50
+   - secondary-on-dark  : transparan, teks putih, border 1,5px putih, hover putih 10%
+   - link               : teks blue-logo, hover garis bawah
+   Semua tombol: radius 10px, tinggi minimal 44px, Plus Jakarta Sans 600.
+   Focus ring: outline 3px navy-900 offset 2px (di latar navy: putih) —
+   diatur global di base/global.css.
    ========================================================================== */
 
 .ca-btn {
@@ -7,35 +15,32 @@
     align-items: center;
     justify-content: center;
     gap: var(--ca-space-2);
-    border-radius: var(--ca-radius-sm);
-    border: 1px solid transparent;
-    line-height: 1;
+    min-height: var(--ca-control-height);
+    border-radius: var(--ca-radius-control);
+    border: 1.5px solid transparent;
+    font-family: var(--ca-font-ui);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--ca-transition-fast),
         border-color var(--ca-transition-fast),
-        color var(--ca-transition-fast),
-        transform var(--ca-transition-fast);
+        color var(--ca-transition-fast);
 }
 
-.ca-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-}
-
-.ca-btn:disabled {
+.ca-btn:disabled,
+.ca-btn[aria-disabled="true"] {
     cursor: not-allowed;
     opacity: 0.6;
 }
 
 .ca-btn__icon {
-    display: inline-flex;
-    width: 1em;
-    height: 1em;
+    flex-shrink: 0;
 }
 
 /* -------------------------------------------------------------------------
-   SIZE
+   SIZE — hanya jarak dalam & ukuran teks; tinggi minimal selalu 44px
    ------------------------------------------------------------------------- */
 .ca-btn--sm {
     padding: var(--ca-space-2) var(--ca-space-4);
@@ -53,67 +58,62 @@
 }
 
 /* -------------------------------------------------------------------------
-   VARIANT — Primary (CTA utama)
+   VARIANT — primary (CTA utama)
    ------------------------------------------------------------------------- */
 .ca-btn--primary {
-    background-color: var(--ca-color-green);
-    color: var(--ca-color-white);
+    background-color: var(--ca-orange-700);
+    color: var(--ca-white);
 }
 
 .ca-btn--primary:hover {
-    background-color: #128a3e;
-}
-
-.ca-btn--primary:active {
-    transform: translateY(1px);
+    background-color: var(--ca-orange-800);
+    color: var(--ca-white);
 }
 
 /* -------------------------------------------------------------------------
-   VARIANT — Secondary
+   VARIANT — secondary (latar putih)
    ------------------------------------------------------------------------- */
 .ca-btn--secondary {
-    background-color: var(--ca-color-navy);
-    color: var(--ca-color-white);
+    background-color: var(--ca-white);
+    border-color: var(--ca-navy-900);
+    color: var(--ca-navy-900);
 }
 
 .ca-btn--secondary:hover {
-    background-color: #1e293b;
+    background-color: var(--ca-navy-50);
+    color: var(--ca-navy-900);
 }
 
 /* -------------------------------------------------------------------------
-   VARIANT — Outline
+   VARIANT — secondary-on-dark (di atas latar navy)
    ------------------------------------------------------------------------- */
-.ca-btn--outline {
+.ca-btn--secondary-on-dark {
     background-color: transparent;
-    border-color: var(--ca-color-navy);
-    color: var(--ca-color-navy);
+    border-color: var(--ca-white);
+    color: var(--ca-white);
 }
 
-.ca-btn--outline:hover {
-    background-color: var(--ca-bg-navy-soft);
+.ca-btn--secondary-on-dark:hover {
+    background-color: var(--ca-white-a10);
+    color: var(--ca-white);
+}
+
+.ca-btn--secondary-on-dark:focus-visible {
+    outline: var(--ca-focus-ring-on-dark);
+    outline-offset: var(--ca-focus-offset);
 }
 
 /* -------------------------------------------------------------------------
-   VARIANT — Ghost
+   VARIANT — link (tanpa latar & border; target sentuh tetap 44px)
    ------------------------------------------------------------------------- */
-.ca-btn--ghost {
+.ca-btn--link {
+    padding-inline: 0;
     background-color: transparent;
-    color: var(--ca-color-navy);
+    color: var(--ca-color-link);
 }
 
-.ca-btn--ghost:hover {
-    color: var(--ca-color-green);
-    background-color: var(--ca-bg-green-soft);
-}
-
-/* -------------------------------------------------------------------------
-   VARIANT — Gold (aksen premium, teks selalu navy)
-   ------------------------------------------------------------------------- */
-.ca-btn--gold {
-    background-color: var(--ca-color-gold);
-    color: var(--ca-color-navy);
-}
-
-.ca-btn--gold:hover {
-    background-color: #c19f30;
+.ca-btn--link:hover {
+    color: var(--ca-color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

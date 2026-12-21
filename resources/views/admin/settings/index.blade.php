@@ -11,7 +11,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-settings.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-settings.css') }}">
 @endpush
 
 @section('content')
@@ -87,6 +87,6 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/admin/js/media-picker.js') }}" defer></script>
-    <script src="{{ asset('assets/admin/js/site-settings.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/media-picker.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/site-settings.js') }}" defer></script>
 @endpush

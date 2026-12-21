@@ -25,7 +25,7 @@
         {{ $attributes->merge(['class' => $classes]) }}
     >
         @if ($icon)
-            <span class="ca-admin-btn__icon" data-lucide="{{ $icon }}" aria-hidden="true"></span>
+            <x-icon :name="$icon" class="ca-admin-btn__icon" />
         @endif
         {{ $slot }}
     </a>
@@ -36,7 +36,7 @@
         {{ $attributes->merge(['class' => $classes]) }}
     >
         @if ($icon)
-            <span class="ca-admin-btn__icon" data-lucide="{{ $icon }}" aria-hidden="true"></span>
+            <x-icon :name="$icon" class="ca-admin-btn__icon" />
         @endif
         {{ $slot }}
     </button>

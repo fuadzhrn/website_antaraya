@@ -6,13 +6,13 @@
 
 /* 1. html & body */
 html {
-    background-color: var(--ca-color-white);
-    color: var(--ca-text-primary);
+    background-color: var(--ca-white);
+    color: var(--ca-color-text);
 }
 
 body {
     min-height: 100vh;
-    background-color: var(--ca-color-white);
+    background-color: var(--ca-white);
 }
 
 /* 2. main */
@@ -53,22 +53,28 @@ img {
     display: block;
 }
 
-/* 7. Focus-visible — jelas dan konsisten, tidak dihilangkan */
+/* 7. Focus-visible — outline 3px navy-900 offset 2px (CLAUDE.md bagian 4).
+   Elemen di atas latar navy memakai .ca-on-dark (outline putih). */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-    border-radius: var(--ca-radius-sm);
+    outline: var(--ca-focus-ring);
+    outline-offset: var(--ca-focus-offset);
+}
+
+.ca-on-dark :focus-visible,
+.ca-bg-navy :focus-visible {
+    outline: var(--ca-focus-ring-on-dark);
 }
 
 /* 8. Seleksi teks */
 ::selection {
-    background-color: var(--ca-color-green);
-    color: var(--ca-color-white);
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
 }
 
 /* 9. Scrollbar — ringan, tidak berlebihan (WebKit only, tidak wajib) */
@@ -77,22 +83,22 @@ select:focus-visible,
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--ca-color-extra-light-gray);
+    background: var(--ca-navy-50);
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: var(--ca-color-light-gray);
+    background-color: var(--ca-navy-200);
     border-radius: var(--ca-radius-pill);
 }
 
 /* 10. Skip link — aksesibilitas keyboard */
 .ca-skip-link {
     position: absolute;
-    top: -48px;
+    top: -64px;
     left: var(--ca-space-4);
     z-index: var(--ca-z-toast);
-    background-color: var(--ca-color-navy);
-    color: var(--ca-color-white);
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
     padding: var(--ca-space-3) var(--ca-space-4);
     border-radius: var(--ca-radius-sm);
     transition: top var(--ca-transition-fast);
@@ -105,7 +111,7 @@ select:focus-visible,
 /* 11. Pembatas antarseksi (garis tipis, netral) */
 .ca-section-divider {
     border: none;
-    border-top: 1px solid var(--ca-border-color);
+    border-top: 1px solid var(--ca-color-border);
     margin: 0;
 }
 
@@ -117,10 +123,10 @@ select:focus-visible,
     align-items: center;
     justify-content: center;
     text-align: center;
-    background-color: var(--ca-color-extra-light-gray);
-    border: 1px dashed var(--ca-color-light-gray);
-    border-radius: var(--ca-radius-md);
-    color: var(--ca-color-slate);
+    background-color: var(--ca-bg-alt);
+    border: 1px dashed var(--ca-navy-200);
+    border-radius: var(--ca-radius-card);
+    color: var(--ca-color-text-muted);
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
     padding: var(--ca-space-6);

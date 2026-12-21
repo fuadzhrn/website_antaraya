@@ -10,6 +10,6 @@
         aria-label="Konsultasi melalui WhatsApp"
         title="Konsultasi Sekarang"
     >
-        <span class="ca-whatsapp-button__icon" data-lucide="message-circle" aria-hidden="true"></span>
+        <x-brand-icon name="whatsapp" size="24" class="ca-whatsapp-button__icon" />
     </a>
 @endif

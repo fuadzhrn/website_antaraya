@@ -12,7 +12,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-messages.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-messages.css') }}">
 @endpush
 
 @php
@@ -49,7 +49,7 @@
                     {{ $message->whatsapp }}
                     @if ($whatsappManualUrl)
                         <a href="{{ $whatsappManualUrl }}" target="_blank" rel="noopener noreferrer" class="ca-admin-message-detail__manual-link">
-                            <span data-lucide="external-link" aria-hidden="true"></span>
+                            <x-icon name="external-link" />
                             Buka WhatsApp
                         </a>
                     @endif
@@ -62,7 +62,7 @@
                     @if ($message->email)
                         {{ $message->email }}
                         <a href="mailto:{{ $message->email }}" class="ca-admin-message-detail__manual-link">
-                            <span data-lucide="mail" aria-hidden="true"></span>
+                            <x-icon name="mail" />
                             Kirim Email Manual
                         </a>
                     @else
@@ -195,5 +195,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/admin/js/admin-messages.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-messages.js') }}" defer></script>
 @endpush

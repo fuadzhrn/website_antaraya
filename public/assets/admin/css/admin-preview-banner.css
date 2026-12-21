@@ -2,6 +2,8 @@
    ANTARAYA — Preview Draft Banner (admin-preview-banner.css)
    Loaded ONLY on the signed admin preview route — never on real public
    pages. Sticky, safe z-index, does not cover page content.
+   Latar navy-900, aksen orange-500 (boleh di atas navy), teks sekunder
+   navy-200. Elemen banner memakai .ca-on-dark (focus ring putih).
    Prefix wajib: ca-preview-
    ========================================================================== */
 
@@ -9,10 +11,10 @@
     position: sticky;
     top: 0;
     z-index: 999;
-    background: #0f172a;
-    color: #ffffff;
-    font-family: var(--ca-font-ui, sans-serif);
-    border-bottom: 2px solid #10b981;
+    background: var(--ca-navy-900);
+    color: var(--ca-white);
+    font-family: var(--ca-font-ui);
+    border-bottom: 3px solid var(--ca-orange-500);
 }
 
 .ca-preview-banner__inner {
@@ -30,20 +32,15 @@
     align-items: center;
     gap: 6px;
     font-weight: 600;
-    font-size: 0.875rem;
-    color: #10b981;
+    font-size: var(--ca-text-sm);
+    color: var(--ca-orange-500);
     white-space: nowrap;
-}
-
-.ca-preview-banner__label span[data-lucide] {
-    width: 16px;
-    height: 16px;
 }
 
 .ca-preview-banner__description {
     margin: 0;
-    font-size: 0.8125rem;
-    color: #e2e8f0;
+    font-size: 13px;
+    color: var(--ca-color-text-on-dark);
     flex: 1;
     min-width: 200px;
 }
@@ -55,15 +52,15 @@
 }
 
 .ca-preview-banner__link {
-    font-size: 0.8125rem;
+    font-size: 13px;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--ca-white);
     text-decoration: underline;
     white-space: nowrap;
 }
 
 .ca-preview-banner__link:hover {
-    color: #10b981;
+    color: var(--ca-orange-500);
 }
 
 .ca-preview-banner__seo {
@@ -73,12 +70,12 @@
     width: 100%;
     padding-top: 8px;
     margin-top: 4px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.2);
-    font-size: 0.75rem;
-    color: #e2e8f0;
+    border-top: 1px dashed var(--ca-color-border-on-dark);
+    font-size: var(--ca-text-xs);
+    color: var(--ca-color-text-on-dark);
 }
 
 .ca-preview-banner__seo-label {
     font-weight: 600;
-    color: #10b981;
+    color: var(--ca-orange-500);
 }

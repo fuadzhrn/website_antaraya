@@ -23,15 +23,16 @@
 .ca-admin-workflow-status__meta-item {
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
+/* "Website publik masih memakai versi Published" — status perhatian */
 .ca-admin-workflow-status__notice {
     margin: 2px 0 0;
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
     font-weight: 600;
-    color: #7a5a13;
+    color: var(--ca-color-warning);
 }
 
 /* --- Section action bar --------------------------------------------------- */
@@ -42,7 +43,7 @@
     gap: var(--ca-space-3);
     padding-top: var(--ca-space-4);
     margin-top: var(--ca-space-4);
-    border-top: 1px dashed var(--ca-border-color);
+    border-top: 1px dashed var(--ca-color-border);
 }
 
 .ca-admin-section-action-bar form {
@@ -58,19 +59,18 @@
     gap: var(--ca-space-3);
     padding: var(--ca-space-3) var(--ca-space-4);
     margin: 0 0 var(--ca-space-4);
-    background: var(--ca-color-extra-light-gray, #f4f4f2);
-    border-radius: var(--ca-radius-sm, 4px);
+    background: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-left: 4px solid var(--ca-color-info);
+    border-radius: var(--ca-radius-control);
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
 }
 
-.ca-admin-workflow-page-notice span[data-lucide] {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-    color: var(--ca-color-slate);
+.ca-admin-workflow-page-notice .ca-icon {
+    margin-top: 1px;
+    color: var(--ca-color-info);
 }
 
 /* --- Revision history snapshot summary ------------------------------------ */
@@ -78,8 +78,8 @@
 .ca-admin-revision-summary {
     margin: var(--ca-space-2) 0 0;
     padding: var(--ca-space-2) var(--ca-space-3);
-    background: var(--ca-color-extra-light-gray, #f4f4f2);
-    border-radius: var(--ca-radius-sm, 4px);
+    background: var(--ca-bg-alt);
+    border-radius: var(--ca-radius-control);
     max-width: 320px;
 }
 
@@ -94,12 +94,12 @@
 
 .ca-admin-revision-summary__row dt {
     font-weight: 600;
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-admin-revision-summary__row dd {
     margin: 0;
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
     text-align: right;
     word-break: break-word;
 }

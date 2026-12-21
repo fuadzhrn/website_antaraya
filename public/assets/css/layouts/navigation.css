@@ -1,21 +1,24 @@
 /* ==========================================================================
    ANTARAYA — Desktop Navigation (navigation.css)
+   Link navy-900; garis bawah aktif/hover oranye (orange-500 sebagai blok
+   warna dekoratif, bukan teks).
    ========================================================================== */
 
 .ca-navigation__list {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: var(--ca-space-6);
 }
 
 .ca-navigation__link {
     position: relative;
     display: inline-flex;
     align-items: center;
-    padding-block: var(--ca-space-2);
-    color: var(--ca-color-dark-gray);
-    font-size: 14.5px;
+    min-height: var(--ca-control-height);
+    color: var(--ca-navy-900);
+    font-size: 15px;
     font-weight: 500;
+    text-decoration: none;
     white-space: nowrap;
     transition: color var(--ca-transition-fast);
 }
@@ -23,18 +26,18 @@
 .ca-navigation__link::after {
     content: "";
     position: absolute;
-    left: 4px;
-    right: 4px;
-    bottom: -4px;
-    height: 2px;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 3px;
     border-radius: var(--ca-radius-pill);
-    background-color: var(--ca-color-green);
+    background-color: var(--ca-orange-500);
     transform: scaleX(0);
     transition: transform var(--ca-transition-fast);
 }
 
 .ca-navigation__link:hover {
-    color: var(--ca-color-green);
+    color: var(--ca-navy-900);
 }
 
 .ca-navigation__link:hover::after {
@@ -42,19 +45,12 @@
 }
 
 .ca-navigation__link--active {
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
     font-weight: 600;
 }
 
 .ca-navigation__link--active::after {
     transform: scaleX(1);
-    background-color: var(--ca-color-navy);
-}
-
-.ca-navigation__link:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-    border-radius: var(--ca-radius-sm);
 }
 
 /* Desktop-small safety */

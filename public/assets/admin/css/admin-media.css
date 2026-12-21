@@ -32,8 +32,8 @@
 }
 
 .ca-admin-media-card {
-    background-color: var(--ca-color-white);
-    border: 1px solid var(--ca-border-color);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-lg);
     overflow: hidden;
     display: flex;
@@ -45,7 +45,7 @@
     align-items: center;
     justify-content: center;
     aspect-ratio: 4 / 3;
-    background-color: var(--ca-color-extra-light-gray);
+    background-color: var(--ca-bg-alt);
     overflow: hidden;
 }
 
@@ -60,7 +60,7 @@
     display: inline-flex;
     width: 32px;
     height: 32px;
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-admin-media-card__body {
@@ -74,7 +74,7 @@
     font-family: var(--ca-font-ui);
     font-weight: 600;
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-charcoal);
+    color: var(--ca-navy-900);
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -84,7 +84,7 @@
 .ca-admin-media-card__meta {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-xs);
-    color: var(--ca-text-secondary);
+    color: var(--ca-color-text-muted);
     margin: 0;
 }
 
@@ -109,15 +109,15 @@
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
     font-weight: 500;
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
     text-decoration: none;
     padding: 8px 14px;
-    border: 1px solid var(--ca-border-color);
+    border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-md);
 }
 
 .ca-admin-pagination__link:hover {
-    background-color: var(--ca-bg-navy-soft);
+    background-color: var(--ca-navy-50);
 }
 
 .ca-admin-pagination__link.is-disabled {
@@ -128,28 +128,28 @@
 .ca-admin-pagination__info {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-text-secondary);
+    color: var(--ca-color-text-muted);
 }
 
 /* -------------------------------------------------------------------------
    UPLOAD / EDIT FORM
    ------------------------------------------------------------------------- */
 .ca-admin-media-form-card {
-    background-color: var(--ca-color-white);
-    border: 1px solid var(--ca-border-color);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-lg);
     padding: var(--ca-space-6);
     max-width: 640px;
 }
 
 .ca-admin-media-form-card--danger {
-    border-color: rgba(220, 38, 38, 0.25);
+    border-color: var(--ca-color-error);
 }
 
 .ca-admin-media-form-info {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-text-secondary);
+    color: var(--ca-color-text-muted);
     margin: 0 0 var(--ca-space-5);
 }
 
@@ -168,7 +168,7 @@
     margin: 0 0 var(--ca-space-5);
     border-radius: var(--ca-radius-md);
     overflow: hidden;
-    border: 1px solid var(--ca-border-color);
+    border: 1px solid var(--ca-color-border);
     max-width: 320px;
 }
 
@@ -182,9 +182,11 @@
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
     color: var(--ca-color-error);
-    background-color: rgba(220, 38, 38, 0.08);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
+    border-left: 4px solid var(--ca-color-error);
     padding: 12px 14px;
-    border-radius: var(--ca-radius-sm);
+    border-radius: var(--ca-radius-control);
     margin: 0 0 var(--ca-space-4);
 }
 
@@ -201,8 +203,8 @@
     display: grid;
     grid-template-columns: 360px 1fr;
     gap: var(--ca-space-6);
-    background-color: var(--ca-color-white);
-    border: 1px solid var(--ca-border-color);
+    background-color: var(--ca-white);
+    border: 1px solid var(--ca-color-border);
     border-radius: var(--ca-radius-lg);
     padding: var(--ca-space-6);
 }
@@ -210,7 +212,7 @@
 .ca-admin-media-detail__preview {
     border-radius: var(--ca-radius-md);
     overflow: hidden;
-    background-color: var(--ca-color-extra-light-gray);
+    background-color: var(--ca-bg-alt);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -228,7 +230,7 @@
     flex-direction: column;
     align-items: center;
     gap: var(--ca-space-2);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
     padding: var(--ca-space-8);
@@ -254,12 +256,12 @@
     flex-shrink: 0;
     font-family: var(--ca-font-ui);
     font-weight: 600;
-    color: var(--ca-color-charcoal);
+    color: var(--ca-navy-900);
 }
 
 .ca-admin-media-meta dd {
     margin: 0;
-    color: var(--ca-text-secondary);
+    color: var(--ca-color-text-muted);
     word-break: break-all;
 }
 
@@ -278,14 +280,14 @@
     justify-content: space-between;
     gap: var(--ca-space-3);
     padding: 10px 14px;
-    background-color: var(--ca-color-extra-light-gray);
+    background-color: var(--ca-bg-alt);
     border-radius: var(--ca-radius-sm);
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
 }
 
 .ca-admin-media-usage-list__label {
-    color: var(--ca-color-charcoal);
+    color: var(--ca-navy-900);
     font-weight: 500;
 }
 

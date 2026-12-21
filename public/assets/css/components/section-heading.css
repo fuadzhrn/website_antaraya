@@ -22,12 +22,14 @@
     gap: var(--ca-space-2);
 }
 
+/* Garis aksen oranye (motif jalan) — dekoratif, bukan teks */
 .ca-section-heading__eyebrow::before {
     content: "";
     display: inline-block;
-    width: 20px;
-    height: 2px;
-    background-color: var(--ca-color-gold);
+    width: 24px;
+    height: 3px;
+    border-radius: var(--ca-radius-pill);
+    background-color: var(--ca-orange-500);
 }
 
 .ca-section-heading__title {
@@ -35,17 +37,21 @@
 }
 
 .ca-section-heading__description {
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text);
     margin: 0;
 }
 
 /* -------------------------------------------------------------------------
-   THEME — dark (dipakai di atas background navy)
+   THEME — dark (dipakai di atas background navy-900)
    ------------------------------------------------------------------------- */
+.ca-section-heading--dark .ca-section-heading__eyebrow {
+    color: var(--ca-orange-500);
+}
+
 .ca-section-heading--dark .ca-section-heading__title {
-    color: var(--ca-color-white);
+    color: var(--ca-white);
 }
 
 .ca-section-heading--dark .ca-section-heading__description {
-    color: var(--ca-color-light-gray);
+    color: var(--ca-color-text-on-dark);
 }

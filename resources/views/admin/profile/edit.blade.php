@@ -11,7 +11,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-profile.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-profile.css') }}">
 @endpush
 
 @section('content')

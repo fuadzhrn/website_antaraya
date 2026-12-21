@@ -102,46 +102,45 @@
    BACKGROUND
    ------------------------------------------------------------------------- */
 .ca-bg-white {
-    background-color: var(--ca-color-white);
+    background-color: var(--ca-white);
 }
 
 .ca-bg-navy {
-    background-color: var(--ca-color-navy);
+    background-color: var(--ca-navy-900);
 }
 
-.ca-bg-light {
-    background-color: var(--ca-color-extra-light-gray);
+.ca-bg-alt {
+    background-color: var(--ca-bg-alt);
 }
 
-.ca-bg-green-soft {
-    background-color: var(--ca-bg-green-soft);
-}
-
-.ca-bg-gold-soft {
-    background-color: var(--ca-bg-gold-soft);
+.ca-bg-orange-soft {
+    background-color: var(--ca-orange-50);
 }
 
 /* -------------------------------------------------------------------------
-   TEXT COLOR
+   TEXT COLOR — ingat aturan kontras CLAUDE.md bagian 4
    ------------------------------------------------------------------------- */
 .ca-text-navy {
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
 }
 
-.ca-text-green {
-    color: var(--ca-color-green);
+/* Teks oranye kecil di latar putih */
+.ca-text-orange {
+    color: var(--ca-orange-700);
 }
 
-.ca-text-gold {
-    color: var(--ca-color-gold);
+/* Teks oranye BESAR (>= 24px tebal) di latar putih */
+.ca-text-orange-lg {
+    color: var(--ca-orange-600);
 }
 
-.ca-text-slate {
-    color: var(--ca-color-slate);
+/* Angka/teks oranye di atas latar navy-900 SAJA */
+.ca-text-brand-on-dark {
+    color: var(--ca-orange-500);
 }
 
 .ca-text-white {
-    color: var(--ca-color-white);
+    color: var(--ca-white);
 }
 
 /* -------------------------------------------------------------------------
@@ -186,21 +185,21 @@
    SURFACE
    ------------------------------------------------------------------------- */
 .ca-surface {
-    background-color: var(--ca-color-white);
-    border-radius: var(--ca-radius-lg);
+    background-color: var(--ca-white);
+    border-radius: var(--ca-radius-card);
     box-shadow: var(--ca-shadow-sm);
 }
 
 .ca-surface-dark {
-    background-color: var(--ca-color-navy);
-    color: var(--ca-text-inverse);
-    border-radius: var(--ca-radius-lg);
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
+    border-radius: var(--ca-radius-card);
 }
 
 .ca-border {
-    border: 1px solid var(--ca-border-color);
+    border: 1px solid var(--ca-color-border);
 }
 
 .ca-rounded {
-    border-radius: var(--ca-radius-md);
+    border-radius: var(--ca-radius-card);
 }

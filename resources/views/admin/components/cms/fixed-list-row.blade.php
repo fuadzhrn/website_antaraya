@@ -40,7 +40,7 @@
                 {{ $rowIndex === 0 ? 'disabled' : '' }}
                 aria-label="Naikkan urutan item ini"
             >
-                <span data-lucide="arrow-up" aria-hidden="true"></span>
+                <x-icon name="arrow-up" />
             </button>
             <button
                 type="button"
@@ -49,7 +49,7 @@
                 {{ ($rowCount !== null && $rowIndex === $rowCount - 1) ? 'disabled' : '' }}
                 aria-label="Turunkan urutan item ini"
             >
-                <span data-lucide="arrow-down" aria-hidden="true"></span>
+                <x-icon name="arrow-down" />
             </button>
         </div>
     @endif

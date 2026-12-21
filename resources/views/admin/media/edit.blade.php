@@ -12,7 +12,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-media.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-media.css') }}">
 @endpush
 
 @section('content')
@@ -24,7 +24,7 @@
                     <img src="{{ $media->url() }}" alt="{{ $media->alt_text }}">
                 @else
                     <div class="ca-admin-media-detail__missing">
-                        <span data-lucide="image-off" aria-hidden="true"></span>
+                        <x-icon name="image-off" size="24" />
                         <p>File tidak ditemukan di storage.</p>
                     </div>
                 @endif
@@ -163,5 +163,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/admin/js/media-library.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/media-library.js') }}" defer></script>
 @endpush

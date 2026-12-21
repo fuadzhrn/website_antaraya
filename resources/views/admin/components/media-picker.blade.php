@@ -24,7 +24,7 @@
             <span class="ca-admin-media-picker__alt" data-media-picker-alt>{{ $selectedMedia->alt_text }}</span>
         @else
             <span class="ca-admin-media-picker__empty" data-media-picker-empty>
-                <span data-lucide="image" aria-hidden="true"></span>
+                <x-icon name="image" />
                 Belum ada gambar dipilih
             </span>
         @endif
@@ -59,7 +59,7 @@
             <div class="ca-admin-modal__header">
                 <h2 class="ca-admin-modal__title">Pilih Media</h2>
                 <button type="button" class="ca-admin-modal__close" data-media-picker-close aria-label="Tutup pemilih media">
-                    <span data-lucide="x" aria-hidden="true"></span>
+                    <x-icon name="x" />
                 </button>
             </div>
 

@@ -16,7 +16,7 @@
         aria-expanded="true"
         aria-controls="admin-sidebar"
     >
-        <span data-lucide="panel-left" aria-hidden="true"></span>
+        <x-icon name="panel-left" />
     </button>
 
     <div class="ca-admin-topbar__titles">

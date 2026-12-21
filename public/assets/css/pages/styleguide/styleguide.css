@@ -1,0 +1,56 @@
+/* ==========================================================================
+   ANTARAYA — Styleguide (pages/styleguide/styleguide.css)
+   Gaya umum halaman /_styleguide (lokal saja).
+   ========================================================================== */
+
+.ca-styleguide-section .ca-section-heading {
+    margin-bottom: var(--ca-space-10);
+}
+
+.ca-styleguide-section__title {
+    margin: var(--ca-space-10) 0 var(--ca-space-4);
+}
+
+.ca-styleguide-section code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 0.9em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background-color: var(--ca-navy-50);
+    border: 1px solid var(--ca-navy-100);
+    color: var(--ca-navy-900);
+}
+
+/* Tipografi */
+.ca-styleguide-type {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-6);
+}
+
+.ca-styleguide-type__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ca-space-2);
+    padding-bottom: var(--ca-space-6);
+    border-bottom: 1px solid var(--ca-color-border);
+}
+
+.ca-styleguide-type__row p {
+    margin: 0;
+}
+
+.ca-styleguide-type__meta {
+    font-family: var(--ca-font-ui);
+    font-size: var(--ca-text-xs);
+    font-weight: 600;
+    color: var(--ca-color-text-muted);
+}
+
+/* Form */
+.ca-styleguide-form {
+    padding: var(--ca-space-8);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+    background-color: var(--ca-white);
+}

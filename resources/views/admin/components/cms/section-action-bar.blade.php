@@ -22,7 +22,7 @@
 
 <div class="ca-admin-section-action-bar">
     <a href="{{ $previewUrl }}" target="_blank" rel="noopener noreferrer" class="ca-admin-btn ca-admin-btn--outline ca-admin-btn--sm">
-        <span class="ca-admin-btn__icon" data-lucide="eye" aria-hidden="true"></span>
+        <x-icon name="eye" class="ca-admin-btn__icon" />
         Preview Halaman
     </a>
 
@@ -52,7 +52,7 @@
     @endif
 
     <a href="{{ route('admin.content.revisions.index', ['page' => $page->slug, 'sectionKey' => $sectionKey]) }}" class="ca-admin-btn ca-admin-btn--ghost ca-admin-btn--sm">
-        <span class="ca-admin-btn__icon" data-lucide="history" aria-hidden="true"></span>
+        <x-icon name="history" class="ca-admin-btn__icon" />
         Riwayat Revisi
     </a>
 </div>

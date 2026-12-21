@@ -44,11 +44,17 @@ yang dijadikan fondasi. Backup CarAsset asli ada di luar folder ini dan **tidak 
 - `route:list`, `view:cache`, `config:cache`, `php artisan test`, dan `npm run build` lulus.
 
 **Sisa pekerjaan yang sudah diketahui:**
-- Belum ada file terjemahan `lang/id` → pesan validasi tampil sebagai key mentah
-  (mis. `validation.email`). Akan diperbaiki dengan paket `laravel-lang`.
-- Vite + Tailwind sudah terpasang dan bisa build, tetapi layout belum memakai `@vite`.
-  `vite.config.js` masih memakai font Instrument Sans.
-- Ikon Lucide dimuat dari `unpkg.com/lucide@latest` tanpa versi dan tanpa SRI.
+- ~~Belum ada file terjemahan `lang/id` → pesan validasi tampil sebagai key mentah
+  (mis. `validation.email`). Akan diperbaiki dengan paket `laravel-lang`.~~
+  **Selesai (Tahap 2):** `laravel-lang/common` (dev) + `lang/id`.
+- ~~Vite + Tailwind masih terpasang (sisa template Laravel) tetapi tidak dipakai. Diputuskan
+  untuk DIHAPUS di Tahap 2; aset tetap di `public/assets/`.~~ **Selesai (Tahap 2).**
+- ~~Ikon Lucide dimuat dari `unpkg.com/lucide@latest` tanpa versi dan tanpa SRI.~~
+  **Selesai (Tahap 2):** ikon disalin dari `lucide-static` ke `public/assets/icons/`,
+  ditampilkan dengan `<x-icon>` / `<x-brand-icon>` tanpa JavaScript.
+- Pesan validasi Pengaturan Website sudah berbahasa Indonesia, tetapi nama atributnya masih
+  mentah (mis. "Settings.contact.email harus berupa alamat surel yang valid"). Perlu
+  `attributes()` di `UpdateSiteSettingsRequest` yang membaca label dari `config/site-settings.php`.
 - Script pratinjau untuk komponen admin `cms/numeric-field` ikut terhapus bersama
   `admin-simulation-editor.js`, sehingga perlu dipasang ulang saat variabel kemitraan dibuat.
 - Endpoint `POST /konsultasi` masih ada, tetapi `config/contact-form.php` →
@@ -64,9 +70,17 @@ yang dijadikan fondasi. Backup CarAsset asli ada di luar folder ini dan **tidak 
 - **Backend:** Laravel 13, PHP 8.3 di lokal (production direncanakan PHP 8.4),
   SQLite di lokal (production direncanakan MySQL/MariaDB).
 - **Lingkungan lokal:** Laragon di Windows.
-- **Frontend:** Blade + CSS manual dengan metodologi BEM (prefix kelas `ca-`) di
-  `public/assets/css/`, dan vanilla JS di `public/assets/js/`. Tidak memakai Livewire,
-  Alpine, jQuery, atau Bootstrap. Prefix `ca-` sengaja dipertahankan.
+- **Frontend:** Blade + CSS manual dengan metodologi BEM (prefix kelas `ca-`) dan vanilla JS.
+  **Semua CSS, JS, font, ikon, dan gambar tinggal di `public/assets/`**, dimuat langsung
+  dengan `<link>`/`<script>` + penanda versi `?v=`. **Tidak memakai Vite, Tailwind, Livewire,
+  Alpine, jQuery, atau Bootstrap.** Prefix `ca-` sengaja dipertahankan.
+- **npm** hanya dipakai sebagai alat pengunduh aset (font dari `@fontsource`, ikon dari
+  `lucide-static` dan `simple-icons`) lewat `npm run assets:copy`, yang menyalin file yang
+  dibutuhkan ke `public/assets/`. Hasil salinan ikut di-commit; `node_modules` tidak dibutuhkan
+  di server.
+- **Blade dipecah per section** (lihat bagian 5A): satu section = satu file Blade, plus satu
+  file CSS bila section itu butuh gaya sendiri, plus satu form admin. Tujuannya agar mudah
+  diedit dan rapi.
 - **Panel admin:** CMS custom (bukan Filament) di `/admin`.
 
 ### Mesin CMS (pertahankan, jangan ditulis ulang)
@@ -101,19 +115,109 @@ baru dibangun.
 
 ---
 
-## 4. Identitas visual
+## 4. Identitas visual (FINAL, sudah disetujui)
 
-- **Warna:** navy `#171F4D` (utama), oranye `#F37121` (aksen dan semua tombol CTA).
-  Palet lama CarAsset (navy `#0F172A`, hijau `#16A34A`, emas `#D4AF37`) harus diganti seluruhnya.
-- **Font:** Nexa (Dark untuk judul, Regular untuk teks) jika lisensi webfont tersedia.
-  Jika belum, gunakan pengganti sementara yang di-host sendiri (keputusan menyusul).
-- **Logo:** logo ANTARAYA dengan tagline "Jalur Mitra Dapat Armada". File asli menyusul dari klien.
-- **Arah desain:** tegas dan bernuansa logistik. Foto armada bermerek ANTARAYA menjadi visual
-  utama, angka penting (70%, mulai Rp7,5 juta) tampil menonjol, dan motif lengkungan jalan oranye
-  dari logo dipakai sebagai elemen grafis. Kerangka layout boleh mengikuti CarAsset, tetapi
-  tampilannya harus jelas berbeda.
-- **Aksesibilitas:** teks rata kiri (jangan justify, terutama di mobile), kontras teks
-  cukup tinggi, ukuran teks nyaman dibaca.
+Palet lama CarAsset (navy `#0F172A`, hijau `#16A34A`, emas `#D4AF37`) harus hilang seluruhnya.
+Jangan memakai warna di luar tabel ini.
+
+### Warna
+
+| Token | Hex | Dipakai untuk |
+|---|---|---|
+| `navy-900` | `#171F4D` | Warna utama: judul, teks penting, section gelap (pita angka, CTA penutup, footer) |
+| `navy-800` | `#2A3470` | Garis/border di atas latar navy |
+| `navy-600` | `#4A5080` | Teks isi (body) di latar putih, kontras 7,6:1 |
+| `navy-200` | `#D5D8EA` | Teks sekunder di atas latar navy |
+| `navy-100` | `#E4E6F1` | Border dan garis pemisah di latar putih |
+| `navy-50` | `#F4F5FA` | Latar section alternatif, latar chip ikon informasi |
+| `blue-logo` | `#005890` | Link teks dan status informasi |
+| `orange-500` | `#F37121` | Warna brand: blok warna, ikon, angka di atas navy, motif jalan. BUKAN untuk teks di latar putih |
+| `orange-600` | `#E8620F` | Teks oranye BESAR saja (≥ 24px tebal), mis. sorotan headline |
+| `orange-700` | `#C2410C` | Latar tombol utama, teks oranye kecil (label, eyebrow), kontras 5,2:1 |
+| `orange-800` | `#9A3412` | Hover tombol utama |
+| `orange-100` | `#FFE2CC` | Border chip oranye |
+| `orange-50` | `#FFF3EB` | Latar chip ikon keunggulan |
+| `success` | `#15803D` | Pesan sukses formulir |
+| `error` | `#B91C1C` | Pesan error formulir |
+| `white` | `#FFFFFF` | Latar utama (dominan ±60% halaman) |
+
+**Aturan kontras (wajib):**
+- Teks putih TIDAK BOLEH di atas `orange-500` (kontras hanya 2,9:1).
+- Teks oranye kecil di latar putih memakai `orange-700`; teks oranye besar memakai `orange-600`.
+- Angka/teks `orange-500` boleh di atas `navy-900` (kontras 5,4:1).
+- Komposisi halaman: ±60% putih, ±30% navy, ±10% oranye.
+
+### Tombol
+
+| Varian | Latar | Teks | Border | Hover |
+|---|---|---|---|---|
+| `primary` | `orange-700` | putih | — | latar `orange-800` |
+| `secondary` | putih | `navy-900` | 1,5px `navy-900` | latar `navy-50` |
+| `secondary-on-dark` | transparan | putih | 1,5px putih | latar putih 10% |
+| `link` | — | `blue-logo` | — | garis bawah |
+
+Semua tombol: radius 10px, tinggi minimal 44px, teks Plus Jakarta Sans 600.
+Focus ring: outline 3px `navy-900` dengan offset 2px (di latar navy: outline 3px putih).
+
+### Font
+
+Font Google Fonts, diambil lewat paket npm `@fontsource` lalu file `.woff2`-nya disalin ke
+`public/assets/fonts/{montserrat,plus-jakarta-sans}/` dan dideklarasikan dengan `@font-face`
+di `public/assets/css/base/fonts.css` (`font-display: swap`). Tidak dimuat dari server Google.
+Hanya subset `latin` dan ketebalan di bawah ini.
+
+| Peran | Font | Ketebalan |
+|---|---|---|
+| Judul (h1–h3, angka besar) | Montserrat | 700, 800 |
+| Teks isi, tombol, form, UI | Plus Jakarta Sans | 400, 500, 600 |
+
+Fallback stack: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
+Nexa tidak dipakai kecuali klien kelak memberikan lisensi webfont.
+
+### Ikon
+
+- **Lucide** dari paket npm `lucide-static` (versi dikunci di `package-lock.json`). Hanya ikon
+  yang dipakai yang disalin ke `public/assets/icons/lucide/{nama}.svg` (daftarnya di
+  `scripts/copy-assets.mjs`). Ditampilkan dengan komponen Blade `<x-icon name="truck" />`
+  yang menyisipkan SVG inline, tanpa JavaScript. `stroke-width` 1,75, ukuran 20px (inline)
+  atau 24px (chip).
+- Chip ikon keunggulan: kotak 52px, radius 12px, latar `orange-50`, ikon `orange-700`.
+  Chip ikon informasi: latar `navy-50`, ikon `navy-900`.
+- **Logo merek** (WhatsApp, Instagram, Facebook, YouTube): SVG dari **Simple Icons** (CC0),
+  disalin ke `public/assets/icons/brands/{nama}.svg`, ditampilkan dengan
+  `<x-brand-icon name="whatsapp" />`. Tidak dimuat dari CDN.
+- Tidak memakai emoji sebagai ikon.
+
+### Bentuk & lain-lain
+
+- Radius: tombol/input 10px, kartu 16px, chip ikon 12px.
+- Bayangan sangat tipis, hanya untuk kartu yang perlu terangkat.
+- Teks rata kiri (jangan justify), kecuali judul/hero yang memang rata tengah.
+- Desain mobile-first; target sentuh minimal 44px.
+
+### Logo & aset statis
+
+| File | Lokasi | Dipakai untuk |
+|---|---|---|
+| `logo-horizontal.png` | `public/assets/images/brand/` | Header (latar putih), tinggi 48px desktop / 40px mobile |
+| `logo-on-dark.png` | `public/assets/images/brand/` | Footer & latar navy (versi sementara, menunggu file resmi) |
+| `favicon.png` (512px) | `public/assets/images/brand/` | Favicon PNG |
+| `apple-touch-icon.png` | `public/assets/images/brand/` | Ikon saat disimpan di layar HP |
+| `favicon.ico` | `public/` | Favicon tab browser |
+| `pickup.webp`, `blind-van.webp`, `mobil-box.webp`, `driver-bongkar-muat.webp` | `public/assets/images/fleet/` | Armada (sementara, nanti lewat Media Library) |
+
+Gambar armada wajib disertai keterangan "Visual armada merupakan ilustrasi" dan ditampilkan
+selebar maksimal ±400px (resolusi sumber terbatas).
+
+### Arah desain
+
+- Latar putih dominan. Navy sebagai blok penjangkar kepercayaan, oranye untuk aksi.
+- **Hero Beranda:** teks rata tengah, tiga armada (pick up, blind van, mobil box) berjajar di
+  atas "jalan" navy bergaris putih dengan lengkungan oranye dari logo di belakangnya. Seluruh
+  hero (header + teks + tombol + armada) harus muat di layar pertama tanpa scroll:
+  tinggi `100svh` dikurangi header, minimum 560px, maksimum 820px. Pita angka navy dimulai
+  tepat di bawah hero.
+- Mockup rujukan: canvas desain "ANTARAYA — Hero Beranda".
 
 ---
 
@@ -282,8 +386,46 @@ dipakai ulang, bukan disalin per halaman. Kontennya tetap tersimpan per halaman.
 | Konten fallback | `config/content/{slug}.php` |
 | Presenter halaman | `app/Presenters/Pages/{Slug}Presenter.php` (StudlyCase, mis. `HowItWorksPresenter`) |
 | Validasi section | satu class per halaman: `app/Http/Requests/Admin/Pages/Update{Slug}SectionRequest.php` |
-| CSS section | satu file per section, nama = `{section-key}`, di folder `pages/{slug}/` (lokasi akhir mengikuti keputusan Vite di Tahap 2) |
-| JS halaman | `pages/{slug}/{fitur}.js` (mis. `pages/schemes/calculator.js`) |
+| CSS global publik | `public/assets/css/{base,layouts,components,responsive}/*.css`, dimuat di `layouts/app.blade.php` |
+| CSS halaman | `public/assets/css/pages/{slug}/{slug}.css` (gaya umum halaman, bila perlu) |
+| CSS section | `public/assets/css/pages/{slug}/{section-key}.css`, dimuat lewat `@push('styles')` di view halaman, hanya untuk section yang butuh gaya sendiri |
+| CSS admin | `public/assets/admin/css/*.css` |
+| JS global | `public/assets/js/global/*.js` |
+| JS halaman | `public/assets/js/pages/{slug}/{fitur}.js` (mis. `public/assets/js/pages/schemes/calculator.js`), dimuat lewat `@push('scripts')` |
+| Font | `public/assets/fonts/{family}/*.woff2` + `public/assets/css/base/fonts.css` |
+| Ikon Lucide | `public/assets/icons/lucide/{nama}.svg` → `<x-icon>` |
+| Ikon merek | `public/assets/icons/brands/{nama}.svg` → `<x-brand-icon>` |
+| Penanda versi aset | helper `asset_v('assets/css/...')` = `asset()` + `?v={filemtime}`; semua `<link>`/`<script>` aset lokal wajib memakainya |
+
+**Prinsip "satu section, satu file":**
+
+```
+resources/views/pages/schemes/
+├── index.blade.php                ← hanya @extends, @push CSS/JS, dan @include section berurutan
+└── sections/
+    ├── page-header.blade.php      ← (atau komponen berulang x-sections.page-header)
+    ├── concepts.blade.php
+    ├── fee-table.blade.php
+    ├── calculator.blade.php
+    ├── disclaimer.blade.php
+    ├── bi-checking.blade.php
+    └── closing-cta.blade.php
+
+public/assets/css/pages/schemes/
+├── concepts.css
+├── fee-table.css
+└── calculator.css                 ← hanya section yang butuh gaya sendiri
+
+public/assets/js/pages/schemes/
+└── calculator.js
+```
+
+- `index.blade.php` tidak berisi markup section; isinya hanya susunan `@include`, sehingga
+  urutan section terlihat dalam satu layar.
+- Setiap section dibungkus `@if ($data['is_active'])` dan diberi `id="{section-key}"`.
+- Satu file Blade section idealnya < 150 baris. Bagian yang berulang di dalam section
+  (mis. satu kartu) dipecah menjadi komponen di `resources/views/components/`.
+- Header, footer, navigasi, tombol WhatsApp melayang tetap di `resources/views/partials/`.
 | Anchor | `#{section-key}` (mis. `/skema-simulasi#calculator`) |
 
 ---
@@ -352,8 +494,9 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
 ## 8. Rencana tahapan
 
 1. ~~Bersih-bersih salinan CarAsset~~ (selesai)
-2. Identitas visual: token warna, font, logo & favicon, warna admin, layout memakai Vite,
-   Lucide dikunci versinya atau di-host sendiri, terjemahan `lang/id`
+2. Identitas visual: token warna, font & ikon self-hosted di `public/assets/`, komponen tombol
+   & ikon, logo & favicon, warna admin, penanda versi aset, hapus Vite/Tailwind, terjemahan
+   `lang/id`, halaman `/_styleguide` (lokal)
 3. Variabel kemitraan di site settings + service rumus + unit test + audit log
 4. Refactor kerangka CMS (controller generik + presenter per halaman), lalu bangun halaman
    berurutan: Beranda → Skema & Simulasi → Daftar Mitra → Pilihan Armada → Cara Kerja →

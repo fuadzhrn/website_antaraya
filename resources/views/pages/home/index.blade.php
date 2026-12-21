@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-{{-- Placeholder Beranda (Tahap 1). Diganti dengan section ANTARAYA di tahap berikutnya. --}}
+{{-- Placeholder Beranda (Tahap 2: memakai token identitas visual baru).
+     Diganti dengan section ANTARAYA (hero, key-figures, ...) di Tahap 4. --}}
 @section('body-class', 'ca-page ca-page--home')
 
 @php
@@ -9,7 +10,7 @@
 @endphp
 
 @section('content')
-    <section class="ca-page-shell ca-bg-navy">
+    <section class="ca-page-shell ca-bg-navy ca-on-dark">
         <div class="ca-container ca-page-shell__content">
             <x-section-heading
                 tag="h1"

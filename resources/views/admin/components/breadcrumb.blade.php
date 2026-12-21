@@ -11,7 +11,7 @@
                 @endif
 
                 @unless ($loop->last)
-                    <span class="ca-admin-breadcrumb__separator" data-lucide="chevron-right" aria-hidden="true"></span>
+                    <x-icon name="chevron-right" class="ca-admin-breadcrumb__separator" />
                 @endunless
             </li>
         @endforeach

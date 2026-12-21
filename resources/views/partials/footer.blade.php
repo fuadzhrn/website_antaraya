@@ -2,7 +2,7 @@
     $brandName = $siteSettings['brand.name'] ?? 'ANTARAYA';
     $brandTagline = $siteSettings['brand.tagline'] ?? 'Jalur Mitra Dapat Armada';
     $logoOnDarkSrc = $siteLogoOnDarkUrl ?? (file_exists(public_path('assets/images/brand/logo-on-dark.png'))
-        ? asset('assets/images/brand/logo-on-dark.png')
+        ? asset_v('assets/images/brand/logo-on-dark.png')
         : null);
 
     $footerDescription = $siteSettings['footer.description'] ?? null;
@@ -18,7 +18,7 @@
     $address = $siteSettings['contact.address'] ?? null;
 @endphp
 
-<footer class="ca-footer">
+<footer class="ca-footer ca-on-dark">
     <div class="ca-container ca-footer__grid">
         <div class="ca-footer__brand">
             @if ($logoOnDarkSrc)
@@ -26,6 +26,8 @@
                     src="{{ $logoOnDarkSrc }}"
                     alt="{{ $siteLogoOnDarkAlt ?? $brandName }}"
                     class="ca-footer__logo"
+                    height="48"
+                    loading="lazy"
                 >
             @else
                 {{-- Logo ANTARAYA diunggah lewat Pengaturan Website (atau public/assets/images/brand/logo-on-dark.png) --}}
@@ -51,19 +53,19 @@
             <ul class="ca-footer__links ca-list-reset">
                 @if ($whatsappUrl)
                     <li class="ca-footer__contact-item">
-                        <span class="ca-footer__contact-icon" data-lucide="phone" aria-hidden="true"></span>
+                        <x-brand-icon name="whatsapp" class="ca-footer__contact-icon" />
                         <span>WhatsApp: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="ca-footer__link">{{ $whatsapp }}</a></span>
                     </li>
                 @endif
                 @if ($email)
                     <li class="ca-footer__contact-item">
-                        <span class="ca-footer__contact-icon" data-lucide="mail" aria-hidden="true"></span>
+                        <x-icon name="mail" class="ca-footer__contact-icon" />
                         <span>Email: <a href="mailto:{{ $email }}" class="ca-footer__link">{{ $email }}</a></span>
                     </li>
                 @endif
                 @if ($address)
                     <li class="ca-footer__contact-item">
-                        <span class="ca-footer__contact-icon" data-lucide="map-pin" aria-hidden="true"></span>
+                        <x-icon name="map-pin" class="ca-footer__contact-icon" />
                         <span>{{ $address }}</span>
                     </li>
                 @endif

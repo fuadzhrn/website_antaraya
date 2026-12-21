@@ -24,7 +24,7 @@
     class="ca-admin-btn ca-admin-btn--{{ $variant }} ca-admin-btn--sm"
     data-confirm-dialog-open="{{ $id }}"
 >
-    <span class="ca-admin-btn__icon" data-lucide="{{ $triggerIcon }}" aria-hidden="true"></span>
+    <x-icon :name="$triggerIcon" class="ca-admin-btn__icon" />
     {{ $triggerLabel }}
 </button>
 
@@ -33,7 +33,7 @@
         <div class="ca-admin-modal__header">
             <h2 class="ca-admin-modal__title" id="{{ $id }}-title">{{ $title }}</h2>
             <button type="button" class="ca-admin-modal__close" data-confirm-dialog-close aria-label="Tutup">
-                <span data-lucide="x" aria-hidden="true"></span>
+                <x-icon name="x" />
             </button>
         </div>
 

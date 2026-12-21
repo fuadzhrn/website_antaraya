@@ -1,34 +1,30 @@
 /* ==========================================================================
    ANTARAYA — Header (header.css)
+   Header selalu berlatar putih dengan logo-horizontal.png
+   (tinggi 48px desktop / 40px mobile — CLAUDE.md bagian 4).
    ========================================================================== */
 
 .ca-header {
     position: sticky;
     top: 0;
     z-index: var(--ca-z-sticky);
-    background-color: var(--ca-color-white);
-    border-bottom: 1px solid var(--ca-border-color);
-    transition: box-shadow var(--ca-transition-base), border-color var(--ca-transition-base);
+    background-color: var(--ca-white);
+    border-bottom: 1px solid var(--ca-color-border);
+    transition: box-shadow var(--ca-transition-base);
 }
 
 .ca-header--scrolled {
     box-shadow: var(--ca-shadow-sm);
-    border-bottom-color: var(--ca-color-light-gray);
 }
 
 /* `.ca-header` establishes its own stacking context (position:sticky +
    z-index), so `.ca-header__nav-panel`'s z-index (--ca-z-modal, see
    below) is only ever compared against OTHER elements inside that same
    context — never against `.ca-header__overlay`, which is a sibling of
-   <header> living in the outer/body-level context. Left as-is, the
-   overlay (--ca-z-overlay, 300) painted above the header's own level
-   (--ca-z-sticky, 200) and silently intercepted every tap on the nav
-   links, even though the panel "looked" open and correctly styled.
-   Elevating the header itself above the overlay only while the menu is
-   open brings its whole subtree — including the trapped nav panel —
-   above the overlay in the outer context too. Confirmed the actual bug
-   (not a hunch) via document.elementFromPoint() on a real synthesized
-   tap: it returned .ca-header__overlay, not the link, before this fix. */
+   <header> living in the outer/body-level context. Elevating the header
+   itself above the overlay only while the menu is open brings its whole
+   subtree — including the nav panel — above the overlay too (otherwise
+   the overlay silently intercepts every tap on the nav links). */
 .ca-header--menu-open {
     z-index: var(--ca-z-modal);
 }
@@ -38,69 +34,22 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--ca-space-8);
-    height: 80px;
-}
-
-/* -------------------------------------------------------------------------
-   OVERLAY (khusus Home) — header transparan di atas Hero, tetap 80px,
-   tanpa layout shift saat berubah menjadi solid setelah discroll.
-   ------------------------------------------------------------------------- */
-.ca-header--overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-}
-
-.ca-header--overlay:not(.ca-header--scrolled) {
-    background-color: transparent;
-    border-bottom-color: transparent;
+    height: var(--ca-header-height);
 }
 
 /* -------------------------------------------------------------------------
    BRAND / LOGO
    ------------------------------------------------------------------------- */
 .ca-header__brand {
-    position: relative;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-}
-
-.ca-header__logo {
-    display: inline-flex;
-    align-items: center;
-}
-
-.ca-header__logo--solid {
-    opacity: 1;
-    transition: opacity var(--ca-transition-base);
-}
-
-.ca-header__logo--transparent {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--ca-transition-base);
-}
-
-.ca-header--overlay:not(.ca-header--scrolled) .ca-header__logo--solid {
-    opacity: 0;
-}
-
-.ca-header--overlay:not(.ca-header--scrolled) .ca-header__logo--transparent {
-    opacity: 1;
-    pointer-events: auto;
+    text-decoration: none;
 }
 
 .ca-header__logo-image {
-    height: 36px;
+    height: 48px;
     width: auto;
-    /* Diperbesar secara visual tanpa mengubah ruang layout (flex header
-       tetap menghitung box asli 36px) — sibling (nav, CTA) tidak bergeser. */
-    transform: scale(1.3);
-    transform-origin: left center;
 }
 
 .ca-header__logo-fallback {
@@ -113,14 +62,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--ca-radius-sm);
-    background-color: var(--ca-color-navy);
-    color: var(--ca-color-white);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--ca-radius-control);
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
     font-family: var(--ca-font-heading);
-    font-weight: 700;
-    font-size: var(--ca-text-sm);
+    font-weight: 800;
+    font-size: var(--ca-text-base);
 }
 
 .ca-header__logo-fallback-text {
@@ -131,62 +80,17 @@
 
 .ca-header__logo-fallback-name {
     font-family: var(--ca-font-heading);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--ca-text-lg);
-    color: var(--ca-color-navy);
+    color: var(--ca-navy-900);
 }
 
 .ca-header__logo-fallback-tagline {
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
-/* Fallback logo terang — dipakai di atas Hero Home (background gelap) */
-.ca-header__logo-fallback--on-dark .ca-header__logo-fallback-mark {
-    background-color: var(--ca-color-white);
-    color: var(--ca-color-navy);
-}
-
-.ca-header__logo-fallback--on-dark .ca-header__logo-fallback-name {
-    color: var(--ca-color-white);
-}
-
-.ca-header__logo-fallback--on-dark .ca-header__logo-fallback-tagline {
-    color: rgba(255, 255, 255, 0.75);
-}
-
-/* -------------------------------------------------------------------------
-   NAVIGASI — warna terang khusus saat header transparan di atas Hero Home.
-   Setiap rule ini WAJIB juga menyertakan :not(.ca-header--menu-open) —
-   begitu mobile nav panel terbuka, header selalu tampil solid (lihat
-   aturan .ca-header--overlay.ca-header--menu-open di bawah), sehingga
-   teks link HARUS ikut kembali ke warna solid (dark-gray/navy/gold),
-   bukan warna terang transparan yang tidak terbaca di atas panel putih.
-   ------------------------------------------------------------------------- */
-.ca-header--overlay:not(.ca-header--scrolled):not(.ca-header--menu-open) .ca-navigation__link {
-    color: rgba(255, 255, 255, 0.92);
-}
-
-.ca-header--overlay:not(.ca-header--scrolled):not(.ca-header--menu-open) .ca-navigation__link:hover {
-    color: var(--ca-color-green);
-}
-
-.ca-header--overlay:not(.ca-header--scrolled):not(.ca-header--menu-open) .ca-navigation__link--active {
-    color: var(--ca-color-gold);
-}
-
-.ca-header--overlay:not(.ca-header--scrolled):not(.ca-header--menu-open) .ca-navigation__link--active::after {
-    background-color: var(--ca-color-gold);
-}
-
-.ca-header--overlay:not(.ca-header--scrolled):not(.ca-header--menu-open) .ca-navigation__link:focus-visible {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
-}
-
-/* -------------------------------------------------------------------------
-   ACTIONS
-   ------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------
    DESKTOP-SMALL SAFETY (bukan breakpoint mobile)
    ------------------------------------------------------------------------- */
@@ -213,37 +117,9 @@
     margin-left: auto;
     background: none;
     border: none;
-    border-radius: var(--ca-radius-sm);
-    color: var(--ca-color-navy);
+    border-radius: var(--ca-radius-control);
+    color: var(--ca-navy-900);
     cursor: pointer;
-}
-
-.ca-header--overlay:not(.ca-header--scrolled):not(.ca-header--menu-open) .ca-header__menu-toggle {
-    color: var(--ca-color-white);
-}
-
-/* Added by mobile-navigation.js while the panel is open, so the header
-   over a transparent Hero (Home) switches to its solid appearance —
-   otherwise a navy close icon would sit on a navy background. This is a
-   dedicated class (not header-scroll.js's own .ca-header--scrolled) so
-   the two scripts never fight over the same class. */
-.ca-header--overlay.ca-header--menu-open {
-    background-color: var(--ca-color-white);
-    border-bottom-color: var(--ca-color-light-gray);
-}
-
-.ca-header--overlay.ca-header--menu-open .ca-header__logo--solid {
-    opacity: 1;
-}
-
-.ca-header--overlay.ca-header--menu-open .ca-header__logo--transparent {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.ca-header__menu-toggle:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
 }
 
 .ca-header__menu-icon {
@@ -260,7 +136,7 @@
 }
 
 .ca-header__menu-toggle.is-active .ca-header__menu-icon--close {
-    display: inline-flex;
+    display: inline-block;
 }
 
 /* -------------------------------------------------------------------------
@@ -269,6 +145,10 @@
    dari mobile-navigation.js).
    ------------------------------------------------------------------------- */
 @media (max-width: 1023px) {
+    .ca-header__logo-image {
+        height: 40px;
+    }
+
     .ca-header__menu-toggle {
         display: inline-flex;
     }
@@ -277,10 +157,8 @@
         /* Positioned via `right` (never `transform`) — a position:fixed
            element offset with `transform: translateX()` still contributes
            to the document's horizontal scrollable area in Chromium/WebKit
-           even while visually off-screen, which was causing a real
-           horizontal-scroll bug on every page. -400px is comfortably wider
-           than the panel's own max width (360px), so it is always fully
-           off-screen regardless of the min(85vw, 360px) computed width. */
+           even while visually off-screen. -400px is comfortably wider than
+           the panel's own max width (360px). */
         position: fixed;
         top: 0;
         right: -400px;
@@ -291,8 +169,8 @@
         align-items: flex-start;
         gap: var(--ca-space-8);
         width: min(85vw, 360px);
-        padding: calc(80px + env(safe-area-inset-top, 0px) + var(--ca-space-8)) var(--ca-space-6) calc(var(--ca-space-8) + env(safe-area-inset-bottom, 0px));
-        background-color: var(--ca-color-white);
+        padding: calc(var(--ca-header-height) + env(safe-area-inset-top, 0px) + var(--ca-space-6)) var(--ca-space-6) calc(var(--ca-space-8) + env(safe-area-inset-bottom, 0px));
+        background-color: var(--ca-white);
         box-shadow: var(--ca-shadow-lg);
         overflow-y: auto;
         visibility: hidden;
@@ -357,7 +235,7 @@
         position: fixed;
         inset: 0;
         z-index: var(--ca-z-overlay);
-        background-color: rgba(15, 23, 42, 0.5);
+        background-color: var(--ca-overlay-dark);
         opacity: 0;
         pointer-events: none;
         transition: opacity var(--ca-transition-base);

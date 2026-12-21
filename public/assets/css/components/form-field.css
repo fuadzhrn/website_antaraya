@@ -20,16 +20,21 @@
     color: var(--ca-color-error);
 }
 
+/* Border input memakai navy-600 (bukan navy-100) agar batas kontrol
+   terlihat jelas — WCAG 1.4.11 meminta kontras >= 3:1 untuk batas
+   komponen UI. Garis pemisah biasa tetap navy-100. */
 .ca-field__control {
     width: 100%;
+    min-height: var(--ca-control-height);
     padding: var(--ca-space-3) var(--ca-space-4);
-    border: 1px solid var(--ca-border-color);
-    border-radius: var(--ca-radius-sm);
-    background-color: var(--ca-color-white);
-    color: var(--ca-color-charcoal);
+    border: 1px solid var(--ca-navy-600);
+    border-radius: var(--ca-radius-control);
+    background-color: var(--ca-white);
+    color: var(--ca-navy-900);
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-base);
-    transition: border-color var(--ca-transition-fast), box-shadow var(--ca-transition-fast);
+    line-height: var(--ca-leading-normal);
+    transition: border-color var(--ca-transition-fast);
 }
 
 textarea.ca-field__control {
@@ -38,18 +43,23 @@ textarea.ca-field__control {
 }
 
 .ca-field__control::placeholder {
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
+}
+
+.ca-field__control:hover {
+    border-color: var(--ca-navy-900);
 }
 
 .ca-field__control:focus-visible {
-    outline: none;
-    border-color: var(--ca-color-green);
-    box-shadow: var(--ca-shadow-focus);
+    border-color: var(--ca-navy-900);
+    outline: var(--ca-focus-ring);
+    outline-offset: var(--ca-focus-offset);
 }
 
 .ca-field__control:disabled {
-    background-color: var(--ca-color-extra-light-gray);
-    color: var(--ca-color-slate);
+    background-color: var(--ca-bg-alt);
+    border-color: var(--ca-navy-200);
+    color: var(--ca-color-text-muted);
     cursor: not-allowed;
 }
 
@@ -65,13 +75,14 @@ textarea.ca-field__control {
     margin: 0;
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-field__error {
     margin: 0;
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
+    font-weight: 500;
     color: var(--ca-color-error);
 }
 
@@ -98,13 +109,12 @@ textarea.ca-field__control {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    accent-color: var(--ca-color-green);
+    accent-color: var(--ca-orange-700);
 }
 
 .ca-field__checkbox-input:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-    border-radius: var(--ca-radius-sm);
+    outline: var(--ca-focus-ring);
+    outline-offset: var(--ca-focus-offset);
 }
 
 .ca-field__checkbox-input[aria-invalid="true"] {
@@ -113,7 +123,7 @@ textarea.ca-field__control {
 }
 
 .ca-field__checkbox-text {
-    color: var(--ca-color-charcoal);
+    color: var(--ca-color-text);
     font-size: var(--ca-text-sm);
     line-height: var(--ca-leading-normal);
 }

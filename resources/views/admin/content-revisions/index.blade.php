@@ -13,7 +13,7 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-content-workflow.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-content-workflow.css') }}">
 @endpush
 
 @php
@@ -136,5 +136,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/admin/js/admin-content-workflow.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-content-workflow.js') }}" defer></script>
 @endpush

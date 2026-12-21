@@ -1,0 +1,52 @@
+/* ==========================================================================
+   ANTARAYA — Styleguide: section logos (pages/styleguide/logos.css)
+   ========================================================================== */
+
+.ca-logo-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--ca-space-6);
+}
+
+.ca-logo-demo-grid--icons {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-top: var(--ca-space-6);
+}
+
+.ca-logo-demo {
+    margin: 0;
+}
+
+.ca-logo-demo__canvas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    padding: var(--ca-space-8);
+    border: 1px solid var(--ca-color-border);
+    border-radius: var(--ca-radius-card);
+}
+
+.ca-logo-demo__canvas--square {
+    min-height: 120px;
+}
+
+/* base/global.css menetapkan img { height: auto }, jadi tinggi diatur di sini */
+.ca-logo-demo__canvas img {
+    height: 48px;
+    width: auto;
+}
+
+.ca-logo-demo__canvas--square img {
+    height: 64px;
+}
+
+.ca-logo-demo__canvas--square img[src*="favicon.ico"] {
+    height: 32px;
+}
+
+.ca-logo-demo__caption {
+    margin-top: var(--ca-space-2);
+    font-size: var(--ca-text-sm);
+    color: var(--ca-color-text-muted);
+}

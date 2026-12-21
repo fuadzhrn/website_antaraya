@@ -70,15 +70,23 @@ body {
    ------------------------------------------------------------------------- */
 @media (max-width: 767px) {
     :root {
-        --ca-text-4xl: 30px;
-        --ca-text-3xl: 24px;
+        --ca-text-4xl: 32px;
+        --ca-text-3xl: 26px;
+        --ca-text-2xl: 22px;
     }
 }
 
 @media (max-width: 479px) {
     :root {
-        --ca-text-4xl: 26px;
-        --ca-text-3xl: 22px;
+        --ca-text-4xl: 28px;
+        --ca-text-3xl: 24px;
+    }
+}
+
+/* Header lebih pendek di layar kecil (logo 40px, lihat layouts/header.css) */
+@media (max-width: 1023px) {
+    :root {
+        --ca-header-height: 64px;
     }
 }
 
@@ -104,7 +112,6 @@ body {
    ------------------------------------------------------------------------- */
 @media (max-width: 767px) {
     .ca-btn {
-        min-height: 44px;
         white-space: normal;
         text-align: center;
         max-width: 100%;

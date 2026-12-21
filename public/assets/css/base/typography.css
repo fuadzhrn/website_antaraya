@@ -1,11 +1,10 @@
 /* ==========================================================================
    ANTARAYA — Typography (typography.css)
 
-   Font resmi (League Spartan 500/600/700, Poppins 400/500/600,
-   DM Sans 400/500) dimuat SATU KALI lewat <link> Google Fonts di
-   resources/views/partials/seo-meta.blade.php (bukan @import di sini)
-   agar tidak menambah rantai render-blocking. Jangan menduplikasi
-   pemanggilan font di file lain.
+   Font self-hosted dideklarasikan di base/fonts.css (dimuat paling awal).
+   - Judul: Montserrat — h1 800, h2-h3 700
+   - Isi/UI: Plus Jakarta Sans — 400/500/600, body 16px, line-height 1.6
+   Teks selalu rata kiri (jangan justify).
    ========================================================================== */
 
 /* -------------------------------------------------------------------------
@@ -15,8 +14,8 @@ body {
     font-family: var(--ca-font-body);
     font-weight: 400;
     font-size: var(--ca-text-base);
-    line-height: var(--ca-leading-normal);
-    color: var(--ca-text-primary);
+    line-height: var(--ca-leading-relaxed);
+    color: var(--ca-color-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -26,9 +25,14 @@ h2,
 h3 {
     font-family: var(--ca-font-heading);
     font-weight: 700;
-    color: var(--ca-color-navy);
+    color: var(--ca-color-heading);
     line-height: var(--ca-leading-heading);
     margin-bottom: var(--ca-space-4);
+}
+
+h1 {
+    font-weight: 800;
+    line-height: var(--ca-leading-tight);
 }
 
 h4,
@@ -36,22 +40,26 @@ h5,
 h6 {
     font-family: var(--ca-font-ui);
     font-weight: 600;
-    color: var(--ca-color-navy);
+    color: var(--ca-color-heading);
     line-height: var(--ca-leading-heading);
     margin-bottom: var(--ca-space-3);
 }
 
 p {
     font-family: var(--ca-font-body);
-    color: var(--ca-color-dark-gray);
+    color: var(--ca-color-text);
     line-height: var(--ca-leading-relaxed);
-    max-width: 65ch;
+    max-width: 68ch;
+}
+
+a {
+    color: var(--ca-color-link);
 }
 
 small,
 .ca-caption {
     font-family: var(--ca-font-body);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
     font-size: var(--ca-text-sm);
 }
 
@@ -66,49 +74,64 @@ textarea {
    CLASS TIPOGRAFI REUSABLE
    ------------------------------------------------------------------------- */
 
-/* Hero heading — halaman/section paling atas */
+/* Hero heading — halaman/section paling atas (h1) */
 .ca-display {
     font-family: var(--ca-font-heading);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--ca-text-hero);
     line-height: var(--ca-leading-tight);
-    color: var(--ca-color-navy);
+    letter-spacing: -0.01em;
+    color: var(--ca-color-heading);
 }
 
-/* Page title */
+/* Page title (h1) */
 .ca-page-title {
     font-family: var(--ca-font-heading);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--ca-text-4xl);
     line-height: var(--ca-leading-tight);
-    color: var(--ca-color-navy);
+    color: var(--ca-color-heading);
 }
 
-/* Section title */
+/* Section title (h2) */
 .ca-section-title {
     font-family: var(--ca-font-heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--ca-text-3xl);
     line-height: var(--ca-leading-heading);
-    color: var(--ca-color-navy);
+    color: var(--ca-color-heading);
+}
+
+/* h1 di dalam komponen judul section tetap memakai ketebalan h1 */
+h1.ca-section-title {
+    font-weight: 800;
+}
+
+/* Card title (h3) */
+.ca-card-title {
+    font-family: var(--ca-font-heading);
+    font-weight: 700;
+    font-size: var(--ca-text-xl);
+    line-height: var(--ca-leading-heading);
+    color: var(--ca-color-heading);
 }
 
 /* Section subtitle */
 .ca-section-subtitle {
-    font-family: var(--ca-font-ui);
-    font-weight: 500;
+    font-family: var(--ca-font-body);
+    font-weight: 400;
     font-size: var(--ca-text-lg);
-    line-height: var(--ca-leading-normal);
-    color: var(--ca-color-slate);
+    line-height: var(--ca-leading-relaxed);
+    color: var(--ca-color-text);
 }
 
-/* Card title */
-.ca-card-title {
-    font-family: var(--ca-font-ui);
-    font-weight: 600;
-    font-size: var(--ca-text-lg);
-    line-height: var(--ca-leading-heading);
-    color: var(--ca-color-navy);
+/* Angka besar (pita angka, simulasi) */
+.ca-figure {
+    font-family: var(--ca-font-heading);
+    font-weight: 800;
+    font-size: var(--ca-text-4xl);
+    line-height: 1;
+    color: var(--ca-color-heading);
 }
 
 /* Body */
@@ -136,39 +159,42 @@ textarea {
 /* Label — form, tag */
 .ca-label {
     font-family: var(--ca-font-ui);
-    font-weight: 500;
+    font-weight: 600;
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-charcoal);
+    color: var(--ca-color-heading);
 }
 
-/* Eyebrow — label kecil di atas judul section */
+/* Eyebrow — label kecil di atas judul section (oranye teks kecil = orange-700) */
 .ca-eyebrow {
     font-family: var(--ca-font-ui);
     font-weight: 600;
     font-size: var(--ca-text-sm);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ca-color-green);
+    color: var(--ca-color-accent-text);
 }
 
 /* Warna teks bantu */
 .ca-text-muted {
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }
 
 .ca-text-inverse {
-    color: var(--ca-text-inverse);
+    color: var(--ca-white);
 }
 
 /* -------------------------------------------------------------------------
-   COMPATIBILITY — dipakai oleh partial/component fondasi (PROMPT 01
-   tahap struktur dasar sebelumnya): navigasi, tombol, form, FAQ, disclaimer.
-   Dipertahankan agar markup yang sudah ada tidak rusak.
+   COMPATIBILITY — dipakai oleh partial/component fondasi (navigasi, tombol,
+   form, FAQ, disclaimer). Dipertahankan agar markup yang ada tidak rusak.
    ------------------------------------------------------------------------- */
-.ca-nav-text,
-.ca-button-text {
+.ca-nav-text {
     font-family: var(--ca-font-ui);
     font-weight: 500;
+}
+
+.ca-button-text {
+    font-family: var(--ca-font-ui);
+    font-weight: 600;
 }
 
 .ca-body-text {
@@ -186,5 +212,5 @@ textarea {
     font-family: var(--ca-font-body);
     font-weight: 400;
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-slate);
+    color: var(--ca-color-text-muted);
 }

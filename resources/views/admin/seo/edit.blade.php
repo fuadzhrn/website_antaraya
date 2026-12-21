@@ -12,8 +12,8 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-content-workflow.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/admin/css/admin-seo.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-content-workflow.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('assets/admin/css/admin-seo.css') }}">
 @endpush
 
 @php
@@ -56,7 +56,7 @@
     <x-admin::seo.seo-status :page="$page" />
 
     <div class="ca-admin-workflow-page-notice">
-        <span data-lucide="info" aria-hidden="true"></span>
+        <x-icon name="info" />
         Perubahan SEO yang disimpan akan menjadi Draft. Halaman publik hanya menggunakan SEO Published.
     </div>
 
@@ -116,7 +116,7 @@
 
             <div class="ca-admin-section-action-bar">
                 <a href="{{ $previewUrl }}" target="_blank" rel="noopener noreferrer" class="ca-admin-btn ca-admin-btn--outline ca-admin-btn--sm" data-seo-preview-link>
-                    <span class="ca-admin-btn__icon" data-lucide="eye" aria-hidden="true"></span>
+                    <x-icon name="eye" class="ca-admin-btn__icon" />
                     Preview Halaman
                 </a>
 
@@ -173,6 +173,6 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/admin/js/admin-content-workflow.js') }}" defer></script>
-    <script src="{{ asset('assets/admin/js/admin-seo.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-content-workflow.js') }}" defer></script>
+    <script src="{{ asset_v('assets/admin/js/admin-seo.js') }}" defer></script>
 @endpush

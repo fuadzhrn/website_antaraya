@@ -1,101 +1,63 @@
 /* ==========================================================================
-   ANTARAYA — Icon box (icon-box.css)
-   Fondasi komponen — belum dipakai untuk isi halaman final.
+   ANTARAYA — Ikon & icon box (icon-box.css)
+   - .ca-icon       : SVG inline dari <x-icon> / <x-brand-icon>
+   - .ca-icon-chip  : kotak ikon 52px, radius 12px, ikon 24px
+       --advantage  : latar orange-50, border orange-100, ikon orange-700
+       --info       : latar navy-50, border navy-100, ikon navy-900
+   - .ca-icon-box   : chip + judul + deskripsi (kartu keunggulan/informasi)
    ========================================================================== */
 
-.ca-icon-box {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--ca-space-4);
-    padding: var(--ca-space-6);
-    border-radius: var(--ca-radius-md);
-    border: 1px solid var(--ca-border-color);
-    background-color: var(--ca-color-white);
+.ca-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
 }
 
-.ca-icon-box__icon {
+/* -------------------------------------------------------------------------
+   CHIP IKON
+   ------------------------------------------------------------------------- */
+.ca-icon-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: var(--ca-radius-sm);
+    width: 52px;
+    height: 52px;
+    border-radius: var(--ca-radius-chip);
+    border: 1px solid transparent;
+}
+
+.ca-icon-chip--advantage {
+    background-color: var(--ca-orange-50);
+    border-color: var(--ca-orange-100);
+    color: var(--ca-orange-700);
+}
+
+.ca-icon-chip--info {
+    background-color: var(--ca-navy-50);
+    border-color: var(--ca-navy-100);
+    color: var(--ca-navy-900);
+}
+
+/* -------------------------------------------------------------------------
+   ICON BOX
+   ------------------------------------------------------------------------- */
+.ca-icon-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ca-space-4);
+    padding: var(--ca-space-6);
+    border-radius: var(--ca-radius-card);
+    border: 1px solid var(--ca-color-border);
+    background-color: var(--ca-white);
 }
 
 .ca-icon-box__title {
-    margin: 0 0 var(--ca-space-1);
+    margin: 0 0 var(--ca-space-2);
 }
 
 .ca-icon-box__description {
     margin: 0;
-    color: var(--ca-color-slate);
-}
-
-/* -------------------------------------------------------------------------
-   ICON SIZE
-   ------------------------------------------------------------------------- */
-.ca-icon-box--icon-sm .ca-icon-box__icon {
-    width: 32px;
-    height: 32px;
-}
-
-.ca-icon-box--icon-md .ca-icon-box__icon {
-    width: 40px;
-    height: 40px;
-}
-
-.ca-icon-box--icon-lg .ca-icon-box__icon {
-    width: 48px;
-    height: 48px;
-}
-
-/* -------------------------------------------------------------------------
-   VARIANT
-   ------------------------------------------------------------------------- */
-.ca-icon-box--light {
-    background-color: var(--ca-color-white);
-    border-color: var(--ca-border-color);
-}
-
-.ca-icon-box--light .ca-icon-box__icon {
-    background-color: var(--ca-color-extra-light-gray);
-    color: var(--ca-color-navy);
-}
-
-.ca-icon-box--navy {
-    background-color: var(--ca-color-navy);
-    border-color: var(--ca-color-navy);
-    color: var(--ca-color-white);
-}
-
-.ca-icon-box--navy .ca-icon-box__icon {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: var(--ca-color-white);
-}
-
-.ca-icon-box--navy .ca-icon-box__title {
-    color: var(--ca-color-white);
-}
-
-.ca-icon-box--navy .ca-icon-box__description {
-    color: var(--ca-color-light-gray);
-}
-
-.ca-icon-box--green {
-    background-color: var(--ca-bg-green-soft);
-    border-color: transparent;
-}
-
-.ca-icon-box--green .ca-icon-box__icon {
-    background-color: var(--ca-color-green);
-    color: var(--ca-color-white);
-}
-
-.ca-icon-box--gold-soft {
-    background-color: var(--ca-bg-gold-soft);
-    border-color: transparent;
-}
-
-.ca-icon-box--gold-soft .ca-icon-box__icon {
-    background-color: var(--ca-color-gold);
-    color: var(--ca-color-navy);
+    color: var(--ca-color-text);
 }

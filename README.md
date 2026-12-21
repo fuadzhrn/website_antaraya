@@ -5,13 +5,13 @@ kepemilikan & pengelolaan kendaraan logistik dengan bagi hasil bulanan.
 Dibangun di atas Laravel 13 dengan CMS custom (draft → preview → publish,
 riwayat revisi, Media Library, SEO per halaman, Pengaturan Website, Pesan Masuk).
 
-Status: **Tahap 1 (bersih-bersih)** — Beranda masih berupa placeholder.
+Status: **Tahap 2 (identitas visual)** — Beranda masih berupa placeholder.
 
 ## Kebutuhan
 
 - PHP 8.3+ (disarankan 8.4) dengan ekstensi `pdo_sqlite` atau `pdo_mysql` (disarankan juga `intl`)
 - Composer 2
-- Node.js 20+ dan npm
+- Node.js 20+ dan npm — **hanya** untuk memperbarui aset (font & ikon), tidak dibutuhkan di server
 
 ## Instalasi
 
@@ -30,20 +30,28 @@ ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=ganti-dengan-password-kuat
 ```
 
-Siapkan database (default SQLite) dan aset:
+Siapkan database (default SQLite):
 
 ```bash
 touch database/database.sqlite        # hanya untuk SQLite
 php artisan migrate --seed
 php artisan storage:link
-npm install
-npm run build
 ```
+
+Semua CSS, JS, font, dan ikon sudah ada di `public/assets/` (ikut di-commit, tanpa build).
+Untuk menambah ikon atau memperbarui versi font/ikon:
+
+```bash
+npm install
+npm run assets:copy     # salin font & ikon dari node_modules ke public/assets/
+```
+
+Daftar ikon ada di `scripts/copy-assets.mjs`. Styleguide lokal: http://127.0.0.1:8000/_styleguide
 
 ## Menjalankan
 
 ```bash
-composer run dev        # server, queue, log, dan Vite sekaligus
+composer run dev        # server, queue, dan log sekaligus
 # atau
 php artisan serve
 ```

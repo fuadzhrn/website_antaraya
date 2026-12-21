@@ -27,7 +27,7 @@
                         @if ($row['thumbnail_url'])
                             <img src="{{ $row['thumbnail_url'] }}" alt="" width="64" height="64" loading="lazy">
                         @else
-                            <span class="ca-admin-seo-alt-audit__thumb-placeholder" data-lucide="image-off" aria-hidden="true"></span>
+                            <span class="ca-admin-seo-alt-audit__thumb-placeholder"><x-icon name="image-off" /></span>
                         @endif
                     </div>
 

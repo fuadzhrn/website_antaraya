@@ -6,11 +6,15 @@
    Prefix wajib: ca-admin-
    ========================================================================== */
 
+/* Panel admin memakai palet & font yang sama dengan situs publik, tetapi
+   lebih tenang: latar navy-50, kartu putih, teks navy-900 agar mudah
+   dibaca sebagai alat kerja (bukan halaman promosi). */
 .ca-admin {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-base);
-    color: var(--ca-text-primary);
-    background-color: var(--ca-color-extra-light-gray);
+    line-height: var(--ca-leading-normal);
+    color: var(--ca-navy-900);
+    background-color: var(--ca-bg-alt);
     min-height: 100vh;
 }
 
@@ -18,17 +22,24 @@
 .ca-admin h2,
 .ca-admin h3 {
     font-family: var(--ca-font-heading);
-    color: var(--ca-color-navy);
+    font-weight: 700;
+    color: var(--ca-navy-900);
 }
 
 .ca-admin a {
     color: inherit;
 }
 
+/* Focus ring sama dengan publik: outline 3px navy-900 offset 2px.
+   Area berlatar navy (sidebar) menimpanya dengan outline putih. */
 .ca-admin :focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-    border-radius: var(--ca-radius-sm);
+    outline: var(--ca-focus-ring);
+    outline-offset: var(--ca-focus-offset);
+}
+
+.ca-admin .ca-on-dark :focus-visible,
+.ca-admin-sidebar :focus-visible {
+    outline: var(--ca-focus-ring-on-dark);
 }
 
 /* -------------------------------------------------------------------------
@@ -39,8 +50,8 @@
     left: -9999px;
     top: 0;
     z-index: var(--ca-z-toast);
-    background-color: var(--ca-color-navy);
-    color: var(--ca-color-white);
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
     font-family: var(--ca-font-ui);
     font-size: var(--ca-text-sm);
     font-weight: 600;
@@ -71,8 +82,9 @@
 code {
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-size: 0.9em;
-    background-color: var(--ca-color-extra-light-gray);
-    padding: 2px 6px;
+    background-color: var(--ca-navy-50);
+    border: 1px solid var(--ca-navy-100);
+    padding: 1px 6px;
     border-radius: var(--ca-radius-sm);
 }
 

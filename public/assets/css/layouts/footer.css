@@ -1,15 +1,18 @@
 /* ==========================================================================
    ANTARAYA — Footer (footer.css)
+   Section gelap navy-900. Teks sekunder navy-200, garis navy-800, ikon
+   orange-500 (boleh di atas navy-900). Elemen <footer> memakai .ca-on-dark
+   sehingga focus ring berwarna putih (base/global.css).
    ========================================================================== */
 
 .ca-footer {
-    background-color: var(--ca-color-navy);
-    color: var(--ca-color-white);
+    background-color: var(--ca-navy-900);
+    color: var(--ca-white);
 }
 
 .ca-footer__grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+    grid-template-columns: 1.4fr 1fr 1.4fr;
     gap: var(--ca-space-12);
     padding-block: var(--ca-space-20);
 }
@@ -18,47 +21,40 @@
    BRAND COLUMN
    ------------------------------------------------------------------------- */
 .ca-footer__logo {
-    height: 32px;
+    height: 48px;
     width: auto;
-    margin-bottom: var(--ca-space-4);
-    /* Diperbesar secara visual tanpa mengubah ruang layout kolom footer
-       (box asli 32px tetap dihitung) — kolom navigasi/program/kontak
-       di sampingnya tidak ikut bergeser. Origin "left bottom" supaya
-       tepi bawah tetap diam (tidak menabrak tagline di bawahnya) dan
-       logo tumbuh ke atas + ke kanan. */
-    transform: scale(1.4);
-    transform-origin: left bottom;
+    margin-bottom: var(--ca-space-5);
 }
 
 .ca-footer__logo-fallback {
     display: inline-block;
-    color: var(--ca-color-white);
+    color: var(--ca-white);
     margin-bottom: var(--ca-space-4);
 }
 
 .ca-footer__tagline {
     font-family: var(--ca-font-ui);
-    font-weight: 500;
-    color: var(--ca-color-white);
+    font-weight: 600;
+    color: var(--ca-white);
     margin-bottom: var(--ca-space-4);
 }
 
 .ca-footer__summary {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-light-gray);
+    color: var(--ca-color-text-on-dark);
     line-height: var(--ca-leading-relaxed);
-    max-width: 32ch;
+    max-width: 36ch;
 }
 
 /* -------------------------------------------------------------------------
    COLUMNS
    ------------------------------------------------------------------------- */
 .ca-footer__heading {
-    font-family: var(--ca-font-ui);
-    font-weight: 600;
-    font-size: var(--ca-text-sm);
-    color: var(--ca-color-white);
+    font-family: var(--ca-font-heading);
+    font-weight: 700;
+    font-size: var(--ca-text-base);
+    color: var(--ca-white);
     margin-bottom: var(--ca-space-5);
 }
 
@@ -71,43 +67,37 @@
 .ca-footer__link {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-light-gray);
+    color: var(--ca-color-text-on-dark);
+    text-decoration: none;
     transition: color var(--ca-transition-fast);
 }
 
 .ca-footer__link:hover {
-    color: var(--ca-color-green);
-}
-
-.ca-footer__link:focus-visible {
-    outline: none;
-    box-shadow: var(--ca-shadow-focus);
-    border-radius: var(--ca-radius-sm);
+    color: var(--ca-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .ca-footer__contact-item {
     display: flex;
     align-items: flex-start;
-    gap: var(--ca-space-2);
+    gap: var(--ca-space-3);
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-sm);
-    color: var(--ca-color-light-gray);
+    line-height: var(--ca-leading-relaxed);
+    color: var(--ca-color-text-on-dark);
 }
 
 .ca-footer__contact-icon {
-    display: inline-flex;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    color: var(--ca-color-gold);
-    margin-top: 2px;
+    color: var(--ca-orange-500);
+    margin-top: 1px;
 }
 
 /* -------------------------------------------------------------------------
    BOTTOM BAR
    ------------------------------------------------------------------------- */
 .ca-footer__bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--ca-color-border-on-dark);
 }
 
 .ca-footer__bottom-inner {
@@ -122,13 +112,13 @@
 .ca-footer__notice {
     font-family: var(--ca-font-body);
     font-size: var(--ca-text-xs);
-    color: var(--ca-color-light-gray);
+    color: var(--ca-color-text-on-dark);
 }
 
 /* Desktop-small safety */
 @media (max-width: 1180px) {
     .ca-footer__grid {
-        grid-template-columns: 1.2fr 1fr 1fr;
+        grid-template-columns: 1.2fr 1fr;
         row-gap: var(--ca-space-10);
     }
 

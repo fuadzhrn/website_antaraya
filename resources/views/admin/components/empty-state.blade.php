@@ -5,7 +5,7 @@
 ])
 
 <div class="ca-admin-empty-state">
-    <span class="ca-admin-empty-state__icon" data-lucide="{{ $icon }}" aria-hidden="true"></span>
+    <x-icon :name="$icon" size="24" class="ca-admin-empty-state__icon" />
     <p class="ca-admin-empty-state__title">{{ $title }}</p>
     @if ($description)
         <p class="ca-admin-empty-state__description">{{ $description }}</p>
