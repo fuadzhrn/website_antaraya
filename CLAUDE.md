@@ -75,9 +75,10 @@ Backup CarAsset asli ada di luar folder ini dan **tidak boleh disentuh**.
 **Dampak perubahan ke motor listrik pada kode yang ada:**
 - Gambar mobil di `public/assets/images/fleet/` diganti gambar motor (lihat bagian 4).
 - Formulir publik (`POST /konsultasi`), `ContactFormController`, dan menu admin
-  "Pesan Masuk" **tidak dipakai lagi** karena website tanpa formulir. Rencananya dinonaktifkan
-  di Tahap 3 (route publik dilepas, menu admin disembunyikan); kode mesin inbox boleh tetap
-  ada di repo selama tidak bisa diakses publik.
+  "Pesan Masuk" **tidak dipakai lagi** karena website tanpa formulir. Keputusan (Tahap 3):
+  route `POST /konsultasi` dan semua route admin Pesan Masuk dilepas, menunya disembunyikan,
+  dan angka "pesan baru" di Dashboard dihapus. Kode, model, migration, dan tabel tetap
+  disimpan (jangan di-drop).
 
 **Sisa pekerjaan yang sudah diketahui:**
 - Script pratinjau untuk komponen admin `cms/numeric-field` perlu dipasang ulang saat variabel
@@ -204,6 +205,10 @@ Fallback stack: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
 ### Bentuk & lain-lain
 
 - Radius: tombol/input 10px, kartu 16px, chip ikon 12px. Bayangan sangat tipis.
+- Lebar & jarak: container maksimal 1280px, padding samping 40px desktop / 20px mobile, jarak
+  antar section 96px desktop / 64px mobile. Selalu lewat token `--ca-container-max`,
+  `--ca-container-padding`, dan `--ca-section-space` di `variables.css` (nilai mobile di
+  `responsive/global-mobile.css`).
 - Teks rata kiri (jangan justify), kecuali judul/hero yang rata tengah.
 - Desain mobile-first; target sentuh minimal 44px.
 
@@ -506,8 +511,11 @@ estimasi BEP 15 bulan (18.000.000 ÷ 1.267.500 = 14,2 → dibulatkan ke atas).
   test. Kalkulator browser (`public/assets/js/pages/schemes/calculator.js`) menerima nilai via
   `@json` dan hasilnya harus identik dengan PHP. Pembulatan: ke Rupiah terdekat di akhir
   perhitungan, bukan di tiap langkah.
-- Perubahan angka kemitraan wajib tercatat di activity log (nilai lama dan baru), dan melalui
-  draft → publish.
+- Draft → publish hanya berlaku untuk grup settings `partnership`; grup settings lain langsung
+  tersimpan. Publish mencatat nilai lama dan nilai baru setiap key di activity log.
+- Jika estimasi BEP > `tenor_bulan`, tampilkan "Belum tercapai dalam masa tenor {tenor_bulan}
+  bulan" dan "Minimal {n} driver aktif untuk BEP dalam masa tenor", dengan
+  n = ceil(`biaya_kemitraan` ÷ (`bagian_mitra` × `tenor_bulan`)). Contoh setoran 50.000: n = 3.
 
 ---
 
@@ -568,7 +576,8 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
 ## 9. Aturan kerja
 
 - **Satu branch per tahap** (mis. `tahap-3-fondasi-motor-listrik`). Commit setiap langkah
-  selesai dengan pesan Bahasa Indonesia. Jangan merge ke `main` atau push tanpa izin.
+  selesai dengan pesan Bahasa Indonesia. Claude yang membuat branch dan commit; pemilik project
+  yang memeriksa dan merge ke `main`. Jangan merge ke `main` atau push tanpa izin.
 - **Jangan menghapus atau mengubah apa pun di luar cakupan tugas** tanpa bertanya dulu.
 - Untuk mengedit file, **gunakan tool Edit**. Jangan menulis ulang file lewat regex atau
   `php -r` / `sed` yang rumit. Python tidak berjalan dengan benar di folder project ini.
