@@ -29,3 +29,27 @@ if (! function_exists('asset_v')) {
         return asset($path).'?v='.filemtime($fullPath);
     }
 }
+
+if (! function_exists('partnership_text')) {
+    /**
+     * Ganti placeholder variabel kemitraan ({biaya_kemitraan}, {kuota_unit}, …)
+     * dengan nilai tayang yang sudah diformat. Hasilnya sudah di-escape:
+     * tampilkan dengan {!! partnership_text($text) !!}, bukan {{ }}.
+     */
+    function partnership_text(string $text): string
+    {
+        return app(\App\Services\PartnershipTextService::class)->html($text);
+    }
+}
+
+if (! function_exists('whatsapp_url')) {
+    /**
+     * Link wa.me untuk audiens mitra | driver | umum. Tanpa $message memakai
+     * pesan bawaan dari Pengaturan Website. String kosong bila nomor belum
+     * diisi — di Blade sebaiknya pakai <x-whatsapp-button>.
+     */
+    function whatsapp_url(string $audience, ?string $message = null): string
+    {
+        return app(\App\Services\WhatsAppLinkService::class)->url($audience, $message) ?? '';
+    }
+}

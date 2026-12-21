@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\PartnershipTextService;
 use App\View\Composers\SiteSettingsComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -17,7 +18,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Satu instance per request: placeholder tak dikenal cukup sekali di log.
+        $this->app->scoped(PartnershipTextService::class);
     }
 
     /**
