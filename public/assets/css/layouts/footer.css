@@ -126,3 +126,22 @@
         grid-column: 1 / -1;
     }
 }
+
+.ca-footer__socials {
+    display: flex;
+    gap: var(--ca-space-2);
+    margin-top: var(--ca-space-4);
+}
+
+.ca-footer__social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ca-white);
+}
+
+.ca-footer__social:hover {
+    color: var(--ca-orange-500);
+}

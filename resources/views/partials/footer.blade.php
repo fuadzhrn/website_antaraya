@@ -16,6 +16,14 @@
 
     $email = $siteSettings['contact.email'] ?? null;
     $address = $siteSettings['contact.address'] ?? null;
+    $poolAddress = $siteSettings['contact.pool_address'] ?? null;
+    $website = $siteSettings['contact.website'] ?? null;
+
+    $socials = array_filter([
+        'instagram' => $siteSettings['social.instagram'] ?? null,
+        'facebook' => $siteSettings['social.facebook'] ?? null,
+        'youtube' => $siteSettings['social.youtube'] ?? null,
+    ]);
 @endphp
 
 <footer class="ca-footer ca-on-dark">
@@ -37,8 +45,18 @@
             @if ($footerTagline)
                 <p class="ca-footer__tagline">{{ $footerTagline }}</p>
             @endif
+            @if ($siteSettings['footer.company'] ?? null)
+                <p class="ca-footer__summary">{{ $siteSettings['footer.company'] }}</p>
+            @endif
             @if ($footerDescription)
                 <p class="ca-footer__summary">{{ $footerDescription }}</p>
+            @endif
+            @if ($socials)
+                <ul class="ca-footer__socials ca-list-reset">
+                    @foreach ($socials as $network => $url)
+                        <li><a href="{{ $url }}" target="_blank" rel="noopener" class="ca-footer__social"><x-brand-icon :name="$network" size="24" :label="ucfirst($network)" /></a></li>
+                    @endforeach
+                </ul>
             @endif
         </div>
 
@@ -73,6 +91,18 @@
                         <span>{{ $address }}</span>
                     </li>
                 @endif
+                @if ($poolAddress)
+                    <li class="ca-footer__contact-item">
+                        <x-icon name="battery-charging" class="ca-footer__contact-icon" />
+                        <span>Pool / Hub Baterai: {{ $poolAddress }}</span>
+                    </li>
+                @endif
+                @if ($website)
+                    <li class="ca-footer__contact-item">
+                        <x-icon name="external-link" class="ca-footer__contact-icon" />
+                        <span>Website: <a href="{{ $website }}" class="ca-footer__link">{{ preg_replace('#^https?://#', '', $website) }}</a></span>
+                    </li>
+                @endif
             </ul>
         </div>
         @endif
@@ -81,7 +111,9 @@
     <div class="ca-footer__bottom">
         <div class="ca-container ca-footer__bottom-inner">
             <p class="ca-footer__copyright">{{ $footerCopyright }}</p>
-            <p class="ca-footer__notice">Informasi legalitas dan kontak mengikuti ketentuan resmi perusahaan.</p>
+            @if ($siteSettings['footer.disclaimer'] ?? null)
+                <p class="ca-footer__notice">{{ $siteSettings['footer.disclaimer'] }}</p>
+            @endif
         </div>
     </div>
 </footer>

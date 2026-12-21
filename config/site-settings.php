@@ -255,6 +255,19 @@ return [
                     'default' => 'Gajah Mada Tower Lt. 19-03, Jl. Gajah Mada No. 19, Jakarta Pusat',
                     'rules' => ['nullable', 'string', 'max:1000'],
                 ],
+                'pool_address' => [
+                    'label' => 'Alamat Pool / Hub Baterai',
+                    'type' => 'textarea',
+                    'default' => null,
+                    'helper' => 'Tampil di footer setelah diisi.',
+                    'rules' => ['nullable', 'string', 'max:1000'],
+                ],
+                'website' => [
+                    'label' => 'Website',
+                    'type' => 'url',
+                    'default' => 'https://antaraya.com',
+                    'rules' => ['nullable', 'url:http,https', 'max:255'],
+                ],
                 'business_hours' => [
                     'label' => 'Jam Layanan',
                     'type' => 'text',
@@ -309,6 +322,19 @@ return [
                     'type' => 'textarea',
                     'default' => null,
                     'rules' => ['nullable', 'string', 'max:1000'],
+                ],
+                'company' => [
+                    'label' => 'Nama Perusahaan',
+                    'type' => 'text',
+                    'default' => 'PT Jalur Arah Nusantara',
+                    'rules' => ['nullable', 'string', 'max:120'],
+                ],
+                'disclaimer' => [
+                    'label' => 'Disclaimer Footer',
+                    'type' => 'textarea',
+                    'default' => 'Visual merupakan ilustrasi, sebagian dibuat dengan bantuan AI. Tipe dan merek motor listrik bersifat umum dan opsional, menyesuaikan ketersediaan. Angka simulasi kemitraan adalah estimasi, bukan jaminan.',
+                    'maxlength' => 600,
+                    'rules' => ['nullable', 'string', 'max:600'],
                 ],
                 'copyright' => [
                     'label' => 'Teks Copyright',
