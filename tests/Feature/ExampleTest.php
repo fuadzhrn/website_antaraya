@@ -10,13 +10,13 @@ class ExampleTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * The Beranda placeholder renders through the main layout.
+     * Beranda renders through the main layout, even on an empty database.
      */
     public function test_the_application_returns_a_successful_response(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Website sedang dibangun');
+        $response->assertSee('Jalur Mitra Dapat Armada');
     }
 }
