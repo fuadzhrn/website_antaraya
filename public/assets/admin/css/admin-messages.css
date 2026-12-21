@@ -1,3 +1,4 @@
+/* Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan. */
 /* ==========================================================================
    ANTARAYA Admin — Pesan Masuk (Consultation Inbox Workspace)
    (admin-messages.css)
@@ -249,15 +250,4 @@
     margin-top: var(--ca-space-4);
 }
 
-/* --- Confirm dialog -------------------------------------------------------- */
-
-.ca-admin-confirm-dialog__actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--ca-space-3);
-    margin-top: var(--ca-space-4);
-}
-
-.ca-admin-confirm-dialog__actions form {
-    margin: 0;
-}
+/* Gaya .ca-admin-confirm-dialog__actions pindah ke admin-components.css */

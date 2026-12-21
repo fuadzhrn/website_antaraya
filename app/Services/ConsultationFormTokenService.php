@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Crypt;
  * encrypter (APP_KEY-backed), so a bot cannot forge an old-enough token
  * without ever having loaded the real form.
  */
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 class ConsultationFormTokenService
 {
     public function generate(): string

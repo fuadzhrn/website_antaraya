@@ -7,6 +7,7 @@ use App\Http\Requests\Public\StoreContactMessageRequest;
 use App\Services\ContactMessageService;
 use Illuminate\Http\RedirectResponse;
 
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 class ContactFormController extends Controller
 {
     public function __construct(private readonly ContactMessageService $contactMessageService)

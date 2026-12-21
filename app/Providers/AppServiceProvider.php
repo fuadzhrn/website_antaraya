@@ -40,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
             SiteSettingsComposer::class,
         );
 
+        // Tidak dipakai sejak versi motor listrik (website tanpa formulir).
         // Keyed by IP only (never by message content/WhatsApp — see
         // config/contact-form.php for the tunable limit itself).
         RateLimiter::for('contact-form', function (Request $request) {

@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
  * email, never contacts WhatsApp, never logs message content/WhatsApp/
  * email — only whitelisted, normalized fields ever reach the database.
  */
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 class ContactMessageService
 {
     /**

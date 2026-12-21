@@ -1,3 +1,4 @@
+{{-- Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan. --}}
 @extends('admin.layouts.app')
 
 @section('title', 'Detail Pesan — Panel Admin ANTARAYA')

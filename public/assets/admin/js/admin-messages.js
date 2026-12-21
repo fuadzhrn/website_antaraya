@@ -1,3 +1,4 @@
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 (function () {
     'use strict';
 

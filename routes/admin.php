@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\PasswordController;
-use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\ContentPreviewController;
 use App\Http\Controllers\Admin\ContentRevisionController;
 use App\Http\Controllers\Admin\ContentWorkflowController;
@@ -76,11 +75,6 @@ Route::prefix('admin')->middleware('admin.security-headers')->group(function () 
         Route::delete('seo/{page:slug}/draft', [SeoWorkflowController::class, 'discardDraft'])
             ->whereIn('page', array_keys(config('cms.pages')))
             ->name('admin.seo.draft.discard');
-
-        Route::get('messages', [ContactMessageController::class, 'index'])->name('admin.messages.index');
-        Route::get('messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('admin.messages.show');
-        Route::patch('messages/{contactMessage}/status', [ContactMessageController::class, 'updateStatus'])->name('admin.messages.status.update');
-        Route::delete('messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->name('admin.messages.destroy');
 
         Route::get('settings', [SiteSettingController::class, 'index'])->name('admin.settings.index');
         Route::patch('settings', [SiteSettingController::class, 'update'])->name('admin.settings.update');

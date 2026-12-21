@@ -16,6 +16,7 @@ use Illuminate\Validation\Rule;
  * a substitute for CSRF (@csrf remains separately enforced by the `web`
  * middleware group).
  */
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 class StoreContactMessageRequest extends FormRequest
 {
     public function __construct(

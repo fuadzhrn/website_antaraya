@@ -11,6 +11,7 @@
 |
 */
 
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 return [
     // Opsi "program" yang sah untuk formulir publik: daftar
     // ['value' => ..., 'label' => ..., 'is_active' => true]. Kosong di

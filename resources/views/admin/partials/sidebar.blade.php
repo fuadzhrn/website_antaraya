@@ -59,7 +59,6 @@
             $managementItems = [
                 ['route' => 'admin.media.index', 'label' => 'Media Library', 'icon' => 'images'],
                 ['route' => 'admin.seo.index', 'label' => 'SEO', 'icon' => 'search-check'],
-                ['route' => 'admin.messages.index', 'match' => 'admin.messages.*', 'label' => 'Pesan Masuk', 'icon' => 'inbox'],
                 ['route' => 'admin.settings.index', 'label' => 'Pengaturan Website', 'icon' => 'settings'],
             ];
         @endphp

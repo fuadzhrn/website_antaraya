@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * what was submitted and tracks the admin review status.
  */
 #[Fillable(['name', 'whatsapp', 'email', 'program', 'message', 'consent', 'consented_at', 'ip_address', 'user_agent'])]
+// Tidak dipakai sejak versi motor listrik (website tanpa formulir). Kode & tabel sengaja disimpan.
 class ContactMessage extends Model
 {
     public const STATUS_NEW = 'new';

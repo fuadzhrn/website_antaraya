@@ -71,16 +71,14 @@
 
             <div class="ca-admin-quick-access__item">
                 <div class="ca-admin-quick-access__info">
-                    <p class="ca-admin-quick-access__title">Pesan Masuk</p>
+                    <p class="ca-admin-quick-access__title">Angka kemitraan &amp; simulasi</p>
                     <p class="ca-admin-quick-access__description">
-                        {{ $newMessageCount }} pesan baru menunggu ditinjau.
+                        Biaya, DP, kuota, setoran, dan bagi hasil. Disimpan sebagai draft sebelum dipublikasikan.
                     </p>
                 </div>
 
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-
-                <x-admin::button :href="route('admin.messages.index')" variant="ghost" size="sm" icon="arrow-right">
-                    Buka Pesan Masuk
+                <x-admin::button :href="route('admin.settings.index').'#partnership'" variant="ghost" size="sm" icon="arrow-right">
+                    Buka Pengaturan
                 </x-admin::button>
             </div>
         </div>
@@ -112,31 +110,7 @@
                 <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
             </li>
             <li class="ca-admin-status-list__item">
-                <span>Home Editor</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Bisnis Editor</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Editor Program Kemitraan</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Editor Simulasi & Perlindungan</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Editor Tentang & Kontak</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Form Konsultasi</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Pesan Masuk</span>
+                <span>Angka Kemitraan (draft &amp; publikasi)</span>
                 <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
             </li>
             <li class="ca-admin-status-list__item">
