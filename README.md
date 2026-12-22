@@ -21,6 +21,9 @@ cp .env.example .env
 php artisan key:generate
 ```
 
+`.env.example` berisi nilai **production**. Untuk lokal ubah: `APP_ENV=local`,
+`APP_URL=http://127.0.0.1:8000`, `LOG_LEVEL=debug`, `SESSION_SECURE_COOKIE=false`.
+
 Isi akun admin pertama di `.env`:
 
 ```dotenv
@@ -66,7 +69,32 @@ php artisan optimize:clear          # WAJIB sebelum test bila config pernah di-c
 php artisan test                    # menjalankan test PHP
 npm run test:js                     # rumus kalkulator versi JavaScript (fixture sama dengan PHP)
 php artisan migrate:fresh --seed    # reset database (menghapus semua data!)
+php artisan test tests/Feature/Qa   # QA otomatis: route, link, aset, konten, aksesibilitas, CSP
 ```
+
+## Ganti password admin dari server
+
+Tanpa email reset. Password diketik di prompt tersembunyi (minimal 12 karakter, diulang
+sekali); semua sesi login akun itu ikut dikeluarkan.
+
+```bash
+php artisan antaraya:admin-password admin      # username atau email akun
+```
+
+## Keamanan & deploy
+
+- Header keamanan + Content-Security-Policy (nonce per request) dipasang untuk semua
+  halaman oleh `App\Http\Middleware\SetSecurityHeaders`. Script inline wajib memakai
+  `nonce="{{ csp_nonce() }}"`; jangan memakai `onclick=""` atau `<style>` di view.
+  Domain GA4/Meta Pixel otomatis diizinkan bila ID-nya diisi di Pengaturan.
+- Login admin dibatasi 5 percobaan per menit per username + IP.
+- Media Library hanya menerima JPG, PNG, WebP, dan PDF (dicek dari isi file), nama file acak.
+  `storage/app/public/.htaccess` mencegah skrip dijalankan dari folder upload (Apache).
+  Di Nginx tambahkan `location ^~ /storage/ { location ~ \.php$ { deny all; } }`.
+- Setelah deploy: `php artisan migrate --force`, `php artisan storage:link`,
+  `php artisan config:cache`, `route:cache`, `view:cache`, lalu **`php artisan cache:clear`**
+  (cache data halaman publik).
+- `/_styleguide` hanya terdaftar saat `APP_ENV=local`.
 
 ## Struktur singkat
 

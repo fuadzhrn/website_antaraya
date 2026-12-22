@@ -96,6 +96,19 @@ Backup CarAsset asli ada di luar folder ini dan **tidak boleh disentuh**.
     di-cache. **Setelah deploy wajib `php artisan cache:clear`.**
   - Preload + `fetchpriority="high"` untuk motor hero; `public/.htaccess` cache 1 tahun untuk
     `/assets/` (padanan Nginx di `docs/deploy/nginx-cache.md`, folder docs tidak di-commit).
+- **Tahap 7 (keamanan & QA) SELESAI:**
+  - `SetSecurityHeaders` (global, menggantikan `admin.security-headers`): nosniff,
+    Referrer-Policy, X-Frame-Options DENY, Permissions-Policy, HSTS (production + HTTPS),
+    CSP dengan nonce per request (`csp_nonce()`); domain GA4/Meta hanya bila ID terisi.
+    `style-src` memakai `'unsafe-inline'` untuk atribut `style` berisi ukuran dari data.
+    **Aturan:** script inline wajib `nonce="{{ csp_nonce() }}"`; dilarang `on*=""`,
+    `<style>`, `javascript:`, dan aset dari domain luar.
+  - `php artisan antaraya:admin-password {username}` (min. 12 karakter); cookie session secure
+    default di production; `.env.example` berisi nilai production.
+  - `storage/app/public/.htaccess` (tanpa PHP); `LongText` membuang tag di luar whitelist;
+    `{!! !!}` hanya di ikon SVG lokal, JSON-LD, dan deklarasi XML sitemap (dijaga test).
+  - Test QA di `tests/Feature/Qa/`; dokumen `docs/qa/checklist-manual.md` dan
+    `docs/qa/konten-menunggu-klien.md` (tidak di-commit).
 
 **Formulir & Pesan Masuk dinonaktifkan** karena website tanpa formulir: route `POST /konsultasi`
 dan semua route admin Pesan Masuk dilepas, menunya disembunyikan, dan angka "pesan baru" di
@@ -618,7 +631,8 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
    `data-wa-source`~~ (selesai).
 6. ~~SEO & performa: Open Graph, JSON-LD, `Sitemap:` di robots.txt, halaman error 404/500/503,
    preload gambar hero, cache konten, cache aset~~ (selesai).
-7. Keamanan & QA: header keamanan global, reset password admin, test, uji responsif, Lighthouse.
+7. ~~Keamanan & QA: header keamanan global, reset password admin, test~~ (selesai); uji
+   responsif & Lighthouse manual oleh pemilik project (`docs/qa/checklist-manual.md`).
 8. Deploy: PHP 8.4, MySQL, config/route/view cache, storage:link, backup.
 
 ---
