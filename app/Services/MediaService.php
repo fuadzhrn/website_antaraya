@@ -65,7 +65,7 @@ class MediaService
         }
 
         if ($oldPath && $oldPath !== $newPath) {
-            Storage::disk($this->disk())->delete($oldPath);
+            Storage::disk($this->disk())->delete([$oldPath, ...$this->variantPaths($oldPath)]);
         }
 
         return $media;
@@ -101,8 +101,84 @@ class MediaService
         $media->delete();
 
         if ($path && Storage::disk($this->disk())->exists($path)) {
-            Storage::disk($this->disk())->delete($path);
+            Storage::disk($this->disk())->delete([$path, ...$this->variantPaths($path)]);
         }
+    }
+
+    /**
+     * Masukkan gambar statis bawaan (public/assets/images/...) ke Media
+     * Library. Idempoten: dikenali dari original_name = path relatifnya.
+     * Versi kecil "{nama}-{lebar}.{ext}" ikut disalin sebagai
+     * "{uuid}-{lebar}.{ext}" agar srcset tetap tersedia.
+     *
+     * @return array{0: Media, 1: bool} [media, baru dibuat?]
+     */
+    public function importStatic(string $relativePath, string $altText): array
+    {
+        $existing = Media::query()->where('original_name', $relativePath)->first();
+
+        if ($existing) {
+            return [$existing, false];
+        }
+
+        $source = public_path($relativePath);
+
+        if (! is_file($source)) {
+            throw new RuntimeException("File tidak ditemukan: {$relativePath}");
+        }
+
+        $extension = strtolower(pathinfo($source, PATHINFO_EXTENSION));
+        $directory = config('media.directory').'/'.now()->format('Y/m');
+        $uuid = (string) Str::uuid();
+        $path = "{$directory}/{$uuid}.{$extension}";
+        $disk = Storage::disk($this->disk());
+
+        $disk->put($path, (string) file_get_contents($source));
+
+        foreach (glob(dirname($source).'/'.pathinfo($source, PATHINFO_FILENAME).'-*.'.$extension) ?: [] as $variant) {
+            if (preg_match('/-(\d+)$/', pathinfo($variant, PATHINFO_FILENAME), $match)) {
+                $disk->put("{$directory}/{$uuid}-{$match[1]}.{$extension}", (string) file_get_contents($variant));
+            }
+        }
+
+        [$width, $height] = $this->extractImageDimensions($source);
+
+        $media = new Media();
+        $media->original_name = $relativePath;
+        $media->file_name = basename($path);
+        $media->file_path = $path;
+        $media->mime_type = (string) (mime_content_type($source) ?: 'application/octet-stream');
+        $media->file_size = (int) filesize($source);
+        $media->width = $width;
+        $media->height = $height;
+        $media->alt_text = $altText;
+        $media->uploaded_by = null;
+        $media->save();
+
+        return [$media, true];
+    }
+
+    /**
+     * Versi kecil sebuah file di disk media: "{nama}-{lebar}.{ext}".
+     *
+     * @return array<int, string> lebar => path
+     */
+    public function variantPaths(string $path): array
+    {
+        $disk = Storage::disk($this->disk());
+        ['dirname' => $directory, 'filename' => $name] = pathinfo($path);
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+        $variants = [];
+
+        foreach ($disk->files($directory) as $file) {
+            if (preg_match('/^'.preg_quote($name, '/').'-(\d+)\.'.preg_quote($extension, '/').'$/', basename($file), $match)) {
+                $variants[(int) $match[1]] = $file;
+            }
+        }
+
+        ksort($variants);
+
+        return $variants;
     }
 
     public function url(Media $media): ?string

@@ -11,6 +11,7 @@ use App\Services\PartnershipTextService;
 use App\Support\CmsPages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View as ViewFactory;
 use Illuminate\View\View;
 
 /**
@@ -37,6 +38,10 @@ class PageSectionController extends Controller
     public function edit(Page $page, string $sectionKey, PartnershipTextService $text): View
     {
         $section = $this->section($page, $sectionKey);
+
+        // Untuk thumbnail "Gambar saat ini" di <x-admin::cms.image-fields>
+        // (komponen tidak mewarisi variabel view, jadi lewat data bersama).
+        ViewFactory::share('cmsPublishedContent', CmsPages::presenter($page->slug)->publishedContent($sectionKey));
 
         return view('admin.pages.section', [
             'page' => $page,

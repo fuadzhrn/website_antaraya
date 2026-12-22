@@ -2,6 +2,9 @@
     Gambar: ID Media Library + teks alt. $name relatif terhadap "content".
     `path` (tersembunyi) membawa gambar bawaan, yang tampil selama admin
     belum memilih gambar dari Media Library.
+    "Gambar saat ini" = gambar yang tampil di website sekarang (versi
+    published, termasuk gambar bawaan), dari $cmsPublishedContent yang
+    dibagikan PageSectionController::edit.
 --}}
 @props(['name', 'label', 'image' => [], 'mediaItems' => []])
 
@@ -11,16 +14,24 @@
     $mediaId = old($errorKey.'.media_id', $image['media_id'] ?? null);
     $path = $image['path'] ?? null;
     $selected = $mediaId ? (collect($mediaItems)->firstWhere('id', (int) $mediaId) ?? \App\Models\Media::find($mediaId)) : null;
+
+    $publishedImage = data_get($cmsPublishedContent ?? [], $name);
+    $currentUrl = \App\Presenters\Pages\PagePresenter::imageUrl(is_array($publishedImage) ? $publishedImage : $image);
 @endphp
 
 <fieldset class="ca-admin-cms-group">
     <legend class="ca-admin-cms-group__legend">{{ $label }}</legend>
 
+    <p class="ca-admin-cms-default-image">
+        @if ($currentUrl)
+            <img src="{{ $currentUrl }}" alt="" loading="lazy">
+            <span><strong>Gambar saat ini</strong> (tampil di website).</span>
+        @else
+            <span><strong>Gambar saat ini:</strong> tidak ada, bagian ini tampil tanpa gambar.</span>
+        @endif
+    </p>
+
     @if ($path)
-        <p class="ca-admin-cms-default-image">
-            <img src="{{ asset_v($path) }}" alt="" loading="lazy">
-            <span>Gambar bawaan, dipakai bila belum memilih dari Media Library.</span>
-        </p>
         <input type="hidden" name="{{ $inputName }}[path]" value="{{ $path }}">
     @endif
 

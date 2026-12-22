@@ -68,6 +68,35 @@ abstract class PagePresenter
     }
 
     /**
+     * Konten mentah versi published (fallback digabung), untuk editor admin.
+     *
+     * @return array<string, mixed>
+     */
+    public function publishedContent(string $sectionKey): array
+    {
+        return $this->rawSections('published')[$sectionKey]['content'] ?? [];
+    }
+
+    /**
+     * URL gambar yang tampil di website untuk satu field gambar mentah:
+     * media pilihan admin, atau gambar bawaan statis.
+     *
+     * @param array<string, mixed>|null $image
+     */
+    public static function imageUrl(?array $image): ?string
+    {
+        $media = ! empty($image['media_id']) ? Media::find($image['media_id']) : null;
+
+        if ($media?->url()) {
+            return $media->url();
+        }
+
+        $path = $image['path'] ?? null;
+
+        return $path && is_file(public_path($path)) ? asset_v($path) : null;
+    }
+
+    /**
      * Tambahkan nilai terhitung (settings, angka) ke data satu section.
      *
      * @param array<string, mixed> $data
@@ -161,7 +190,7 @@ abstract class PagePresenter
         if ($media?->url()) {
             return [
                 'src' => $media->url(),
-                'srcset' => null,
+                'srcset' => $this->mediaSrcset($media),
                 'alt' => $alt !== '' ? $alt : (string) $media->alt_text,
                 'width' => $media->width,
                 'height' => $media->height,
@@ -177,6 +206,21 @@ abstract class PagePresenter
         [$width, $height] = getimagesize(public_path($path)) ?: [null, null];
 
         return ['src' => asset_v($path), 'srcset' => $this->srcset($path, $width), 'alt' => $alt, 'width' => $width, 'height' => $height];
+    }
+
+    /** srcset untuk media hasil `antaraya:import-media` yang membawa versi kecil. */
+    private function mediaSrcset(Media $media): ?string
+    {
+        $variants = app(\App\Services\MediaService::class)->variantPaths($media->file_path);
+
+        if ($variants === [] || ! $media->width) {
+            return null;
+        }
+
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        $candidates = array_map(fn (int $width, string $path) => $disk->url($path)." {$width}w", array_keys($variants), $variants);
+
+        return implode(', ', [...$candidates, $media->url()." {$media->width}w"]);
     }
 
     /** Versi kecil gambar statis dikenali dari nama file: "hub-armada-600.webp" mendampingi "hub-armada.webp". */

@@ -175,7 +175,7 @@ class ContentService
      * @param array<string, mixed> $database
      * @return array<string, mixed>
      */
-    private function mergeContent(array $fallback, array $database): array
+    public function mergeContent(array $fallback, array $database): array
     {
         $result = $fallback;
 

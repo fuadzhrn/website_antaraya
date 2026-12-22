@@ -92,6 +92,7 @@ php artisan antaraya:admin-password admin      # username atau email akun
   `storage/app/public/.htaccess` mencegah skrip dijalankan dari folder upload (Apache).
   Di Nginx tambahkan `location ^~ /storage/ { location ~ \.php$ { deny all; } }`.
 - Setelah deploy: `php artisan migrate --force`, `php artisan storage:link`,
+  `php artisan antaraya:import-media` (sekali; aman diulang),
   `php artisan config:cache`, `route:cache`, `view:cache`, lalu **`php artisan cache:clear`**
   (cache data halaman publik).
 - `/_styleguide` hanya terdaftar saat `APP_ENV=local`.

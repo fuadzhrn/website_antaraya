@@ -284,7 +284,8 @@ Fallback stack: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
 - **Keputusan pemilik (21 Desember 2026):** gambar tidak diberi keterangan "Ilustrasi", dan
   keterangan visual/disclaimer umum tidak tampil di halaman mana pun selain Syarat & Disclaimer.
   Disclaimer estimasi di dekat angka simulasi tetap wajib (bagian 1).
-- Gambar ini statis sementara; setelah CMS halaman jadi, diunggah lewat Media Library.
+- Gambar bawaan dimasukkan ke Media Library dengan `php artisan antaraya:import-media` (idempoten;
+  versi kecil ikut disalin untuk `srcset`) dan dipasang di field gambar yang masih kosong.
 
 ### Arah desain
 
