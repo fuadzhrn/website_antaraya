@@ -23,3 +23,14 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Cache browser 1 tahun untuk aset statis di /assets/ (Tahap 6).
+# Aman karena setiap <link>/<script> memakai asset_v() (?v={filemtime}):
+# file yang berubah otomatis mendapat URL baru. HTML tidak ikut di-cache
+# (respons Laravel tetap "no-cache, private"). Padanan Nginx:
+# docs/deploy/nginx-cache.md.
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/assets/.+\.(css|js|woff2|webp|jpe?g|png|svg)$#i">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>

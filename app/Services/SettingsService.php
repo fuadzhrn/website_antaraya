@@ -206,5 +206,8 @@ class SettingsService
     {
         Cache::forget(self::CACHE_KEY);
         self::$resolved = null;
+
+        // Data halaman publik yang di-cache memuat nilai settings.
+        app(PublicPageCache::class)->flush();
     }
 }

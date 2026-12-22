@@ -2,7 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Media;
+use App\Models\Page;
+use App\Models\PageSection;
+use App\Models\SiteSetting;
 use App\Services\PartnershipTextService;
+use App\Services\PublicPageCache;
 use App\View\Composers\SiteSettingsComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -39,6 +44,13 @@ class AppServiceProvider extends ServiceProvider
             ['layouts.app', 'pages.*'],
             SiteSettingsComposer::class,
         );
+
+        // Cache halaman publik (PublicPageCache) dibuang setiap kali konten,
+        // SEO, settings, atau media berubah: publish, pulihkan revisi, seeder.
+        foreach ([Page::class, PageSection::class, SiteSetting::class, Media::class] as $model) {
+            $model::saved(fn () => app(PublicPageCache::class)->flush());
+            $model::deleted(fn () => app(PublicPageCache::class)->flush());
+        }
 
         // Tidak dipakai sejak versi motor listrik (website tanpa formulir).
         // Keyed by IP only (never by message content/WhatsApp — see

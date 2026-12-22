@@ -1,4 +1,11 @@
 @if ($data['is_active'])
+    {{-- Gambar terbesar di layar pertama (LCP): diunduh paling awal. --}}
+    @if ($data['image_center'])
+        @push('preload')
+            <link rel="preload" as="image" href="{{ $data['image_center']['src'] }}" fetchpriority="high">
+        @endpush
+    @endif
+
     <section id="hero" class="ca-hero">
         <div class="ca-container ca-hero__copy">
             @if ($data['eyebrow'])
@@ -36,6 +43,7 @@
                             alt="{{ $data[$field]['alt'] }}"
                             width="{{ $data[$field]['width'] }}"
                             height="{{ $data[$field]['height'] }}"
+                            @if ($position === 'center') fetchpriority="high" @endif
                         >
                     @endif
                 @endforeach
