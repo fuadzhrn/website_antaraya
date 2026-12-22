@@ -179,15 +179,35 @@ class TrackingSeoTest extends TestCase
         $this->assertSame($publishedAt->toAtomString(), $entries['https://antaraya.com/pilihan-armada']);
     }
 
+    public function test_cached_pages_render_with_the_database_cache_store(): void
+    {
+        // Sama seperti lokal/production: store database menserialisasi isi cache.
+        config(['cache.default' => 'database']);
+
+        foreach (['/', '/skema-simulasi', '/faq-legalitas', '/kebijakan-privasi'] as $url) {
+            $first = $this->get($url)->assertOk()->getContent();
+            $second = $this->get($url)->assertOk()->getContent(); // dari cache
+
+            $strip = fn (string $html) => preg_replace('/nonce="[^"]+"|\'nonce-[^\']+\'/', '', $html);
+            $this->assertSame($strip($first), $strip($second), $url);
+            $this->assertStringNotContainsString('__PHP_Incomplete_Class', $second);
+        }
+
+        // Entri lama yang berisi objek (sebelum perbaikan) dihitung ulang, bukan error.
+        \Illuminate\Support\Facades\Cache::forever(\App\Services\PublicPageCache::PREFIX.'home', ['sections' => new \Illuminate\Support\HtmlString('rusak')]);
+        $this->get('/')->assertOk();
+    }
+
     public function test_public_page_cache_is_cleared_after_publish(): void
     {
         $cache = app(\App\Services\PublicPageCache::class);
         $this->get('/pilihan-armada')->assertOk();
         $this->assertTrue($cache->has('fleet'));
 
-        // Data yang di-cache harus bisa diserialisasi (store database di production).
+        // Cache Laravel 13 tidak membuka objek (cache.serializable_classes = false):
+        // data yang disimpan harus tetap utuh tanpa kelas apa pun.
         $cached = \Illuminate\Support\Facades\Cache::get(\App\Services\PublicPageCache::PREFIX.'fleet');
-        $this->assertEquals($cached, unserialize(serialize($cached)));
+        $this->assertEquals($cached, unserialize(serialize($cached), ['allowed_classes' => false]));
 
         // Query string (kalkulator) tidak pernah di-cache.
         $this->get('/skema-simulasi?kelas=maxi')->assertOk();
