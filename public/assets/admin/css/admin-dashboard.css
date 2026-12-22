@@ -165,33 +165,21 @@
     border-bottom: none;
 }
 
-/* -------------------------------------------------------------------------
-   GUIDE PANEL
-   ------------------------------------------------------------------------- */
-.ca-admin-guide {
-    margin: 0;
-    padding-left: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--ca-space-2);
-    font-family: var(--ca-font-body);
-    font-size: var(--ca-text-sm);
-    color: var(--ca-navy-900);
+.ca-admin-status-list__item {
+    gap: var(--ca-space-4);
 }
 
-.ca-admin-guide__note {
-    font-family: var(--ca-font-body);
+.ca-admin-status-list__item--sub {
+    padding-left: var(--ca-space-10);
+    background-color: var(--ca-bg-alt);
+}
+
+.ca-admin-status-list__item a {
+    color: var(--ca-blue-logo);
+}
+
+.ca-admin-status-list__meta {
+    flex-shrink: 0;
     font-size: var(--ca-text-xs);
     color: var(--ca-color-text-muted);
-    margin: var(--ca-space-3) 0 0;
-    padding: var(--ca-space-3) var(--ca-space-4);
-    background-color: var(--ca-bg-alt);
-    border-radius: var(--ca-radius-control);
-}
-
-@media (max-width: 1180px) {
-    .ca-admin-welcome {
-        flex-direction: column;
-        align-items: flex-start;
-    }
 }

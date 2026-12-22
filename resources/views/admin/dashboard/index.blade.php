@@ -84,78 +84,53 @@
         </div>
     </section>
 
-    {{-- SECTION 3 — STATUS IMPLEMENTASI --}}
+    {{-- SECTION 3 — PERLU DIPUBLISH --}}
     <section class="ca-admin-section">
-        <h2 class="ca-admin-section__title">Status Implementasi</h2>
+        <h2 class="ca-admin-section__title">Perlu Dipublish</h2>
 
         <ul class="ca-admin-status-list">
             <li class="ca-admin-status-list__item">
-                <span>Autentikasi Admin</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
+                <span>Section dengan draft belum dipublish</span>
+                <x-admin::status-badge :variant="count($draftSections) > 0 ? 'draft' : 'active'">{{ count($draftSections) }} section</x-admin::status-badge>
             </li>
-            <li class="ca-admin-status-list__item">
-                <span>Layout Admin</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Database CMS</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Content Service</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Media Library</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Angka Kemitraan (draft &amp; publikasi)</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Draft &amp; Preview</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Publish</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>Riwayat Revisi</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            <li class="ca-admin-status-list__item">
-                <span>SEO Per Halaman</span>
-                <x-admin::status-badge variant="active">Aktif</x-admin::status-badge>
-            </li>
-            @if ($draftSectionCount > 0)
-                <li class="ca-admin-status-list__item">
-                    <span>Draft Belum Dipublikasikan</span>
-                    <x-admin::status-badge variant="draft">{{ $draftSectionCount }} section</x-admin::status-badge>
+            @foreach ($draftSections as $draft)
+                <li class="ca-admin-status-list__item ca-admin-status-list__item--sub">
+                    <a href="{{ $draft['url'] }}">{{ $draft['label'] }} — {{ $draft['page'] }}</a>
+                    @if ($draft['updated_at'])
+                        <span class="ca-admin-status-list__meta">{{ $draft['updated_at']->translatedFormat('d M Y, H:i') }}</span>
+                    @endif
                 </li>
-            @endif
+            @endforeach
+            <li class="ca-admin-status-list__item">
+                <a href="{{ route('admin.settings.index') }}#partnership">Angka kemitraan (draft belum dipublish)</a>
+                <x-admin::status-badge :variant="$partnershipDraftCount > 0 ? 'draft' : 'active'">{{ $partnershipDraftCount }} angka</x-admin::status-badge>
+            </li>
             @if ($draftSeoCount > 0)
                 <li class="ca-admin-status-list__item">
-                    <span>Draft SEO Belum Dipublikasikan</span>
+                    <a href="{{ route('admin.seo.index') }}">SEO halaman (draft belum dipublish)</a>
                     <x-admin::status-badge variant="draft">{{ $draftSeoCount }} halaman</x-admin::status-badge>
                 </li>
             @endif
         </ul>
     </section>
 
-    {{-- SECTION 4 — PANDUAN SINGKAT --}}
+    {{-- SECTION 4 — AKTIVITAS TERAKHIR --}}
     <section class="ca-admin-section">
-        <h2 class="ca-admin-section__title">Panduan Singkat</h2>
+        <h2 class="ca-admin-section__title">Aktivitas Terakhir</h2>
 
-        <ol class="ca-admin-guide">
-            <li>Pilih halaman yang ingin dikelola.</li>
-            <li>Buka section yang ingin diperbarui.</li>
-            <li>Simpan dan tinjau perubahan sebelum publikasi.</li>
-        </ol>
-
-        <p class="ca-admin-guide__note">
-            Editor konten akan tersedia setelah fondasi database CMS selesai.
-        </p>
+        @if ($recentActivities->isEmpty())
+            <p class="ca-admin-section__description">Belum ada aktivitas tercatat.</p>
+        @else
+            <ul class="ca-admin-status-list">
+                @foreach ($recentActivities as $activity)
+                    <li class="ca-admin-status-list__item">
+                        <span>{{ $activity->description() }}</span>
+                        <span class="ca-admin-status-list__meta">
+                            {{ $activity->causer?->name ?? 'Sistem' }} · {{ $activity->created_at?->translatedFormat('d M Y, H:i') }}
+                        </span>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
     </section>
 @endsection

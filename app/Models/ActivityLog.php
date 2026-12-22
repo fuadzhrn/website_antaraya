@@ -27,4 +27,33 @@ class ActivityLog extends Model
     {
         return $this->belongsTo(User::class, 'causer_id');
     }
+
+    /** Kalimat singkat untuk Dashboard, mis. "Publish section Hero — Beranda". */
+    public function description(): string
+    {
+        $action = match ($this->event) {
+            'content.draft_saved' => 'Simpan draft section',
+            'content.published' => 'Publish section',
+            'content.draft_discarded' => 'Buang draft section',
+            'content.revision_restored' => 'Pulihkan revisi section',
+            'seo.draft_saved' => 'Simpan draft SEO',
+            'seo.published' => 'Publish SEO',
+            'seo.draft_discarded' => 'Buang draft SEO',
+            'settings.partnership_draft_saved' => 'Simpan draft angka kemitraan',
+            'settings.partnership_draft_discarded' => 'Buang draft angka kemitraan',
+            'settings.partnership_published' => 'Publish angka kemitraan',
+            'media.uploaded' => 'Upload media',
+            'media.deleted' => 'Hapus media',
+            'media.imported' => 'Impor gambar bawaan ke Media Library',
+            'admin.password_changed_cli' => 'Ganti password admin dari server',
+            default => $this->event,
+        };
+
+        $page = $this->page_slug ? config("cms.pages.{$this->page_slug}.name", $this->page_slug) : null;
+        $section = $this->page_slug && $this->section_key
+            ? config("cms.pages.{$this->page_slug}.sections.{$this->section_key}.name", $this->section_key)
+            : null;
+
+        return trim($action.' '.implode(' — ', array_filter([$section, $page])));
+    }
 }
