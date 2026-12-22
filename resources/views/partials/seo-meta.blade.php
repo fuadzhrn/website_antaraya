@@ -46,7 +46,7 @@
 {{-- JSON-LD dari StructuredDataService (PageController). JSON_HEX_TAG
      mencegah teks konten menutup tag <script>. --}}
 @foreach ($structuredData ?? [] as $schema)
-    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+    <script type="application/ld+json" nonce="{{ csp_nonce() }}">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endforeach
 
 <link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="any">

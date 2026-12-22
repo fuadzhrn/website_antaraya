@@ -16,7 +16,7 @@
                 <x-section-heading :eyebrow="$data['eyebrow']" :title="$data['title']" :description="$data['subtitle']" />
 
                 <div class="ca-calculator" data-calculator data-module="{{ asset_v('assets/js/pages/schemes/partnership-calculator.js') }}">
-                    <script type="application/json" data-calculator-config>@json($data['config'])</script>
+                    <script type="application/json" nonce="{{ csp_nonce() }}" data-calculator-config>@json($data['config'])</script>
 
                     <form class="ca-calculator__inputs" method="GET" action="#calculator" autocomplete="off">
                         <fieldset class="ca-calculator__classes">

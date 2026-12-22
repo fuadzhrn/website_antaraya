@@ -52,7 +52,7 @@ class TrackingSeoTest extends TestCase
         $html = $this->get('/skema-simulasi')->assertOk()->getContent();
         $this->assertStringContainsString('assets/js/global/tracking.js', $html);
         $this->assertMatchesRegularExpression('#<script src="[^"]+tracking\.js\?v=\d+" async></script>#', $html);
-        preg_match('#<script type="application/json" id="ca-analytics-config">(.*?)</script>#s', $html, $match);
+        preg_match('#<script type="application/json" nonce="[^"]+" id="ca-analytics-config">(.*?)</script>#s', $html, $match);
         $this->assertSame(['ga4' => 'G-AB12CD34EF', 'metaPixel' => '123456789012345'], json_decode($match[1], true));
         // Tidak ada script pihak ketiga inline: tracking.js yang memuatnya.
         $this->assertStringNotContainsString('googletagmanager.com/gtag/js', $html);
@@ -84,7 +84,7 @@ class TrackingSeoTest extends TestCase
     /** @return list<array<string, mixed>> */
     private function jsonLd(string $html): array
     {
-        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches);
+        preg_match_all('#<script type="application/ld\+json" nonce="[^"]+">(.*?)</script>#s', $html, $matches);
 
         return array_map(function (string $json) {
             $data = json_decode($json, true);

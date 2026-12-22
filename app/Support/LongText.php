@@ -13,12 +13,17 @@ use Illuminate\Support\Str;
  */
 class LongText
 {
+    public const ALLOWED_TAGS = ['h2', 'h3', 'h4', 'p', 'br', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'blockquote', 'hr', 'code'];
+
     /** @return array{html: HtmlString, toc: array<int, array{id: string, label: HtmlString}>} */
     public static function render(string $markdown): array
     {
         $html = Str::markdown($markdown, ['html_input' => 'escape', 'allow_unsafe_links' => false]);
         // Judul halaman sudah <h1>; "# Judul" di isi diturunkan ke <h2>.
         $html = str_replace(['<h1>', '</h1>'], ['<h2>', '</h2>'], $html);
+        // Lapisan kedua: hanya tag sederhana ini yang boleh lolos (gambar,
+        // tabel, iframe, dll. dibuang meski dihasilkan Markdown).
+        $html = strip_tags($html, self::ALLOWED_TAGS);
 
         $toc = [];
         $used = [];

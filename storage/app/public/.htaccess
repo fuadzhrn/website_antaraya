@@ -1,0 +1,16 @@
+# Folder upload Media Library (diakses lewat public/storage).
+# Tidak boleh ada skrip yang dijalankan atau diunduh dari sini (Tahap 7).
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "(?i)\.(php\d?|phtml|phar|phps|pl|py|cgi|sh|asp|aspx|jsp|htaccess|html?|svgz?)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

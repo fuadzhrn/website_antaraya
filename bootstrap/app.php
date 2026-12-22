@@ -2,7 +2,7 @@
 
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\EnsureUserIsAdmin;
-use App\Http\Middleware\SetAdminSecurityHeaders;
+use App\Http\Middleware\SetSecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,10 +22,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
 
+        // Header keamanan + CSP untuk semua respons (publik, admin, halaman error).
+        $middleware->append(SetSecurityHeaders::class);
+
         $middleware->alias([
             'admin.role' => EnsureUserIsAdmin::class,
             'admin.active' => EnsureUserIsActive::class,
-            'admin.security-headers' => SetAdminSecurityHeaders::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -16,7 +16,7 @@ use App\Http\Controllers\Admin\SeoWorkflowController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('admin')->middleware('admin.security-headers')->group(function () {
+Route::prefix('admin')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('login', [LoginController::class, 'create'])->name('admin.login');
         Route::post('login', [LoginController::class, 'store'])->name('admin.login.attempt');

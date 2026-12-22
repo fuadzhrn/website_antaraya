@@ -36,7 +36,7 @@
                     <tr>
                         <td>Bagi hasil ANTARAYA (dihitung)</td>
                         <td><code>{persen_antaraya}</code></td>
-                        <td>{!! partnership_text('{persen_antaraya}') !!}</td>
+                        <td>{{ app(\App\Services\PartnershipTextService::class)->plain('{persen_antaraya}') }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -86,7 +86,7 @@
             @foreach ($sentences as $sentence)
                 <div>
                     <dt><code>{{ $sentence }}</code></dt>
-                    <dd>{!! partnership_text($sentence) !!}</dd>
+                    <dd>{{ app(\App\Services\PartnershipTextService::class)->plain($sentence) }}</dd>
                 </div>
             @endforeach
         </dl>

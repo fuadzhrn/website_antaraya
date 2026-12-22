@@ -25,6 +25,6 @@
     @isset($analyticsConfig['ga4'])
         <link rel="preconnect" href="https://www.googletagmanager.com">
     @endisset
-    <script type="application/json" id="ca-analytics-config">@json($analyticsConfig)</script>
+    <script type="application/json" nonce="{{ csp_nonce() }}" id="ca-analytics-config">@json($analyticsConfig)</script>
     <script src="{{ asset_v('assets/js/global/tracking.js') }}" async></script>
 @endif

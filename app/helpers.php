@@ -53,3 +53,14 @@ if (! function_exists('whatsapp_url')) {
         return app(\App\Services\WhatsAppLinkService::class)->url($audience, $message) ?? '';
     }
 }
+
+if (! function_exists('csp_nonce')) {
+    /**
+     * Nonce Content-Security-Policy request ini, untuk atribut nonce="" pada
+     * setiap <script> inline (lihat SetSecurityHeaders).
+     */
+    function csp_nonce(): string
+    {
+        return \App\Support\Csp::nonce();
+    }
+}
