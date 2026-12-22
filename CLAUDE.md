@@ -79,6 +79,23 @@ Backup CarAsset asli ada di luar folder ini dan **tidak boleh disentuh**.
     (`tests/Fixtures/partnership-cases.json`; `php artisan test` dan `npm run test:js`).
   - `partnership_text()`, `whatsapp_url()`, `<x-whatsapp-button>`, CTA CMS bertipe `whatsapp`.
   - Navigasi publik dari `config/cms.php` → `navigation` (hanya halaman yang route-nya ada).
+- **Tahap 5+6 (tracking, SEO, performa) SELESAI:**
+  - Settings grup `analytics` (`ga4_measurement_id`, `meta_pixel_id`). `partials/analytics`
+    memuat `public/assets/js/global/tracking.js` hanya di production, bila ID terisi, bukan
+    admin/preview. Event GA4 `whatsapp_click` {source, audience} + Meta `Contact` dari
+    `data-wa-source`/`data-wa-audience`; `simulation_used` {kelas, jumlah_driver} sekali per
+    page view. Bagian cookie di Kebijakan Privasi tampil otomatis bila ID terisi.
+  - Judul "{halaman} | ANTARAYA" (Beranda "ANTARAYA — Kemitraan Armada Motor Listrik");
+    deskripsi bawaan = sub-judul bawaan hero/page-header (`PageSeoService::staticFallback`,
+    ≤155 karakter); canonical, sitemap, dan robots.txt (route, bukan file) memakai `APP_URL`;
+    lastmod sitemap = waktu publish terakhir. JSON-LD (`StructuredDataService`):
+    Organization, BreadcrumbList, FAQPage.
+  - Halaman 500/503 mandiri (`errors/_standalone`, tanpa query database).
+  - `PublicPageCache`: data halaman published di-cache per halaman, dibuang otomatis saat
+    Page/PageSection/SiteSetting/Media tersimpan. Request ber-query string dan preview tidak
+    di-cache. **Setelah deploy wajib `php artisan cache:clear`.**
+  - Preload + `fetchpriority="high"` untuk motor hero; `public/.htaccess` cache 1 tahun untuk
+    `/assets/` (padanan Nginx di `docs/deploy/nginx-cache.md`, folder docs tidak di-commit).
 
 **Formulir & Pesan Masuk dinonaktifkan** karena website tanpa formulir: route `POST /konsultasi`
 dan semua route admin Pesan Masuk dilepas, menunya disembunyikan, dan angka "pesan baru" di
@@ -95,7 +112,8 @@ komentar "Tidak dipakai sejak versi motor listrik".
   "gambar masih dipakai" belum melihat konten draft.
 - Tombol ✕ tertutup panel saat menu mobile terbuka (menu ditutup dengan mengetuk area gelap).
 - Pembaruan keamanan paket Composer (`composer audit`, termasuk 1 celah kritis Laravel).
-- Belum ada halaman error 404/500 custom, Open Graph, JSON-LD, dan tracking klik WhatsApp.
+- Teks "Layanan analytics yang dipakai: [ISI OLEH KLIEN]" di Kebijakan Privasi masih menunggu
+  klien (tampil hanya bila ID analytics terisi).
 
 ---
 
@@ -592,13 +610,14 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
 3. ~~Fondasi motor listrik: variabel kemitraan di settings (bagian 6) + `PartnershipCalculator` +
    unit test + audit log; settings pesan WhatsApp; helper link WhatsApp + placeholder teks
    variabel; nonaktifkan formulir publik & menu Pesan Masuk; ganti aset gambar mobil~~ (selesai).
-4. Refactor kerangka CMS (controller generik + presenter per halaman + komponen section
+4. ~~Refactor kerangka CMS (controller generik + presenter per halaman + komponen section
    berulang), lalu bangun halaman berurutan: Beranda → Skema & Simulasi → Pilihan Armada →
-   Cara Kerja → Tentang Kami → FAQ & Legalitas → Syarat & Disclaimer → Kebijakan Privasi.
-5. Tracking: event klik WhatsApp ke GA4/Meta Pixel (ID dari settings), berdasarkan
-   `data-wa-source`.
-6. SEO & performa: Open Graph, JSON-LD, `Sitemap:` di robots.txt, halaman error 404/500,
-   optimasi gambar, cache konten.
+   Cara Kerja → Tentang Kami → FAQ & Legalitas → Syarat & Disclaimer → Kebijakan Privasi~~
+   (selesai, 4A–4E).
+5. ~~Tracking: event klik WhatsApp ke GA4/Meta Pixel (ID dari settings), berdasarkan
+   `data-wa-source`~~ (selesai).
+6. ~~SEO & performa: Open Graph, JSON-LD, `Sitemap:` di robots.txt, halaman error 404/500/503,
+   preload gambar hero, cache konten, cache aset~~ (selesai).
 7. Keamanan & QA: header keamanan global, reset password admin, test, uji responsif, Lighthouse.
 8. Deploy: PHP 8.4, MySQL, config/route/view cache, storage:link, backup.
 
