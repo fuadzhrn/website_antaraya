@@ -32,3 +32,14 @@
         width: 100%;
     }
 }
+
+/* Halaman 500 & 503 (errors/_standalone): logo tanpa header lengkap */
+.ca-error-brand {
+    padding-block: var(--ca-space-6);
+    border-bottom: 1px solid var(--ca-navy-100);
+}
+
+.ca-error-brand__logo {
+    width: auto;
+    height: 48px;
+}

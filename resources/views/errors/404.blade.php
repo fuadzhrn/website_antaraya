@@ -1,5 +1,5 @@
 @php
-    $seo = ['title' => 'Halaman tidak ditemukan — ANTARAYA', 'robots' => 'noindex,follow'];
+    $seo = ['title' => 'Halaman tidak ditemukan | ANTARAYA', 'robots' => 'noindex,follow'];
 @endphp
 
 @extends('layouts.app')

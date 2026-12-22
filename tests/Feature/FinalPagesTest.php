@@ -66,7 +66,7 @@ class FinalPagesTest extends TestCase
     public function test_sections_render_in_order_without_leftover_placeholders(string $url, string $name, array $sections): void
     {
         $response = $this->get($url)->assertOk()
-            ->assertSee("<title>{$name} — ANTARAYA</title>", false)
+            ->assertSee("<title>{$name} | ANTARAYA</title>", false)
             ->assertSee('<meta name="robots" content="index, follow">', false)
             ->assertSeeInOrder(array_map(fn (string $key) => "id=\"{$key}\"", $sections), false);
 

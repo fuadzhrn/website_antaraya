@@ -49,7 +49,7 @@ class FleetAndHowItWorksPageTest extends TestCase
     public function test_sections_render_in_order_without_leftover_placeholders(string $url, string $name, array $sections): void
     {
         $response = $this->get($url)->assertOk()
-            ->assertSee("<title>{$name} — ANTARAYA</title>", false)
+            ->assertSee("<title>{$name} | ANTARAYA</title>", false)
             ->assertSeeInOrder(array_map(fn (string $key) => "id=\"{$key}\"", $sections), false);
 
         $this->assertDoesNotMatchRegularExpression('/\{[a-z_]+\}|\[kelas\]/', $response->getContent());

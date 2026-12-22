@@ -46,7 +46,7 @@ class SchemesPageTest extends TestCase
     {
         $response = $this->get('/skema-simulasi')->assertOk()
             ->assertSeeInOrder(['id="page-header"', 'id="calculator"', 'id="partnership-structure"', 'id="driver-earnings"', 'id="disclaimer"', 'id="battery-bi-checking"', 'id="closing-cta"'], false)
-            ->assertSee('<title>Skema &amp; Simulasi — ANTARAYA</title>', false)
+            ->assertSee('<title>Skema &amp; Simulasi | ANTARAYA</title>', false)
             ->assertSee('Rp18.000.000')
             ->assertSeeInOrder(['Rp50.000 - Rp55.000', 'Rp180.000', 'Rp75.000 - Rp80.000'])
             ->assertSee('data-wa-source="schemes.calculator"', false);

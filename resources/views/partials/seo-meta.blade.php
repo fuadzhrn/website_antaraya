@@ -3,7 +3,7 @@
     // controllers + ContentPreviewController via PageSeoService — every
     // other view (auth pages, error pages, etc.) simply doesn't set it, and
     // this partial falls back to the global seo.* site settings.
-    $seoDefaultTitle = $siteSettings['seo.default_title'] ?? 'ANTARAYA — Jalur Mitra Dapat Armada';
+    $seoDefaultTitle = $siteSettings['seo.default_title'] ?? 'ANTARAYA — Kemitraan Armada Motor Listrik';
     $seoDefaultDescription = $siteSettings['seo.default_description'] ?? null;
 
     $pageTitle = $seo['title'] ?? null;
@@ -41,7 +41,13 @@
 @endif
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="canonical" href="{{ $pageCanonical ?? url()->current() }}">
+<link rel="canonical" href="{{ $pageCanonical ?? \App\Services\PageSeoService::absoluteUrl(request()->path()) }}">
+
+{{-- JSON-LD dari StructuredDataService (PageController). JSON_HEX_TAG
+     mencegah teks konten menutup tag <script>. --}}
+@foreach ($structuredData ?? [] as $schema)
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@endforeach
 
 <link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="{{ $faviconPngSrc }}">

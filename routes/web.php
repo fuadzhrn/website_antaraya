@@ -21,6 +21,7 @@ Route::get('/syarat-disclaimer', [PageController::class, 'show'])->defaults('slu
 Route::get('/kebijakan-privasi', [PageController::class, 'show'])->defaults('slug', 'privacy')->name('privacy');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 // Styleguide identitas visual — HANYA terdaftar di lingkungan lokal
 // (tidak pernah ada di staging/production, tidak masuk sitemap).
