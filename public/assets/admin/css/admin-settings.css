@@ -181,6 +181,16 @@
     color: var(--ca-color-text-muted);
 }
 
+/* Estimasi BEP: kolom min. ±180px, isi maksimal 2 baris (BEP + minimal driver) */
+.ca-admin-partnership-examples .ca-admin-partnership-examples__bep {
+    min-width: 180px;
+}
+
+.ca-admin-partnership-examples__line {
+    display: block;
+    white-space: nowrap;
+}
+
 .ca-admin-partnership-history {
     margin-top: var(--ca-space-6);
     font-size: var(--ca-text-sm);

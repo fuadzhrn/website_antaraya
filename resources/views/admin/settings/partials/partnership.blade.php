@@ -110,7 +110,7 @@
                         <th scope="col">Driver aktif</th>
                         <th scope="col">Bagian mitra per driver / bulan</th>
                         <th scope="col">Pendapatan mitra / bulan</th>
-                        <th scope="col">Estimasi BEP</th>
+                        <th scope="col" class="ca-admin-partnership-examples__bep">Estimasi BEP</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -120,10 +120,10 @@
                             <td>{{ $row['driver'] }}</td>
                             <td>{{ $row['bagian_mitra'] }}</td>
                             <td><strong>{{ $row['pendapatan_mitra'] }}</strong></td>
-                            <td>
-                                {{ $row['bep'] }}
-                                @if ($row['minimal_driver'])
-                                    <br><small>{{ $row['minimal_driver'] }}</small>
+                            <td class="ca-admin-partnership-examples__bep">
+                                <span class="ca-admin-partnership-examples__line">{{ $row['bep'] }}</span>
+                                @if ($row['minimal_driver_short'])
+                                    <small class="ca-admin-partnership-examples__line" title="{{ $row['minimal_driver'] }}">{{ $row['minimal_driver_short'] }}</small>
                                 @endif
                             </td>
                         </tr>

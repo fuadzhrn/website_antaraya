@@ -269,6 +269,11 @@ class PartnershipSettingsService
                     'bagian_mitra' => $this->formatter->formatRupiah($result['bagian_mitra']),
                     'pendapatan_mitra' => $this->formatter->formatRupiah($result['pendapatan_mitra_bulanan']),
                     ...$this->bepText($result, $calculator),
+                    // Versi ringkas untuk tabel admin (BEP maksimal 2 baris).
+                    'minimal_driver_short' => $result['bep_dalam_tenor'] || $result['minimal_driver_bep_dalam_tenor'] === null
+                        ? null
+                        : "Minimal {$result['minimal_driver_bep_dalam_tenor']} driver"
+                            .($result['minimal_driver_bep_dalam_tenor'] > $calculator->kuotaUnit() ? ' (melebihi kuota)' : ''),
                     'hasil' => $result,
                 ];
             }
