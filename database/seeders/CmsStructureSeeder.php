@@ -24,6 +24,9 @@ class CmsStructureSeeder extends Seeder
                     'name' => $pageData['name'],
                     'route_name' => $pageData['route_name'],
                     'status' => $pageData['status'] ?? Page::STATUS_ACTIVE,
+                    // SEO bawaan langsung tayang: catat waktunya agar admin tidak
+                    // melihat "waktu publish belum tercatat".
+                    'seo_published_at' => now(),
                 ]
             );
 
@@ -50,6 +53,8 @@ class CmsStructureSeeder extends Seeder
                 $section->content = [];
                 $section->is_active = $sectionData['is_active'] ?? true;
                 $section->sort_order = $sortOrder;
+                // Konten bawaan (fallback) langsung tayang sejak section dibuat.
+                $section->published_at = now();
                 $section->save();
             }
         }

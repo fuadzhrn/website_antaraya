@@ -162,7 +162,10 @@ class TrackingSeoTest extends TestCase
             ->assertSeeInOrder(['User-agent: *', 'Disallow: /admin', 'Disallow: /_styleguide', 'Sitemap: https://antaraya.com/sitemap.xml'], false);
 
         $publishedAt = now()->subDays(3)->startOfSecond();
-        $section = \App\Models\Page::where('slug', 'fleet')->firstOrFail()->sections()->firstOrFail();
+        $fleet = \App\Models\Page::where('slug', 'fleet')->firstOrFail();
+        $fleet->forceFill(['seo_published_at' => $publishedAt->copy()->subDay()])->save();
+        $fleet->sections()->update(['published_at' => $publishedAt->copy()->subDays(2)]);
+        $section = $fleet->sections()->firstOrFail();
         $section->forceFill(['published_at' => $publishedAt])->save();
 
         $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
