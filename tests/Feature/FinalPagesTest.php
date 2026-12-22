@@ -170,7 +170,7 @@ class FinalPagesTest extends TestCase
             ->assertSeeInOrder(['id="bagian-kontak-perusahaan"', 'Perusahaan: PT Jalur Arah Nusantara', 'Email: infomitra@antaraya.com', 'WhatsApp: 0851-1377-6262'], false);
 
         [$group, $key] = explode('.', PrivacyPresenter::ANALYTICS_KEYS[0]);
-        (new SiteSetting())->forceFill(['group' => $group, 'key' => $key, 'type' => 'text', 'value' => 'G-CONTOH'])->save();
+        SiteSetting::query()->updateOrCreate(['group' => $group, 'key' => $key], ['type' => 'text', 'value' => 'G-CONTOH12']);
         app(SettingsService::class)->forgetCache();
 
         $this->get('/kebijakan-privasi')->assertSee('href="#bagian-cookie-dan-analytics"', false)->assertSee('id="bagian-cookie-dan-analytics"', false);

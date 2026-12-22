@@ -85,7 +85,7 @@
                 @if ($whatsappUrl)
                     <li class="ca-footer__contact-item">
                         <x-brand-icon name="whatsapp" class="ca-footer__contact-icon" />
-                        <span>WhatsApp / Telepon: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-wa-source="global.footer" class="ca-footer__link">{{ $whatsapp }}</a></span>
+                        <span>WhatsApp / Telepon: <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-wa-source="global.footer" data-wa-audience="umum" class="ca-footer__link">{{ $whatsapp }}</a></span>
                     </li>
                 @endif
                 @if ($email)

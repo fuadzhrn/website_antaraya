@@ -11,7 +11,7 @@ class PrivacyPresenter extends PagePresenter
      * Key settings ID analytics. Belum ada sampai Tahap 5 (tracking); begitu
      * salah satunya terisi, bagian analytics di halaman ini ikut tampil.
      */
-    public const ANALYTICS_KEYS = ['analytics.ga4_id', 'analytics.meta_pixel_id'];
+    public const ANALYTICS_KEYS = ['analytics.ga4_measurement_id', 'analytics.meta_pixel_id'];
 
     public function slug(): string
     {

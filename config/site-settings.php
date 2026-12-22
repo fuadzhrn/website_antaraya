@@ -381,13 +381,35 @@ return [
             ],
         ],
 
+        // Tahap 5: tracking klik WhatsApp. Script hanya dimuat di production
+        // bila ID diisi (partials/analytics). Kosong = tidak ada tracking.
+        'analytics' => [
+            'label' => 'Analytics & Tracking',
+            'fields' => [
+                'ga4_measurement_id' => [
+                    'label' => 'Google Analytics 4 — Measurement ID',
+                    'type' => 'text',
+                    'default' => null,
+                    'helper' => 'Format G-XXXXXXXXXX. Kosongkan bila tidak memakai Google Analytics.',
+                    'rules' => ['nullable', 'string', 'regex:/^G-[A-Z0-9]{4,15}$/'],
+                ],
+                'meta_pixel_id' => [
+                    'label' => 'Meta Pixel ID',
+                    'type' => 'text',
+                    'default' => null,
+                    'helper' => 'Hanya angka, mis. 123456789012345. Kosongkan bila tidak memakai Meta Pixel.',
+                    'rules' => ['nullable', 'string', 'regex:/^\d{5,20}$/'],
+                ],
+            ],
+        ],
+
         'seo' => [
             'label' => 'SEO Default',
             'fields' => [
                 'default_title' => [
                     'label' => 'Meta Title Default',
                     'type' => 'text',
-                    'default' => 'ANTARAYA — Jalur Mitra Dapat Armada',
+                    'default' => 'ANTARAYA — Kemitraan Armada Motor Listrik',
                     'rules' => ['nullable', 'string', 'max:70'],
                 ],
                 'default_description' => [

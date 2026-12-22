@@ -6,6 +6,9 @@
     {{-- Font dimuat paling awal (preload + @font-face) --}}
     @include('partials.fonts')
 
+    {{-- Preload gambar penting di atas lipatan (mis. motor di hero Beranda) --}}
+    @stack('preload')
+
     {{-- Urutan wajib: reset > variables > typography > utilities > global > layouts > components > page-specific.
          Semua aset lokal memakai asset_v() (penanda versi ?v={filemtime}). --}}
     <link rel="stylesheet" href="{{ asset_v('assets/css/base/reset.css') }}">
@@ -37,6 +40,8 @@
     @endif
 
     @stack('styles')
+
+    @include('partials.analytics')
 </head>
 <body class="@yield('body-class', 'ca-page')">
     <a href="#main-content" class="ca-skip-link">Lewati ke konten utama</a>
