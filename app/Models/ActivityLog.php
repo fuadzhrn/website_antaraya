@@ -46,6 +46,7 @@ class ActivityLog extends Model
             'media.deleted' => 'Hapus media',
             'media.imported' => 'Impor gambar bawaan ke Media Library',
             'admin.password_changed_cli' => 'Ganti password admin dari server',
+            'admin.created_cli' => 'Buat akun admin dari server',
             default => $this->event,
         };
 
