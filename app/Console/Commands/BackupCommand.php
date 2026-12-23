@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
-use Illuminate\Support\Number;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -58,7 +57,7 @@ class BackupCommand extends Command
             $this->temporaryFiles = [];
         }
 
-        $this->info('Backup dibuat: '.basename($zipPath).' ('.Number::fileSize(filesize($zipPath), 1).", {$fileCount} file upload).");
+        $this->info('Backup dibuat: '.basename($zipPath).' ('.$this->size(filesize($zipPath)).", {$fileCount} file upload).");
 
         $deleted = $this->pruneOldBackups($directory);
         if ($deleted > 0) {
@@ -185,12 +184,26 @@ class BackupCommand extends Command
 
         $this->table(['Nama file', 'Ukuran', 'Dibuat'], array_map(fn (string $path) => [
             basename($path),
-            Number::fileSize(filesize($path), 1),
+            $this->size(filesize($path)),
             date('Y-m-d H:i', filemtime($path)),
         ], $files));
         $this->line("Folder: {$directory}");
 
         return self::SUCCESS;
+    }
+
+    /** Ukuran file tanpa ekstensi intl (Number::fileSize membutuhkannya). */
+    private function size(int|false $bytes): string
+    {
+        $bytes = (float) $bytes;
+        $units = ['B', 'KB', 'MB', 'GB'];
+        $unit = 0;
+        while ($bytes >= 1024 && $unit < count($units) - 1) {
+            $bytes /= 1024;
+            $unit++;
+        }
+
+        return number_format($bytes, $unit === 0 ? 0 : 1, ',', '.').' '.$units[$unit];
     }
 
     /** @return list<string> */
