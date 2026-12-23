@@ -23,7 +23,8 @@ class MediaService
         [$width, $height] = $this->extractImageDimensions($file);
 
         $media = new Media();
-        $media->original_name = $file->getClientOriginalName();
+        // Kolom VARCHAR(255): MySQL strict menolak nama berkas yang lebih panjang.
+        $media->original_name = mb_substr($file->getClientOriginalName(), 0, 255);
         $media->file_name = basename($path);
         $media->file_path = $path;
         $media->mime_type = $file->getMimeType();

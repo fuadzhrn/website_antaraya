@@ -28,3 +28,4 @@ Thumbs.db
 
 # Dokumen klien, tidak ikut di-commit
 /docs/
+.env.testing.mysql
