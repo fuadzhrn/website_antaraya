@@ -39,6 +39,27 @@ class TrackingSeoTest extends TestCase
         $this->setting('analytics', 'meta_pixel_id', '123456789012345');
     }
 
+    public function test_staging_is_noindex_everywhere_and_never_loads_analytics(): void
+    {
+        $this->fillAnalyticsIds();
+        $this->app['env'] = 'staging';
+
+        foreach (['/', '/skema-simulasi', '/kebijakan-privasi'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+                ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
+                ->assertDontSee('tracking.js')
+                ->assertDontSee('ca-analytics-config');
+        }
+
+        $this->get('/sitemap.xml')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/halaman-tidak-ada')->assertNotFound()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+
+        $this->app['env'] = 'production';
+        $this->get('/')->assertHeaderMissing('X-Robots-Tag')
+            ->assertSee('<meta name="robots" content="index, follow">', false);
+    }
+
     public function test_analytics_is_loaded_only_in_production_with_an_id(): void
     {
         $this->app['env'] = 'production';

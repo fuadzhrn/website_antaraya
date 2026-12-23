@@ -12,9 +12,13 @@
 
     // Preview always forces noindex regardless of the page's own (Draft or
     // Published) robots value — never the Draft's target robots.
-    $pageRobots = ($previewMode ?? false)
-        ? 'noindex, nofollow, noarchive'
-        : str_replace(',', ', ', $seo['robots'] ?? ($siteSettings['seo.default_robots'] ?? 'index,follow'));
+    // Server staging (uji coba) juga selalu noindex agar tidak muncul di
+    // Google; header X-Robots-Tag-nya dipasang SetSecurityHeaders.
+    $pageRobots = match (true) {
+        (bool) ($previewMode ?? false) => 'noindex, nofollow, noarchive',
+        app()->environment('staging') => 'noindex, nofollow',
+        default => str_replace(',', ', ', $seo['robots'] ?? ($siteSettings['seo.default_robots'] ?? 'index,follow')),
+    };
 
     // Favicon PNG bisa diganti admin lewat Pengaturan Website (Media
     // Library); bila kosong memakai file statis brand.

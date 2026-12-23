@@ -55,6 +55,12 @@ class SetSecurityHeaders
             $headers->set('Cache-Control', 'no-store, no-cache, must-revalidate');
         }
 
+        // Server staging tidak boleh terindeks mesin pencari (semua respons,
+        // termasuk sitemap, robots.txt, dan file non-HTML lewat Laravel).
+        if (app()->environment('staging')) {
+            $headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
+
         return $response;
     }
 
