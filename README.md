@@ -9,7 +9,8 @@ Status: **Tahap 3 (fondasi motor listrik)** — Beranda masih berupa placeholder
 
 ## Kebutuhan
 
-- PHP 8.3+ (disarankan 8.4) dengan ekstensi `pdo_sqlite` atau `pdo_mysql` (disarankan juga `intl`)
+- PHP 8.3+ (production 8.4) dengan ekstensi `pdo_sqlite` (lokal) atau `pdo_mysql`, `mbstring`,
+  `fileinfo`, `zip`, `openssl` (daftar lengkap di `docs/deploy/README.md`)
 - Composer 2
 - Node.js 20+ dan npm — **hanya** untuk memperbarui aset (font & ikon), tidak dibutuhkan di server
 
@@ -21,10 +22,11 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-`.env.example` berisi nilai **production**. Untuk lokal ubah: `APP_ENV=local`,
-`APP_URL=http://127.0.0.1:8000`, `LOG_LEVEL=debug`, `SESSION_SECURE_COOKIE=false`.
+`.env.example` berisi nilai **production** (MySQL). Untuk lokal ubah: `APP_ENV=local`,
+`APP_URL=http://127.0.0.1:8000`, `LOG_LEVEL=debug`, `SESSION_SECURE_COOKIE=false`,
+`DB_CONNECTION=sqlite` (hapus baris `DB_*` lainnya).
 
-Isi akun admin pertama di `.env`:
+Di lokal, isi akun admin pertama di `.env` (di production pakai `php artisan antaraya:create-admin`):
 
 ```dotenv
 ADMIN_NAME="Admin ANTARAYA"
@@ -70,6 +72,8 @@ php artisan test                    # menjalankan test PHP
 npm run test:js                     # rumus kalkulator versi JavaScript (fixture sama dengan PHP)
 php artisan migrate:fresh --seed    # reset database (menghapus semua data!)
 php artisan test tests/Feature/Qa   # QA otomatis: route, link, aset, konten, aksesibilitas, CSP
+bash scripts/test-mysql.sh          # seluruh test terhadap MySQL (.env.testing.mysql, database *_test)
+php artisan antaraya:backup         # zip database + upload ke storage/app/backups (--list untuk daftar)
 ```
 
 ## Ganti password admin dari server
@@ -91,10 +95,13 @@ php artisan antaraya:admin-password admin      # username atau email akun
 - Media Library hanya menerima JPG, PNG, WebP, dan PDF (dicek dari isi file), nama file acak.
   `storage/app/public/.htaccess` mencegah skrip dijalankan dari folder upload (Apache).
   Di Nginx tambahkan `location ^~ /storage/ { location ~ \.php$ { deny all; } }`.
-- Setelah deploy: `php artisan migrate --force`, `php artisan storage:link`,
-  `php artisan antaraya:import-media` (sekali; aman diulang),
-  `php artisan config:cache`, `route:cache`, `view:cache`, lalu **`php artisan cache:clear`**
-  (cache data halaman publik).
+- Deploy pertama: `php artisan db:seed --class=ProductionSeeder --force` (struktur CMS,
+  settings, gambar bawaan; tanpa admin) lalu `php artisan antaraya:create-admin`.
+  Deploy berikutnya: `bash scripts/deploy.sh`. Panduan lengkap, isi `.env`, backup/restore,
+  dan checklist go-live ada di `docs/deploy/README.md`.
+- Scheduler (cron `php artisan schedule:run` tiap menit): backup harian 02:00 WIB (disimpan
+  14 hari) dan hapus log lama 02:30 WIB. Tidak ada job antrean (`QUEUE_CONNECTION=sync`).
+- `APP_ENV=staging`: semua halaman `noindex, nofollow` (meta + `X-Robots-Tag`), analytics mati.
 - `/_styleguide` hanya terdaftar saat `APP_ENV=local`.
 
 ## Struktur singkat

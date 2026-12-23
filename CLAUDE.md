@@ -109,6 +109,19 @@ Backup CarAsset asli ada di luar folder ini dan **tidak boleh disentuh**.
     `{!! !!}` hanya di ikon SVG lokal, JSON-LD, dan deklarasi XML sitemap (dijaga test).
   - Test QA di `tests/Feature/Qa/`; dokumen `docs/qa/checklist-manual.md` dan
     `docs/qa/konten-menunggu-klien.md` (tidak di-commit).
+- **Tahap 8A (persiapan production) SELESAI:**
+  - Seluruh test juga lulus di MySQL 8.4: `bash scripts/test-mysql.sh` (koneksi dari
+    `.env.testing.mysql`, tidak di-commit; contoh di `.env.testing.mysql.example`). Pengaman di
+    `tests/TestCase.php` hanya mengizinkan SQLite `:memory:` atau MySQL/MariaDB `*_test`.
+  - `db:seed --class=ProductionSeeder` (struktur CMS, settings bawaan, `antaraya:import-media`;
+    tanpa admin/data uji). Admin production: `php artisan antaraya:create-admin`.
+  - `php artisan antaraya:backup [--list]` → zip (mysqldump / salinan SQLite + storage/app/public)
+    di `storage/app/backups`, simpan 14 hari (`config/backup.php`). Scheduler
+    (`routes/console.php`) hanya backup 02:00 WIB + `antaraya:prune-logs` 02:30 WIB.
+  - Tidak ada job antrean → `QUEUE_CONNECTION=sync`. `.env.example` memakai MySQL.
+  - `APP_ENV=staging`: meta robots + header `X-Robots-Tag` `noindex, nofollow`, analytics mati.
+  - `scripts/deploy.sh` (deploy berikutnya) dan `docs/deploy/README.md` (isi .env, ekstensi PHP,
+    deploy pertama, backup/restore, checklist go-live; tidak di-commit).
 
 **Formulir & Pesan Masuk dinonaktifkan** karena website tanpa formulir: route `POST /konsultasi`
 dan semua route admin Pesan Masuk dilepas, menunya disembunyikan, dan angka "pesan baru" di
@@ -634,7 +647,9 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
    preload gambar hero, cache konten, cache aset~~ (selesai).
 7. ~~Keamanan & QA: header keamanan global, reset password admin, test~~ (selesai); uji
    responsif & Lighthouse manual oleh pemilik project (`docs/qa/checklist-manual.md`).
-8. Deploy: PHP 8.4, MySQL, config/route/view cache, storage:link, backup.
+8. Deploy: ~~8A persiapan production (uji MySQL, ProductionSeeder, create-admin, backup +
+   scheduler, staging noindex, `scripts/deploy.sh`, `docs/deploy/README.md`)~~ (selesai);
+   8B deploy ke hosting (menunggu pilihan hosting/domain): ikuti `docs/deploy/README.md`.
 
 ---
 
