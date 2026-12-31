@@ -122,6 +122,15 @@ Backup CarAsset asli ada di luar folder ini dan **tidak boleh disentuh**.
   - `APP_ENV=staging`: meta robots + header `X-Robots-Tag` `noindex, nofollow`, analytics mati.
   - `scripts/deploy.sh` (deploy berikutnya) dan `docs/deploy/README.md` (isi .env, ekstensi PHP,
     deploy pertama, backup/restore, checklist go-live; tidak di-commit).
+- **Tahap 9 (rilis tanpa SSH, production Hostinger Single antaraya.com) SELESAI:**
+  - `App\Support\PublicPath`: bila `{base}/public` tidak ada dan `../public_html` ada,
+    `usePublicPath()` ke sana (web + cron). Root disk `public` dari `FILESYSTEM_PUBLIC_ROOT`
+    (production: `.../public_html/storage`, tanpa symlink).
+  - `php artisan antaraya:build-release [--ref=main]` → `dist/antaraya-release-{Ymd}-{commit}.zip`
+    (`antaraya-app/` + `public_html/`, vendor --no-dev; tanpa .env*, tests, isi storage,
+    bootstrap/cache/*.php, public/storage). `dist/` di-ignore.
+  - `.env.production.example`; panduan `docs/deploy/hostinger-single.md` (deploy pertama,
+    cron sekali jalan pengganti artisan, update berikutnya). Staging tetap lewat SSH.
 
 **Formulir & Pesan Masuk dinonaktifkan** karena website tanpa formulir: route `POST /konsultasi`
 dan semua route admin Pesan Masuk dilepas, menunya disembunyikan, dan angka "pesan baru" di
@@ -649,7 +658,8 @@ Data kontak diisi lewat Pengaturan Website di admin, bukan di-hardcode.
    responsif & Lighthouse manual oleh pemilik project (`docs/qa/checklist-manual.md`).
 8. Deploy: ~~8A persiapan production (uji MySQL, ProductionSeeder, create-admin, backup +
    scheduler, staging noindex, `scripts/deploy.sh`, `docs/deploy/README.md`)~~ (selesai);
-   8B deploy ke hosting (menunggu pilihan hosting/domain): ikuti `docs/deploy/README.md`.
+   8B staging Hostinger Business lewat SSH (selesai); production antaraya.com di Hostinger
+   Single tanpa SSH: paket rilis Tahap 9, ikuti `docs/deploy/hostinger-single.md`.
 
 ---
 

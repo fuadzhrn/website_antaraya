@@ -102,6 +102,11 @@ php artisan antaraya:admin-password admin      # username atau email akun
 - Scheduler (cron `php artisan schedule:run` tiap menit): backup harian 02:00 WIB (disimpan
   14 hari) dan hapus log lama 02:30 WIB. Tidak ada job antrean (`QUEUE_CONNECTION=sync`).
 - `APP_ENV=staging`: semua halaman `noindex, nofollow` (meta + `X-Robots-Tag`), analytics mati.
+- Hosting tanpa SSH (Hostinger Single): `php artisan antaraya:build-release` membuat
+  `dist/antaraya-release-<tanggal>-<commit>.zip` (`antaraya-app/` + `public_html/`, vendor
+  sudah terpasang) dari commit `main`. Public path otomatis ke `../public_html` bila
+  `public/` tidak ada; upload di `FILESYSTEM_PUBLIC_ROOT`. Template `.env.production.example`,
+  panduan `docs/deploy/hostinger-single.md`.
 - `/_styleguide` hanya terdaftar saat `APP_ENV=local`.
 
 ## Struktur singkat
