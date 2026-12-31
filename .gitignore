@@ -29,3 +29,6 @@ Thumbs.db
 # Dokumen klien, tidak ikut di-commit
 /docs/
 .env.testing.mysql
+
+# Paket rilis & data hasil antaraya:build-release / dump staging
+/dist/
